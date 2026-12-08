@@ -48,5 +48,9 @@ yarn-error.log*
 next-env.d.ts
 .codex-tmp/
 
-# personal documents
+# personal documents and local-only notes (never commit)
 /output/
+/CONTEXT/
+/CONTEXT_FOR_CLINE.md
+/implementation_plan.md
+/.clinerules
