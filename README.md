@@ -1,7 +1,12 @@
 # tsvetanski.com
 
-Portfolio of Georgi Tsvetanski: simulation, XR and gameplay systems. Built with Next.js (App
+Source for **[tsvetanski.com](https://www.tsvetanski.com)**, the portfolio of Georgi Tsvetanski:
+simulation, XR and gameplay systems, case studies and creative work. Built with Next.js (App
 Router), React, TypeScript and Tailwind CSS, deployed on Vercel.
+
+The code is public so you can see how the site is built. The writing, artwork, videos and
+documents under `public/` and `art-source/` are © Georgi Tsvetanski unless a page says
+otherwise; please don't reuse them without asking.
 
 ## Getting started
 
@@ -23,7 +28,6 @@ Before pushing, `npm run lint` and `npm run build` must both pass.
 | `public/images/` | Site images; case-study media lives in `public/images/projects/<slug>/` |
 | `art-source/` | Full-resolution artwork; `scripts/build-creative-art.py` builds the `/creative` gallery from it |
 | `scripts/` | Art and card-image pipelines, portrait cutout, agent-skill installer, UI snapshot and sweep scripts |
-| `CONTEXT/` | IA guidelines, page blueprint, UX audits, background docs |
 | `.agents/skills/` | Pinned agent skills for UX, interaction design and IA work |
 
 ## Working with AI coding agents

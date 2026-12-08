@@ -142,6 +142,8 @@ Don't add or update third-party skills without pinning a reviewed commit in
 
 ## Reference docs
 
+`CONTEXT/` is kept on the owner's machine only (git-ignored). When it is present:
+
 - `CONTEXT/case-study-rewrite-log.md`: what the October 2026 overhaul changed per page, and the
   open questions for the owner.
 - `CONTEXT/portfolio-ia-guidelines.md`: labelling, wayfinding and cross-category rules.
