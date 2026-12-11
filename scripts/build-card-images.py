@@ -31,7 +31,7 @@ CARDS: dict[str, tuple[str, tuple[float, float]]] = {
     "patapon-vr-the-first-beat": ("images/projects/patapon-vr/patapon-boss-battle.png", (0.5, 0.5)),
     "shinobi-story": ("images/ShinobiStoryHeroClean.png", (0.5, 0.45)),
     "shinobi-story-2": ("images/projects/shinobi-story-2/character-creator-in-engine.jpg", (0.5, 0.5)),
-    "lizard-wizard": ("images/projects/lizard-wizard/spider-sensing-sandbox.jpg", (0.3, 0.5)),
+    "lizard-wizard": ("https://i.ytimg.com/vi/mwi88rrtq5g/maxresdefault.jpg", (0.5, 0.5)),
     "shonen-showdown": ("images/projects/shonen-showdown/duel-fp-01.png", (0.5, 0.5)),
     "prince-of-persia-warrior-within-mod": (
         "images/projects/prince-of-persia-warrior-within-mod/prince-character-select-current-20260505.png",
@@ -82,6 +82,9 @@ def crop_to_ratio(image: Image.Image, focus: tuple[float, float]) -> Image.Image
 
 def build_card(slug: str, source: str, focus: tuple[float, float]) -> Image.Image:
     image = load(source)
+    if slug == "lizard-wizard":
+        # Isolate the lizard and beetle in the gameplay viewport.
+        image = image.crop((565, 248, 1061, 558))
     if slug == "tur-workout-tracker":
         # Isolate the aurochs mark so the banner's lettering stays out of the card.
         image = image.crop((68, 270, 444, 505))
