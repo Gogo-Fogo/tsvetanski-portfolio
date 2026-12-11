@@ -32,7 +32,7 @@ export default function Image() {
           <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: '-2px', lineHeight: 1 }}>Georgi Tsvetanski</div>
           <div style={{ marginTop: 22, fontSize: 26, letterSpacing: '6px', color: '#a3a3a3' }}>SIMULATION · XR · GAMEPLAY SYSTEMS</div>
           <div style={{ marginTop: 28, fontSize: 32, color: 'rgba(243,243,243,0.82)', maxWidth: 640 }}>
-            I build interactive experiences that bridge research and play.
+            I build VR prototypes, evidence-review tools and gameplay systems.
           </div>
         </div>
       </div>

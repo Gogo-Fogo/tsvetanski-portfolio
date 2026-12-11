@@ -1,4 +1,4 @@
-import { ActionLinks, CardGrid, CaseStudyHeader, CaseStudyShell, Prose, Section } from '@/components/case-study/case-study';
+import { CardGrid, CaseStudyHeader, CaseStudyShell, Prose, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
 import { projectMetadata } from '@/content/project-helpers';
@@ -73,12 +73,11 @@ export default function BlackDiceEnginePage() {
         slug={slug}
         lede={
           <p>
-            A tabletop RPG platform that runs on the host&apos;s machine: a Game Master dashboard, player screens on phones, campaign memory,
-            dice and state services, and optional AI or locally generated media. The rules services, not the language model, control the
-            game state. Solo project.
+            I&apos;m building a tabletop RPG engine that runs on the host&apos;s machine and serves a dashboard to the GM and companion screens
+            to players&apos; phones. The prototype has a dice endpoint and session snapshots. The design gives the rules services control of
+            campaign state and lets the GM review actions suggested by a language model.
           </p>
         }
-        actions={<ActionLinks links={[{ href: 'https://github.com/Gogo-Fogo/black-dice-engine', label: 'Source on GitHub', primary: true }]} />}
         hero={
           <LightboxImage
             src="/images/projects/black-dice-engine/black-dice-engine-banner.png"
@@ -101,13 +100,12 @@ export default function BlackDiceEnginePage() {
           intro={
             <>
               <p>
-                AI-assisted tabletop tools drift, forget canon, invent contradictory state, or send private material to remote services.
-                Virtual tabletops also split narration, memory, media, rules bookkeeping and player sheets across too many apps.
+                If the model narrates a successful roll, the game still needs to check whether the player actually rolled and whether the move is legal.
+                The rule checks and the narration run through separate services.
               </p>
               <p>
-                Black Dice Engine puts those jobs in one local runtime: the GM gets narration support and deterministic state tools, players
-                get light companion views, the campaign gets structured memory, and generated content passes through clear schemas,
-                permissions and approvals.
+                The architecture calls for structured campaign memory and schema and permission checks on generated requests. The GM reviews
+                proposed actions before they change the session.
               </p>
             </>
           }
@@ -120,7 +118,7 @@ export default function BlackDiceEnginePage() {
           title="Architecture"
           intro={
             <p>
-              Deliberately not a tangled mesh: the GM dashboard and player phones talk to one local game server, which coordinates dice, state,
+              The GM dashboard and player phones connect to one local game server, which coordinates dice, state,
               memory, AI, media, runtime health and persistence.
             </p>
           }

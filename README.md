@@ -1,8 +1,8 @@
 # tsvetanski.com
 
-Source for **[tsvetanski.com](https://www.tsvetanski.com)**, the portfolio of Georgi Tsvetanski:
-simulation, XR and gameplay systems, case studies and creative work. Built with Next.js (App
-Router), React, TypeScript and Tailwind CSS, deployed on Vercel.
+[tsvetanski.com](https://www.tsvetanski.com) is my portfolio for simulation, XR, gameplay
+systems and creative work. The site uses the Next.js App Router, React, TypeScript and
+Tailwind CSS. Vercel hosts the production build.
 
 The code is public so you can see how the site is built. The writing, artwork, videos and
 documents under `public/` and `art-source/` are © Georgi Tsvetanski unless a page says
@@ -22,8 +22,8 @@ Before pushing, `npm run lint` and `npm run build` must both pass.
 
 | Path | What's there |
 |---|---|
-| `src/content/` | The project registry and category labels that every page reads from |
-| `src/app/` | Routes: homepage, `projects` (the full list) and `projects/<slug>` case studies, `about`, `creative`, `cpse`, sitemap, share image |
+| `src/content/` | Project registry, category labels and articles from the USG Student Blog |
+| `src/app/` | Routes: homepage, `projects` (the full list) and `projects/<slug>` case studies, `about`, `creative`, `animation`, `writing`, `cpse`, sitemap and share image |
 | `src/components/` | Site shell (`site/`), case-study kit (`case-study/`), shared UI (`ui/`), lightboxes, command palette, degree graph |
 | `public/images/` | Site images; case-study media lives in `public/images/projects/<slug>/` |
 | `art-source/` | Full-resolution artwork; `scripts/build-creative-art.py` builds the `/creative` gallery from it |

@@ -1,5 +1,4 @@
 import {
-  ActionLinks,
   BulletList,
   CardGrid,
   CaseStudyHeader,
@@ -20,7 +19,6 @@ export const metadata = projectMetadata(
 );
 
 const IMG = '/images/projects/protocol-failsafe';
-const REPO = 'https://github.com/Gogo-Fogo/protocol-failsafe';
 
 // Screenshots still to capture (real ones only): the chat page answering "how do I stop severe
 // bleeding" with the card on top and cited sources, the library home, and a printed card.
@@ -31,7 +29,7 @@ const glance = [
   { label: 'My role', value: 'Designed and directed it; built it with Claude Code as an AI pair' },
   { label: 'Built with', value: 'Python (standard library only), Ollama, Kiwix, Windows and macOS launchers' },
   { label: 'Runs on', value: 'Windows desktop with a GPU (power on); Intel MacBook on battery (power out)' },
-  { label: 'Result', value: 'Running on both machines, tested with no network; public repo with an agent setup guide' },
+  { label: 'Result', value: 'Tested offline on Windows and macOS' },
 ] as const;
 
 const constraints = [
@@ -152,7 +150,7 @@ const verification = [
     <strong>Checked library files.</strong> Every library download is verified against the SHA-256 that Kiwix publishes.
   </>,
   <>
-    <strong>Scrubbed before going public.</strong> All files and the full git history were checked for personal details, and commit emails
+    <strong>Reviewed for personal data.</strong> All files and the full git history were checked for personal details, and commit emails
     were rewritten to the GitHub no-reply address.
   </>,
 ];
@@ -175,9 +173,9 @@ export default function ProtocolFailsafePage() {
         slug={slug}
         lede={
           <p>
-            When the power, internet and phones are out, this kit still answers questions. A local AI replies only from an offline library
-            and cites its sources, and printed first-aid cards cover the moments with no device at all. I designed it, directed the build
-            with Claude Code, and chose every model by measuring it on the two machines it runs on.
+            I designed a household emergency reference kit with a searchable offline library, a local model that cites the passages it uses,
+            and printed first-aid cards. I directed the build with Claude Code and chose the models after testing them on a Windows
+            desktop and an Intel MacBook.
           </p>
         }
         hero={
@@ -193,7 +191,6 @@ export default function ProtocolFailsafePage() {
         }
         heroCaption="How a question is answered. Everything runs on the machine; nothing goes to the internet."
         glance={glance}
-        actions={<ActionLinks links={[{ href: REPO, label: 'Source on GitHub', primary: true }]} />}
       />
 
       <CaseStudyBody toc={toc}>
@@ -202,9 +199,8 @@ export default function ProtocolFailsafePage() {
           title="The problem"
           intro={
             <p>
-              When power, internet or cell service is out for days, a household loses every tool it normally uses to look things up. The
-              goal: a kit that still answers practical questions, from stopping bleeding to keeping food and water safe, on hardware the
-              household already owns.
+              The kit addresses a practical question during an outage. Can you find the right page on first aid, food or water safety when
+              cell service is down and the only computer available is on battery?
             </p>
           }
         >
@@ -278,17 +274,15 @@ export default function ProtocolFailsafePage() {
 
         <Section
           id="setup"
-          title="Setup by any AI agent"
+          title="Setup guide"
           intro={
             <>
               <p>
-                The public repo&apos;s <code>AGENTS.md</code> is a setup protocol. Anyone can tell their coding agent to clone the repo and
-                follow it. The agent checks the system, memory, GPU and free disk space, recommends a library size and model, asks before
-                big downloads or system changes, installs, tests with the internet off, and walks through the checklists.
+                I wrote a setup guide in <code>AGENTS.md</code>. It checks memory, GPU and free disk space before recommending a library size
+                and model. The agent asks before large downloads or system changes, then verifies the installation with the network off.
               </p>
               <p>
-                The repo is free for non-commercial use under CC BY-NC 4.0 and states clearly that it is not medical advice and does not
-                replace emergency services or a first-aid class.
+                The setup guide directs households to use the kit alongside emergency services and first-aid training.
               </p>
             </>
           }
@@ -314,8 +308,7 @@ export default function ProtocolFailsafePage() {
             <>
               <p>
                 The kit runs on a Windows desktop and an Intel MacBook with no network: about 7–12 s per answer on the GPU, about 50 s on the
-                laptop CPU, and a plain refusal when the library has no answer. A generalised version is public, with a setup guide any AI
-                agent can follow.
+                laptop CPU, and a plain refusal when the library has no answer.
               </p>
               <p>
                 My part: the requirements, the answer pipeline design, the safety rules, model selection, the tests on both machines and the
@@ -323,9 +316,7 @@ export default function ProtocolFailsafePage() {
               </p>
             </>
           }
-        >
-          <ActionLinks links={[{ href: REPO, label: 'Source on GitHub', primary: true }]} />
-        </Section>
+        />
       </CaseStudyBody>
 
       <CaseStudyFooter slug={slug} />

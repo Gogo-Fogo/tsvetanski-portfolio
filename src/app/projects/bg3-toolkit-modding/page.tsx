@@ -56,7 +56,7 @@ export default function Bg3ToolkitModdingPage() {
       />
 
       <CaseStudyBody>
-        <Section id="what-i-build" title="What I can do so far">
+        <Section id="what-i-build" title="What I script in the Toolkit">
           <CardGrid items={skills} columns={2} />
         </Section>
 

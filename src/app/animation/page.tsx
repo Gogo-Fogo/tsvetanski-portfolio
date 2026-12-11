@@ -44,7 +44,7 @@ export default function AnimationPage() {
           <ArtGallery pieces={animationSelected} label="selected pieces" visible={animationSelected.length} curated />
         </Section>
 
-        <Section id="practice" title="Where I applied it" intro={<p>The same skills became part of finished games and media work.</p>}>
+        <Section id="practice" title="Work after the degree">
           <Figure caption="The pug rig I built and animated for the Cranky game jam.">
             <LightboxImage src="/images/CRANKY_Animation_Blender_Rigging.png" alt="Cranky pug rig and animation controls in Blender" width={3840} height={2043} sizes="(min-width: 1024px) 1000px, 90vw" className="h-auto w-full" roundedClassName="rounded-none" />
           </Figure>
@@ -55,7 +55,7 @@ export default function AnimationPage() {
           </div>
         </Section>
 
-        <Section id="testudo" title="A 3D project for the campus" intro={<p>My animation and 3D skills also helped make something students can see at the Universities at Shady Grove.</p>}>
+        <Section id="testudo" title="Testudo at the Universities at Shady Grove">
           <Prose>
             <p>I improved an existing Testudo 3D model for printing, then printed it with CPSE. I painted the turtle and invited other students to contribute to the finish. The completed piece stands in front of the USG library.</p>
             <p>At the Montgomery County Chamber of Commerce Business Awards Dinner, Montgomery College President Dr. Jermaine F. Williams recognized me from the Testudo project. He shared this group photo with me and fellow students.</p>
@@ -73,7 +73,7 @@ export default function AnimationPage() {
           })} />
         </Section>
 
-        <Section id="archive" title="Coursework archive" intro={<p>3D studies, digital illustration and traditional drawing. The selected work above shows the clearest animation process; the archive shows its broader art foundation.</p>}>
+        <Section id="archive" title="Coursework archive" intro={<p>Rigging and modelling exercises, environment art, and studies in charcoal, pencil and paint.</p>}>
           {animationCategories.map((category) => (
             <div key={category.id} className={styles.group}>
               <Prose><h3>{category.label}</h3><p>{category.blurb}</p></Prose>

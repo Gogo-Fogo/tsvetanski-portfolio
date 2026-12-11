@@ -226,8 +226,8 @@ export default function PrinceOfPersiaModPage() {
         lede={
           <>
             <p>
-              A playable character mod that turns time travel into a risky deckbuilder resource: earn Sand, use the Medallion of Time to
-              rewind bad futures, and accept that every stolen second brings the Dahaka closer.
+              In this Slay the Spire 2 character mod, you spend Sand through the Medallion of Time to rewind a turn. Each rewind advances
+              the Dahaka&apos;s pursuit.
             </p>
             <p>
               Solo project. I built the character, combat systems, pursuit encounter, audio layer and presentation pipeline inside Slay the
@@ -255,9 +255,8 @@ export default function PrinceOfPersiaModPage() {
           title="The rewind system"
           intro={
             <p>
-              Rewind is the centrepiece because it touches almost every fragile part of combat. A partial undo would be easier, but it
-              wouldn&apos;t survive real fights with generated cards, powers, relic counters, changing enemy rosters and a live hand UI. Six
-              problems had to be solved:
+              Rewinding a turn means restoring generated cards, powers, relic counters and the enemy roster from the snapshot. The hand UI
+              also has to reflect the restored state.
             </p>
           }
         >
@@ -327,8 +326,8 @@ export default function PrinceOfPersiaModPage() {
           title="Art and presentation"
           intro={
             <p>
-              The art is still in beta and uses ComfyUI-assisted concept output in places, so my claim is the production pass around it:
-              choosing assets, cleaning sprites and mattes, cutting puppet layers, baking UI, and wiring it all to live game state.
+              Some of the beta art uses ComfyUI-assisted concepts. I chose the assets, cleaned the sprites and mattes, cut the puppet layers,
+              baked the UI assets and connected them to the game state.
             </p>
           }
         >

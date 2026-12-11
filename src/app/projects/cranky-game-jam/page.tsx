@@ -67,7 +67,7 @@ export default function CrankyGameJamPage() {
               the theme &quot;Make Me Laugh&quot;. The movement is intentionally clunky, inspired by Party Animals and Fall Guys.
             </p>
             <p>
-              I was the project manager and built the pug: model, rig, textures and animation. Not to be confused with my later solo follow-up,{' '}
+              I was the project manager and built the pug: model, rig, textures and animation. I later made a solo follow-up,{' '}
               <a href="/projects/cranky-squirrel-annihilator">Cranky: The Squirrel Annihilator</a>.
             </p>
           </>

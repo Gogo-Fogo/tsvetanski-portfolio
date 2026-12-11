@@ -72,14 +72,14 @@ export default function AboutPage() {
           </h1>
           <div className={styles.bio}>
             <p>
-              I&apos;m Georgi Tsvetanski, a game developer and designer working where simulation, XR and gameplay systems meet. From 2021 to
-              2024 I worked on Shinobi Story, a live Naruto MMORPG with over a million downloads, moving from player support into animation,
-              content and mentoring developers.
+              I&apos;m Georgi Tsvetanski. I started on Shinobi Story in player support, hearing from the people who played it. From 2021 to 2024
+              my work expanded to animation, producing new content and helping new developers get started. The game passed a million
+              downloads.
             </p>
             <p>
-              Since then I&apos;ve built VR prototypes, research tools and engines: an Unreal evidence-review prototype for an Army Research
-              Laboratory client project, a VR safety simulator for a Baltimore nonprofit, and a local-first tabletop RPG engine. I&apos;m studying
-              Simulation and Game Design at the University of Baltimore.
+              I study Simulation and Game Design at the University of Baltimore. I built an Unreal prototype for reviewing crisis evidence on
+              an Army Research Laboratory client project and worked on a VR dirt-bike safety prototype for Baltimore nonprofit B-360.
+              On my own, I&apos;m prototyping a tabletop RPG engine that runs on the host&apos;s computer.
             </p>
           </div>
           <div className={styles.actions}>

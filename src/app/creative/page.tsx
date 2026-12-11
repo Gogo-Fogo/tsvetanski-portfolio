@@ -172,7 +172,7 @@ export default async function CreativePage() {
         <Block
           id="illustration"
           title="Illustration"
-          intro={<p>Digital painting, model sheets, icons and environment lighting, then the charcoal and pencil studies underneath it all.</p>}
+          intro={<p>Digital paintings, model sheets, icons and environment lighting studies, alongside charcoal and pencil drawings.</p>}
         >
           {animationCategories
             .filter((category) => category.id !== '3d')
