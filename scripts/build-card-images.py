@@ -48,6 +48,7 @@ CARDS: dict[str, tuple[str, tuple[float, float]]] = {
     "the-signal": ("images/Banner_TheSignal.jpg", (0.5, 0.5)),
     "the-last-paycheck": ("images/TheLastPaycheck_Banner.png", (0.5, 0.5)),
     "black-dice-engine": ("images/projects/black-dice-engine/black-dice-home-card.jpg", (0.5, 0.5)),
+    "gogos-ports": ("images/projects/gogos-ports/patapon-showcase.jpg", (0.5, 0.5)),
     "ami-research-companion": ("images/projects/ami/ami-chat-evidence-illustrated.png", (0.5, 0.3)),
     # Placeholder: a pipeline diagram until a real capture of the chat page exists.
     "protocol-failsafe": ("images/projects/protocol-failsafe/protocol-failsafe-pipeline-diagram.png", (0.5, 0.5)),
