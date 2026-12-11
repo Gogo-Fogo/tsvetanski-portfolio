@@ -72,7 +72,7 @@ export default function AboutPage() {
           </h1>
           <div className={styles.bio}>
             <p>
-              I&apos;m Georgi Tsvetanski. I started on Shinobi Story in player support, hearing from the people who played it. From 2021 to 2024
+              I&apos;m Georgi Tsvetanski. I started on Shinobi Story, a live Naruto MMORPG, in player support, hearing from the people who played it. From 2021 to 2024
               my work expanded to animation, producing new content and helping new developers get started. The game passed a million
               downloads.
             </p>
