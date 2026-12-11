@@ -56,8 +56,8 @@ export default async function CpsePage() {
         slug={slug}
         lede={
           <p>
-            In two media roles at the University of Maryland&apos;s Cyber-Physical Systems Engineering program, I built videos, interviews,
-            weekly social content and campaign graphics that made its people and opportunities easier for prospective students to see.
+            I filmed interviews, edited program videos and ran weekly social campaigns for the University of Maryland&apos;s Cyber-Physical
+            Systems Engineering program. The work gave prospective students a look at who teaches there and what they could make.
           </p>
         }
         hero={
@@ -76,7 +76,7 @@ export default async function CpsePage() {
       />
 
       <CaseStudyBody>
-        <Section id="impact" title="Building the program’s digital portfolio" intro={<p>Students considering a technical program need to see the people, projects and experiences behind its name. I helped CPSE show those through a steady mix of video and social media. During my tenure, the program grew from about 6–8 students per semester to roughly three times that size.</p>}>
+        <Section id="impact" title="Video production and outreach">
           <BulletList items={impact} />
         </Section>
 
@@ -92,7 +92,7 @@ export default async function CpsePage() {
           <ActionLinks links={[{ href: 'https://www.youtube.com/@UMDCPSE', label: 'UMD CPSE YouTube channel' }]} />
         </Section>
 
-        <Section id="graphics" title="Program graphics" intro={<p>Supporting pieces for program promotion and information. Open an image to see it more closely.</p>}>
+        <Section id="graphics" title="Program graphics">
           <MediaGrid columns={2}>
             {assets.map((asset) => (
               <Figure key={asset.src} caption={asset.caption}>
@@ -102,7 +102,7 @@ export default async function CpsePage() {
           </MediaGrid>
         </Section>
 
-        <Section id="testudo" title="Testudo at USG" intro={<p>One collaboration took my 3D work beyond the screen and into a shared campus space.</p>}>
+        <Section id="testudo" title="Testudo at USG">
           <Prose><p>I improved a Testudo model for 3D printing, printed it with CPSE, and painted it with contributions from other students. The finished turtle stands in front of the Universities at Shady Grove library. Read my USG blog post, <Link href={testudoPostPath}>Testudo Joins USG!</Link>, or <Link href="/animation#testudo">see my photo with Montgomery College President Dr. Jermaine F. Williams</Link>.</p></Prose>
         </Section>
       </CaseStudyBody>

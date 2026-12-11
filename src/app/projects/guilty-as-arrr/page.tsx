@@ -93,7 +93,7 @@ export default function GuiltyAsArrrPage() {
           intro={
             <p>
               Midway through, a teammate left the class. That forced a full scope reset and moved more of the implementation, testing and
-              delivery onto me. Instead of over-promising, I narrowed the project to a working multiplayer slice we could finish and test.
+              delivery onto me. I cut scope to the lobby, proximity voice and the cues players needed to know who could hear them.
             </p>
           }
         >

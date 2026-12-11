@@ -45,8 +45,8 @@ const productScreens = [
     alt: 'FEH Barracks Tavern screen with social panel, stage avatars, and friends list',
     width: 1240,
     height: 1436,
-    title: 'Tavern Social Surface',
-    caption: 'The Tavern pushes the product past plain CRUD by giving the collection app a social lounge, avatar stage, and friend-state layer.',
+    title: 'Tavern',
+    caption: 'The Tavern shows player avatars and friend status.',
     popupCaption:
       'Current Tavern capture showing the stage presentation, friend management panel, and social features beyond collection management.',
   },
@@ -192,8 +192,8 @@ export default function FehBarracksManagerPage() {
                 roster that keeps changing. I wanted one place to keep that usable across devices.
               </p>
               <p>
-                That turned into real systems work fast. The app had to feel like a proper collection manager while surviving unstable source
-                data, naming mismatches, release maintenance and the cost of shipping a lot of game art.
+                The importer has to reconcile naming differences across sources as the roster changes. The Windows launcher handles the larger art
+                bundles separately from the browser experience.
               </p>
             </>
           }

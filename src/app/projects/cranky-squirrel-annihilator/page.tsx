@@ -51,9 +51,8 @@ export default function CrankySquirrelAnnihilatorPage() {
         lede={
           <>
             <p>
-              A solo Unity game: play a pug chasing squirrels with analog paw controls and physics-driven humour. I rebuilt it from the ground
-              up after the <a href="/projects/cranky-game-jam">2024 game jam version</a>, handling everything from the Blender model to the AI
-              and the WebGL build.
+              You alternate the front paws with two shoulder buttons or keys as you chase squirrels. I built this solo Unity version after the
+              {' '}<a href="/projects/cranky-game-jam">2024 game jam</a>, from the Blender pug model through squirrel AI and WebGL packaging.
             </p>
           </>
         }

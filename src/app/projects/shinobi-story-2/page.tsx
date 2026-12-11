@@ -73,7 +73,7 @@ export default function ShinobiStory2Page() {
         lede={
           <p>
             The Unreal Engine 5 follow-up to <a href="/projects/shinobi-story">Shinobi Story</a>. This page covers my two areas: the character
-            creator UI, which I designed and built end to end, and the C++ traversal layer I wrote on top of third-party movement plugins.
+            creator UI I designed and implemented, and the C++ traversal layer I wrote on top of third-party movement plugins.
           </p>
         }
         hero={

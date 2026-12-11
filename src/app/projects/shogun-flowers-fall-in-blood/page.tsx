@@ -52,8 +52,8 @@ export default function ShogunPage() {
         slug={slug}
         lede={
           <p>
-            A solo mobile tactics RPG in Unity. I built the first combat prototype in May 2025. The March 2026 build is narrower on purpose:
-            one battle slice, a portrait-first HUD and cleaner support scenes, built properly before anything else is added.
+            I built the first combat prototype for this solo Unity tactics RPG in May 2025. For the March 2026 build, I focused on one battle,
+            reworked the HUD for portrait orientation and rebuilt the summon, barracks and settings scenes.
           </p>
         }
         hero={
@@ -106,8 +106,8 @@ export default function ShogunPage() {
           title="Support scenes"
           intro={
             <p>
-              Outside combat I rebuilt the summon, barracks and settings scenes so they behave like real scenes, not loose placeholders, and so
-              scene view and play mode stop drifting apart. Combat is still the main build target.
+              I rebuilt the summon, barracks and settings scenes to make their layouts consistent between Unity&apos;s Scene view and Play mode.
+              Combat is still the main build target.
             </p>
           }
         >

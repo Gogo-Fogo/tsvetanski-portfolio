@@ -71,7 +71,7 @@ const cleanupStages = [
     title: 'Raw Source Sheet',
     src: '/images/projects/comfyui-production-pipeline/prince-source-sheet.png',
     alt: 'Generated Prince-style asset sheet used as source material for cleanup',
-    caption: 'Source sheet: generated/source material is treated as raw production input, not a finished game asset.',
+    caption: 'The source sheet still includes the background and pieces to separate.',
   },
   {
     title: 'Mask Extraction',
@@ -83,7 +83,7 @@ const cleanupStages = [
     title: 'Final Clean Sheet',
     src: '/images/projects/comfyui-production-pipeline/prince-final-clean-sheet.png',
     alt: 'Final cleaned Prince-style asset sheet',
-    caption: 'Final clean sheet: the output is organized enough to become reference, matte source, or presentation material.',
+    caption: 'The cleaned sheet can serve as reference, a matte source or presentation material.',
   },
 ];
 
@@ -129,8 +129,8 @@ export default function ComfyUiProductionPipelinePage() {
               tabletop tools.
             </p>
             <p>
-              AI-assisted images are labelled as such. My claim is the engineering around generation: workflow metadata, job routing, review
-              points, cleanup and getting assets into a project.
+              I built the job router and workflow registry, and I do the cleanup before the exports go into a project. I label AI-assisted images
+              in the examples.
             </p>
           </>
         }

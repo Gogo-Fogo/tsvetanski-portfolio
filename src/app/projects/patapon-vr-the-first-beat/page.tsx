@@ -58,8 +58,8 @@ export default function PataponVrPage() {
         slug={slug}
         lede={
           <p>
-            A design concept for a VR prequel to Sony&apos;s Patapon series. You ride a chariot and physically drum commands to lead an army
-            through a roguelite expedition. It&apos;s a game design document, not a build; this page is the short version.
+            I wrote a game design document for a VR prequel to Sony&apos;s Patapon series. You ride a chariot and drum commands by hand
+            to lead an army through a roguelite expedition.
           </p>
         }
         hero={
