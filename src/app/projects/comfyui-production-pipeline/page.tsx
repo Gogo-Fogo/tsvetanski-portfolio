@@ -1,6 +1,7 @@
 import { CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Figure, MediaGrid, Prose, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
+import LightboxLocalVideo from '@/components/lightbox-local-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'comfyui-production-pipeline' as const;
@@ -134,24 +135,34 @@ export default function ComfyUiProductionPipelinePage() {
             </p>
           </>
         }
+        heroBeforeLede
         hero={
-          <LightboxImage
-            src="/images/projects/comfyui-production-pipeline/workflow-dahaka-cleanup-graph.png"
-            alt="ComfyUI cleanup graph: two background-removal passes, a mask combine and alpha join on a Dahaka asset sheet"
-            width={1920}
-            height={1080}
-            priority
-            className="h-auto w-full"
+          <LightboxLocalVideo
+            src="/videos/projects/comfyui-production-pipeline/comfyui-production-pipeline-showcase-web.mp4"
+            poster="/videos/projects/comfyui-production-pipeline/comfyui-production-pipeline-showcase-poster.webp"
+            title="ComfyUI Production Pipeline demo"
+            triggerLabel="Watch demo · 0:37"
+            className="aspect-video"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="The Dahaka cleanup graph: two background-removal passes, mask combination, eraser repair and an alpha join before the final sheet export."
+        heroCaption="A sprite cleanup walkthrough from the raw sheet to the transparent export."
         glance={glance}
       />
 
       <CaseStudyBody>
         <Section id="pipeline" title="Pipeline shape">
           <CardGrid items={pipelineItems} />
+          <Figure caption="The Dahaka cleanup graph combines multiple masks, repairs the edges and joins the alpha channel before export.">
+            <LightboxImage
+              src="/images/projects/comfyui-production-pipeline/workflow-dahaka-cleanup-graph.png"
+              alt="ComfyUI cleanup graph with two background-removal passes, a mask combine and an alpha join"
+              width={1920}
+              height={1080}
+              className="h-auto w-full"
+              roundedClassName="rounded-none"
+            />
+          </Figure>
         </Section>
 
         <Section

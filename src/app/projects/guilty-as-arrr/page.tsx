@@ -12,6 +12,7 @@ import {
 } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
+import LightboxLocalVideo from '@/components/lightbox-local-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'guilty-as-arrr' as const;
@@ -67,18 +68,18 @@ export default function GuiltyAsArrrPage() {
             you stand is part of every private conversation and accusation. I led the team, built the core systems and ran the playtests.
           </p>
         }
+        heroBeforeLede
         hero={
-          <LightboxImage
-            src={`${IMG}/deck-helm.png`}
-            alt="First-person view of the ship deck and helm with a tropical island behind"
-            width={2231}
-            height={957}
-            priority
-            className="h-auto w-full"
+          <LightboxLocalVideo
+            src="/videos/projects/guilty-as-arrr/guilty-as-arrr-showcase-web.mp4"
+            poster="/videos/projects/guilty-as-arrr/guilty-as-arrr-showcase-poster.webp"
+            title="Guilty As Arrr showcase"
+            triggerLabel="Watch showcase · 0:34"
+            className="aspect-video"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="The ship deck in the playable build."
+        heroCaption="Playtest captures and a diagram of how proximity voice works on the ship."
         glance={glance}
       />
 

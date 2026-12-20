@@ -13,7 +13,7 @@ import {
 } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
-import LightboxVideo from '@/components/lightbox-video';
+import LightboxLocalVideo from '@/components/lightbox-local-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'shonen-showdown' as const;
@@ -92,18 +92,21 @@ export default function ShonenShowdownPage() {
             data everyone else builds on.
           </p>
         }
+        heroBeforeLede
         hero={
-          <div className="aspect-video">
-            <LightboxVideo
-              embedUrl="https://www.youtube.com/embed/CIesifEUpTg"
-              thumbnailUrl="https://img.youtube.com/vi/CIesifEUpTg/maxresdefault.jpg"
-              title="Shonen Showdown gameplay prototype"
-              className="h-full w-full object-cover"
-              roundedClassName="rounded-none"
-            />
-          </div>
+          <LightboxLocalVideo
+            src="/videos/projects/shonen-showdown/shonen-showdown-showcase-web.mp4"
+            poster="/videos/projects/shonen-showdown/shonen-showdown-showcase-poster.webp"
+            title="Shonen Showdown gameplay showcase"
+            triggerLabel="Watch gameplay · 0:38"
+            popupCaption="Card play and attack targeting from both sides of a recorded duel."
+            popupCtaHref="https://www.youtube.com/watch?v=CIesifEUpTg"
+            popupCtaLabel="Full prototype recording"
+            className="aspect-video"
+            roundedClassName="rounded-none"
+          />
         }
-        heroCaption="Gameplay prototype."
+        heroCaption="Card play and attack targeting from both sides of a recorded duel."
         glance={glance}
       />
 

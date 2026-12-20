@@ -25,6 +25,9 @@ const PAGES = [
   { name: "shinobi", path: "/projects/shinobi-story", viewports: ["desktop", "mobile"] },
   { name: "prince", path: "/projects/prince-of-persia-warrior-within-mod", viewports: ["desktop", "mobile"] },
   { name: "protocol-failsafe", path: "/projects/protocol-failsafe", viewports: ["desktop", "tablet", "mobile"] },
+  { name: "comfyui-production-pipeline", path: "/projects/comfyui-production-pipeline", viewports: ["desktop", "tablet", "mobile"] },
+  { name: "shonen-showdown", path: "/projects/shonen-showdown", viewports: ["desktop", "tablet", "mobile"] },
+  { name: "guilty-as-arrr", path: "/projects/guilty-as-arrr", viewports: ["desktop", "tablet", "mobile"] },
 ];
 
 const END_OF_PAGE = [
