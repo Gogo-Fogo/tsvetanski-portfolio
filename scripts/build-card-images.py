@@ -30,7 +30,7 @@ CARDS: dict[str, tuple[str, tuple[float, float]]] = {
     "vr-drift-simulator": ("images/DriftImmersive_Banner.png", (0.5, 0.5)),
     "patapon-vr-the-first-beat": ("images/projects/patapon-vr/patapon-boss-battle.png", (0.5, 0.5)),
     "shinobi-story": ("images/ShinobiStoryHeroClean.png", (0.5, 0.45)),
-    "shinobi-story-2": ("images/projects/shinobi-story-2/character-creator-in-engine.jpg", (0.5, 0.5)),
+    "shinobi-story-2": ("images/projects/shinobi-story-2/rust-rooftop-lineup.jpg", (0.52, 0.5)),
     "lizard-wizard": ("https://i.ytimg.com/vi/mwi88rrtq5g/maxresdefault.jpg", (0.5, 0.5)),
     "shonen-showdown": ("images/projects/shonen-showdown/duel-fp-01.png", (0.5, 0.5)),
     "prince-of-persia-warrior-within-mod": (

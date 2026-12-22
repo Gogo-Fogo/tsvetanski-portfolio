@@ -98,7 +98,7 @@ export default async function ShinobiStoryPage() {
           <VideoGrid items={moreVideos} />
           <Prose>
             <p>
-              I’m building the character creator and traversal systems for <Link href="/projects/shinobi-story-2">the Unreal Engine 5 sequel</Link>.
+              I’m building the characters and jutsu for <Link href="/projects/shinobi-story-2">Shinobi Story 2</Link>, which now runs on our team’s own Rust engine.
             </p>
           </Prose>
         </Section>
