@@ -29,6 +29,7 @@ const toc = [
   { id: 'movement', label: 'Movement' },
   { id: 'jutsu', label: 'Jutsu' },
   { id: 'combat', label: 'Taijutsu and duels' },
+  { id: 'opening', label: 'Anime opening' },
 ];
 
 const team = [
@@ -371,6 +372,31 @@ export default function ShinobiStory2Page() {
               only run in the training ground.
             </p>
           </Split>
+        </Section>
+
+        <Section
+          id="opening"
+          title="Anime opening"
+          intro={
+            <p>
+              I also made a 90-second opening in the style of an anime intro. I staged the shots in our engine with our own characters and moves,
+              timed the cuts to the song, and drew extra effects on top, like the giant eye and the big splash.
+            </p>
+          }
+        >
+          <Figure
+            wide
+            caption="Song from the fan-made Shinobi Story opening by Loudcat and The Leaf Village, shared on the game's channel in 2022."
+          >
+            <LightboxVideo
+              embedUrl="https://www.youtube.com/embed/yIT0B4gwmwQ"
+              thumbnailUrl={`${IMG}/anime-opening-poster.webp`}
+              title="Shinobi Story 2 anime opening"
+              popupCaption="An anime-style opening made with the game's characters, moves and places."
+              className="aspect-video"
+              roundedClassName="rounded-none"
+            />
+          </Figure>
         </Section>
       </CaseStudyBody>
 
