@@ -25,6 +25,7 @@ const PAGES = [
   { name: "bg3", path: "/projects/bg3-toolkit-modding", viewports: ["desktop", "mobile"] },
   { name: "tur", path: "/projects/tur-workout-tracker", viewports: ["mobile"] },
   { name: "shinobi", path: "/projects/shinobi-story", viewports: ["desktop", "mobile"] },
+  { name: "shinobi-story-2", path: "/projects/shinobi-story-2", viewports: ["desktop", "tablet", "mobile"] },
   { name: "prince", path: "/projects/prince-of-persia-warrior-within-mod", viewports: ["desktop", "mobile"] },
   { name: "protocol-failsafe", path: "/projects/protocol-failsafe", viewports: ["desktop", "tablet", "mobile"] },
   { name: "comfyui-production-pipeline", path: "/projects/comfyui-production-pipeline", viewports: ["desktop", "tablet", "mobile"] },

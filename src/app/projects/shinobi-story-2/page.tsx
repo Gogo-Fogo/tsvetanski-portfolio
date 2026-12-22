@@ -1,62 +1,78 @@
-import { CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Figure, MediaGrid, Prose, Section, Split } from '@/components/case-study/case-study';
+import { CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Figure, MediaGrid, Section, Split } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
 import LightboxLocalVideo from '@/components/lightbox-local-video';
+import LightboxVideo from '@/components/lightbox-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'shinobi-story-2' as const;
 
 export const metadata = projectMetadata(
   slug,
-  'Unreal Engine 5 follow-up to Shinobi Story. I designed and built the character creator UI and wrote the C++ traversal layer: target leaps, tree dashes and wall runs.'
+  'A small team is making the follow-up to Shinobi Story in its own Rust and Bevy engine. I build the characters, their jutsu and the AI duels, and work on movement with Christopher.'
 );
 
 const IMG = '/images/projects/shinobi-story-2';
 
 const glance = [
-  { label: 'My role', value: 'Co-owner. Sole UI designer and implementer; traversal programmer alongside the team' },
-  { label: 'Ownership', value: 'Character creator UI: all mine. Traversal: my C++ layer on top of third-party movement plugins' },
-  { label: 'Built with', value: 'Unreal Engine 5, C++ and Blueprints, Mutable character customisation' },
-  { label: 'Status', value: 'Early prototype, in development' },
+  { label: 'My role', value: 'Co-owner. Characters, jutsu and duels, and movement with Christopher' },
+  { label: 'Team', value: 'Small team. Vlad: world, server and core combat. Christopher: movement, controls and camera' },
+  { label: 'Built with', value: 'Rust, Bevy, custom shaders, Python and Blender' },
+  { label: 'Status', value: 'In development. Moved to our own engine in November 2026' },
 ] as const;
 
 const toc = [
-  { id: 'creator', label: 'Character creator UI' },
-  { id: 'traversal', label: 'Traversal system' },
-  { id: 'combat', label: 'Combat sandbox' },
+  { id: 'team', label: 'Who does what' },
+  { id: 'engine', label: 'From Unreal to our own engine' },
+  { id: 'creator', label: 'Character creator' },
+  { id: 'look', label: 'Finding the look' },
+  { id: 'movement', label: 'Movement' },
+  { id: 'jutsu', label: 'Jutsu' },
+  { id: 'combat', label: 'Taijutsu and duels' },
 ];
 
-const uiDecisions = [
+const team = [
   {
-    title: 'Layered parchment',
-    body: 'I replaced the 3D card meshes with layers of parchment, brush lettering and ink icons to match the concept art.',
+    title: 'Georgi: characters and how they fight',
+    body: 'Character creator and wardrobe, the painted cel-shaded look, hair, hands and faces, wall running and chakra leaps, Shadow Clone and Crow Flight, taijutsu animation, AI duels, and the training ground where we try it all.',
   },
   {
-    title: 'Clean cutouts',
-    body: 'Frame, rope, cards and the confirm stamp were cut out with a Segment Anything workflow in my local ComfyUI. My export step strips the old white matte from soft edges and keeps thin rope gaps open.',
+    title: 'Vlad: the world and the server',
+    body: 'Terrain and map streaming, the in-game world editor, sky, clouds and weather, grass and lighting, the server behind multiplayer, the core combat rules, parties, inventory, chat and the main HUD.',
   },
   {
-    title: 'UI materials',
-    body: 'Shadows, a gold selection rim, warm grading, worn paper edges and the ground seal are UI materials with small HLSL expressions so they move with the cards.',
+    title: 'Christopher: movement and controls',
+    body: 'Movement together with me, first in Unreal and now in Rust. Controller support, tree jumping, camera controls, and NPCs that turn their heads to look.',
   },
 ];
 
-const traversalLayers = [
+const movement = [
   {
-    title: 'Third-party base: gravity and surface movement',
-    body: "Dynamic-gravity movement from a tutorial-derived plugin, OmniWalk for surface walking, and a marketplace targeting system. I kept these as reference and didn't edit the originals.",
+    title: 'Walls and ceilings',
+    body: 'Sprint at a wall and you run up it. Trunks, corners and ceilings work too. "Up" turns with the surface, and the camera follows without swapping left and right.',
   },
   {
-    title: 'My C++: traversal query',
-    body: 'USS2TraversalQueryComponent picks the best target from camera aim, WASD intent, distance and actor tags. I can change how surfaces score without editing the character class.',
+    title: 'Chakra leap',
+    body: 'A tap reaches 24 yards. Holding for about a third of a second stretches it to 68. The game checks the whole arc first, so a leap stops at an obstacle and never passes through it.',
   },
   {
-    title: 'My C++: leap, tree dash, wall run',
-    body: 'Separate components for leaping to a validated landing point, chaining tree-to-tree dashes and running along walls. My code moves the collision capsule while the animation controls the pose.',
+    title: 'Two jumps',
+    body: 'The second is a flip. A press just before landing still counts, and so does one just after running off an edge.',
   },
   {
-    title: 'My C++ and Blueprint: feedback',
-    body: 'Events like TargetLeapStarted and WallRunEnded let designers attach VFX, camera shake and audio in Blueprint without touching the movement maths.',
+    title: 'Code owns the position',
+    body: 'Animation follows the movement code and never moves the character itself. The movement rules have their own automated tests, separate from the graphics.',
+  },
+];
+
+const unrealLayers = [
+  {
+    title: 'Third-party base',
+    body: "Dynamic gravity from a tutorial-derived plugin, OmniWalk for surface walking, and a marketplace targeting system. I didn't edit the originals.",
+  },
+  {
+    title: 'My C++ on top',
+    body: 'A query that scored leap targets by camera aim, input, distance and tags, plus components for target leaps, tree dashes and wall runs.',
   },
 ];
 
@@ -67,117 +83,130 @@ export default function ShinobiStory2Page() {
         slug={slug}
         lede={
           <p>
-            For the Unreal sequel to <a href="/projects/shinobi-story">Shinobi Story</a>, I built the character creator UI and wrote the C++ that picks where a player can land.
+            A small team of us is making the follow-up to <a href="/projects/shinobi-story">Shinobi Story</a>. We started in Unreal, then decided
+            to build our own engine in Rust with Bevy. I make the characters: how they look, how they move, and how they fight.
           </p>
         }
         hero={
-          <LightboxLocalVideo
-            src="/media/shinobi-creator"
-            poster="/media/shinobi-creator-poster"
-            title="Shinobi Story 2 character creator walkthrough"
-            triggerLabel="Play the character creator walkthrough"
-            className="aspect-[1600/784] h-auto w-full object-cover"
+          <LightboxVideo
+            embedUrl="https://www.youtube.com/embed/T7-N6si_e1k"
+            thumbnailUrl={`${IMG}/tech-demo-poster.webp`}
+            title="Shinobi Story 2 technical demo"
+            popupCaption={'How far the team has come. Music: "Kengeki" by PeriTune, CC BY 4.0, edited for length.'}
+            className="aspect-video"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="Walkthrough of the character creator running in Unreal: switching talismans, sliders and options, and rotating the character (53 s, no sound)."
+        heroCaption={
+          <>
+            How far the team has come, all captured in the game.{' '}
+            <a href="https://youtu.be/T7-N6si_e1k" target="_blank" rel="noreferrer">
+              Watch on YouTube (1:35)
+            </a>
+            . Music:{' '}
+            <a href="https://peritune.com/blog/2021/08/17/kengeki/" target="_blank" rel="noreferrer">
+              &ldquo;Kengeki&rdquo; by PeriTune
+            </a>
+            ,{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+              CC BY 4.0
+            </a>
+            , edited for length.
+          </>
+        }
         glance={glance}
       />
 
       <CaseStudyBody toc={toc}>
         <Section
-          id="creator"
-          title="Character creator UI"
+          id="team"
+          title="Who does what"
           intro={
             <p>
-              Each paper tag selects a category. The tag swings forward and its controls appear on the banner below.
-              The tags originally jumped as they swayed through an angle of just ±0.6°. I turned off pixel snapping on the moving panels so they could move less than a pixel at a time.
+              My ninja run through Vlad&apos;s world, and his server carries their looks and jutsu to other players. Each feature starts as a
+              written spec in our shared repository. My work goes to him as a pull request.
             </p>
           }
         >
+          <CardGrid items={team} columns={3} />
           <MediaGrid>
-            <Figure caption="The approved art target (concept round 2, option 4).">
+            <Figure caption="Both halves together: two players on one server, each seen from their own game window.">
               <LightboxImage
-                src={`${IMG}/character-creator-target.jpg`}
-                alt="Talisman fan concept used as the art target"
-                width={1561}
-                height={1008}
+                src={`${IMG}/rust-multiplayer.jpg`}
+                alt="Two game windows side by side. Kuro Isana and Aki Mori stand facing each other in the village, each window showing the other player"
+                width={1600}
+                height={900}
                 className="h-auto w-full"
                 roundedClassName="rounded-none"
               />
             </Figure>
-            <Figure caption="The creator in engine (play-in-editor capture, version 17).">
+            <Figure caption="Vlad's world editor, placing a mesa from inside the running game.">
+              <LightboxImage
+                src={`${IMG}/rust-world-editor.jpg`}
+                alt="World editor with a tool list, a row of landform stamps and a wireframe preview over a new red-sided mesa"
+                width={1600}
+                height={900}
+                className="h-auto w-full"
+                roundedClassName="rounded-none"
+              />
+            </Figure>
+          </MediaGrid>
+        </Section>
+
+        <Section
+          id="engine"
+          title="From Unreal to our own engine"
+          intro={
+            <>
+              <p>
+                In Unreal Engine 5 I had a character creator and a rough shadow clone: a stock mannequin that wandered off and disappeared.
+                Christopher and I worked on the movement together, with wall running and leaps in C++. Then we decided to build our own engine in Rust, with Bevy underneath. The first commit is from 29
+                November 2026.
+              </p>
+              <p>
+                The Unreal code couldn&apos;t come along, and neither could assets licensed only for Unreal. The designs could. I rebuilt the
+                creator and the clone, which now wears your face and follows you up a wall. Christopher and I are porting the movement and
+                improving it as we go.
+              </p>
+            </>
+          }
+        >
+          <MediaGrid>
+            <Figure caption="Before: my character creator in Unreal, version 17.">
               <LightboxImage
                 src={`${IMG}/character-creator-in-engine.jpg`}
-                alt="Shinobi Story 2 character creator in Unreal: hanging parchment talismans, a slider banner and a Confirm Ninja stamp"
+                alt="Unreal version of the character creator, with hanging parchment talismans, a slider banner and a Confirm Ninja stamp"
                 width={863}
                 height={487}
                 className="h-auto w-full"
                 roundedClassName="rounded-none"
               />
             </Figure>
+            <Figure caption="Now: the same talisman design in our Rust engine, with new characters.">
+              <LightboxImage
+                src={`${IMG}/rust-creator-hair.jpg`}
+                alt="Rust version of the character creator on the hair page, with a cel-shaded ninja in close-up"
+                width={1600}
+                height={900}
+                className="h-auto w-full"
+                roundedClassName="rounded-none"
+              />
+            </Figure>
           </MediaGrid>
-          <Prose>
-            <p>
-              I recorded 565 frames in the Unreal editor. Slate widget updates averaged 0.067 ms per frame, while GPU time averaged
-              21.085 ms. The preview ran at about 47 FPS. The capture showed steady frame times while the tags moved.
-            </p>
-            <p>I still need to check controller input and other aspect ratios.</p>
-          </Prose>
-          <DeepDive summary="Artwork, materials and UI checks">
-            <CardGrid items={uiDecisions} />
+          <DeepDive summary="More from the Unreal version">
+            <CardGrid items={unrealLayers} columns={2} />
             <MediaGrid>
-              <Figure caption="In engine: the Face page, with previous/next arrows on the shape talismans.">
-                <LightboxImage
-                  src={`${IMG}/character-creator-face.jpg`}
-                  alt="In-engine character creator on the Face page"
-                  width={863}
-                  height={487}
-                  className="h-auto w-full"
+              <Figure caption="The Unreal creator in use (53 s, no sound).">
+                <LightboxLocalVideo
+                  src="/media/shinobi-creator"
+                  poster="/media/shinobi-creator-poster"
+                  title="Shinobi Story 2 character creator in Unreal"
+                  triggerLabel="Play the Unreal walkthrough"
+                  className="aspect-[1600/784] h-auto w-full object-cover"
                   roundedClassName="rounded-none"
                 />
               </Figure>
-              <Figure caption="The landing menu (version 19) shares the creator's paper grain and seal.">
-                <LightboxImage
-                  src={`${IMG}/landing-menu.jpg`}
-                  alt="Landing menu with two parchment buttons, Create Your Ninja and Exit"
-                  width={863}
-                  height={487}
-                  className="h-auto w-full"
-                  roundedClassName="rounded-none"
-                />
-              </Figure>
-            </MediaGrid>
-            <p id="verification">
-              Across 19 versions I compared play-mode screenshots with the art target, compiled with warnings as errors
-              and checked the log for Blueprint errors.
-            </p>
-          </DeepDive>
-        </Section>
-
-        <Section
-          id="traversal"
-          title="Traversal system"
-          intro={
-            <p>
-              If I aim at a branch while moving forward, the query scores nearby targets against the camera and movement direction.
-              The leap component checks the landing before moving the player.
-            </p>
-          }
-        >
-          <CardGrid items={traversalLayers} columns={2} />
-          <DeepDive summary="How I split up the movement code">
-            <p>
-              One component used to handle input, target selection, movement and effects. I separated them so a teammate
-              can change the camera shake on landing without editing the code that moves the capsule.
-            </p>
-          </DeepDive>
-        </Section>
-
-        <Section id="combat" title="Combat sandbox">
-          <Split
-            media={
-              <Figure caption="Shadow-clone prototype in an Unreal test level.">
+              <Figure caption="The first shadow clones, in an Unreal test level.">
                 <LightboxImage
                   src={`${IMG}/shadow-clone-prototype.jpg`}
                   alt="Unreal prototype with the player character and two shadow clones"
@@ -187,10 +216,159 @@ export default function ShinobiStory2Page() {
                   roundedClassName="rounded-none"
                 />
               </Figure>
+            </MediaGrid>
+          </DeepDive>
+        </Section>
+
+        <Section id="creator" title="Character creator">
+          <Split
+            media={
+              <Figure caption="One press of Randomize.">
+                <LightboxImage
+                  src={`${IMG}/rust-creator-randomize.jpg`}
+                  alt="Character creator on the wardrobe page, showing a masked ninja with red hair, orange armour and a torn cape"
+                  width={1600}
+                  height={900}
+                  className="h-auto w-full"
+                  roundedClassName="rounded-none"
+                />
+              </Figure>
             }
           >
             <p>
-              In a separate Unreal project I built a shadow-clone ability that spawns AI-controlled copies of the player.
+              You pick a face, hair, build, outfit and dyes from paper talismans on a rope, then stamp the page to confirm. The ninja on the
+              stage is the one that walks into the game, and the server checks the saved look before other players see it.
+            </p>
+            <p>
+              I also made the pipeline behind it. Python and Blender scripts fit the hair, hands, faces and clothes to one skeleton, so a vest,
+              a cape and a hairstyle from different sets can be worn together.
+            </p>
+          </Split>
+        </Section>
+
+        <Section id="look" title="Finding the look">
+          <Split
+            media={
+              <Figure caption="Top: Before, Painted, Inked. Bottom: Dusk, Clean anime, Soft paint.">
+                <LightboxImage
+                  src={`${IMG}/look-study-faces.jpg`}
+                  alt="The same blond ninja's face in six labelled shading styles, from flat color to heavy ink to orange evening light"
+                  width={1920}
+                  height={1728}
+                  className="h-auto w-full"
+                  roundedClassName="rounded-none"
+                />
+              </Figure>
+            }
+          >
+            <p>
+              My first shading didn&apos;t feel like the game&apos;s title art. So I kept the same face, hair and coat, changed only the shading,
+              and compared five new versions with the old one. In the new ones, the hair casts a real shadow across the face.
+            </p>
+            <p>
+              I liked the evening light in Dusk and the crisp face in Clean anime, so I combined them. That mix, Dusk anime, is now the game&apos;s
+              default. Players can switch to the others in the graphics settings.
+            </p>
+          </Split>
+          <Figure wide caption="The same six from further away, closer to how you see a character while playing.">
+            <LightboxImage
+              src={`${IMG}/look-study-outfits.jpg`}
+              alt="The same ninja in a long purple coat, shown six times side by side in the six shading styles"
+              width={1980}
+              height={556}
+              className="h-auto w-full"
+              roundedClassName="rounded-none"
+            />
+          </Figure>
+        </Section>
+
+        <Section
+          id="movement"
+          title="Movement"
+          intro={<p>A ninja game needs walls to be floors. Christopher and I worked these moves out in Unreal, and we&apos;re now bringing them to Rust and improving them.</p>}
+        >
+          <CardGrid items={movement} columns={2} />
+          <MediaGrid>
+            <Figure caption="Running up a wall.">
+              <LightboxImage
+                src={`${IMG}/rust-wall-run.jpg`}
+                alt="Ninja in blue running straight up a stone wall with chakra flaring at the feet"
+                width={1600}
+                height={900}
+                className="h-auto w-full"
+                roundedClassName="rounded-none"
+              />
+            </Figure>
+            <Figure caption="A chakra leap through the training forest.">
+              <LightboxImage
+                src={`${IMG}/rust-chakra-leap.jpg`}
+                alt="Ninja flying between tall trees with two blue chakra trails behind the feet"
+                width={1600}
+                height={900}
+                className="h-auto w-full"
+                roundedClassName="rounded-none"
+              />
+            </Figure>
+          </MediaGrid>
+        </Section>
+
+        <Section
+          id="jutsu"
+          title="Jutsu"
+          intro={
+            <p>
+              Both techniques work in multiplayer. The server decides how many clones are out and when a flight ends, and automated tests check
+              that with players connected to a real server.
+            </p>
+          }
+        >
+          <MediaGrid>
+            <Figure caption="Shadow Clone: up to five copies in your own outfit. They follow your path, including up walls, and you can swap places with one.">
+              <LightboxImage
+                src={`${IMG}/rust-shadow-clones.jpg`}
+                alt="A blond ninja in orange sprinting at the camera with five identical clones behind"
+                width={1600}
+                height={900}
+                className="h-auto w-full"
+                roundedClassName="rounded-none"
+              />
+            </Figure>
+            <Figure caption="Crow Flight: the body breaks into eighty crows, flies for up to twelve seconds, and comes back together.">
+              <LightboxImage
+                src={`${IMG}/rust-crow-burst.jpg`}
+                alt="A flock of black crows and loose feathers bursting out of a dark cloud on a rooftop"
+                width={1600}
+                height={900}
+                className="h-auto w-full"
+                roundedClassName="rounded-none"
+              />
+            </Figure>
+          </MediaGrid>
+        </Section>
+
+        <Section id="combat" title="Taijutsu and duels">
+          <Split
+            media={
+              <Figure caption="A duel in the training ground, with the play screen on.">
+                <LightboxImage
+                  src={`${IMG}/rust-duel-hud.jpg`}
+                  alt="Two ninja trading blows in a duel, with health bars, a map and the key list on screen"
+                  width={1600}
+                  height={900}
+                  className="h-auto w-full"
+                  roundedClassName="rounded-none"
+                />
+              </Figure>
+            }
+          >
+            <p>
+              Punches and kicks chain into combos, and a hit to the head, body or leg gets its own reaction without freezing the fighter in
+              place.
+            </p>
+            <p>
+              Three AI ninja wait in the training ground. Challenge one and a flag drops, a countdown runs, and you fight inside a ring. Each
+              has a different pace and combo length, and a beaten rival is back in five seconds for a rematch. For now, duels
+              only run in the training ground.
             </p>
           </Split>
         </Section>
