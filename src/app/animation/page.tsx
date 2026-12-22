@@ -58,7 +58,7 @@ export default function AnimationPage() {
             </Figure>
           }>
             <p>I modelled, rigged, textured and animated the pug for our <Link href="/projects/cranky-game-jam">Cranky game jam</Link>.</p>
-            <p>On <Link href="/projects/shinobi-story">Shinobi Story</Link> I animated characters and abilities beyond what the original client supported. For <Link href="/projects/shinobi-story-2">the sequel</Link>, I wrote C++ code that controls leaps, dashes and wall runs.</p>
+            <p>On <Link href="/projects/shinobi-story">Shinobi Story</Link> I animated characters and abilities beyond what the original client supported. For <Link href="/projects/shinobi-story-2">the sequel</Link>, I wrote C++ for leaps, dashes and wall runs in our first Unreal version. My teammate Christopher and I are now bringing that movement to our Rust engine.</p>
           </Split>
         </Section>
 
