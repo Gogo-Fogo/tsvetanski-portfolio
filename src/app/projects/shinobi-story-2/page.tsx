@@ -388,11 +388,11 @@ export default function ShinobiStory2Page() {
             wide
             caption="Song from the fan-made Shinobi Story opening by Loudcat and The Leaf Village, shared on the game's channel in 2022."
           >
-            <LightboxVideo
-              embedUrl="https://www.youtube.com/embed/yIT0B4gwmwQ"
-              thumbnailUrl={`${IMG}/anime-opening-poster.webp`}
-              title="Shinobi Story 2 anime opening"
-              popupCaption="An anime-style opening made with the game's characters, moves and places."
+            <LightboxLocalVideo
+              src="/media/shinobi-anime-opening"
+              poster={`${IMG}/anime-opening-poster.webp`}
+              title="Shinobi Story 2 | Anime Opening"
+              triggerLabel="Play the anime opening"
               className="aspect-video"
               roundedClassName="rounded-none"
             />
