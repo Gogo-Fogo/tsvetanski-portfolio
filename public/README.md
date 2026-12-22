@@ -1,40 +1,13 @@
-# Public Assets Guide
+# Public assets
 
-This folder is organized for two goals:
+Everything in this folder is copied into every deployment and can be downloaded by URL, so it
+holds only files that a page uses.
 
-- clean recruiter-facing assets on the site
-- fast, low-token parsing for AI tools
+- `images/`: site visuals. Project images go in `images/projects/<slug>/`.
+- `documents/projects/<slug>/`: project documents linked from a page.
+- `models/`: 3D models shown on a page.
 
-## Key folders
+Source files, drafts and unused captures belong in `art-source/` or the private archive. Sources
+for the project card images are in `art-source/cards/`.
 
-- `documents/`
-  - canonical project documents
-  - dual-track format:
-    - `ai/` for Markdown summaries/transcripts
-    - `recruiter/` for polished PDF/DOCX deliverables
-- `images/`
-  - site visuals and project media
-  - project-specific assets should live in `images/projects/<project-slug>/`
-  - archived raw web captures live in `images/archive/`
-
-## AI navigation
-
-Start here when parsing docs:
-
-1. `documents/AI_INDEX.md`
-2. `documents/manifest.json`
-3. `documents/projects/<slug>/ai/*`
-4. then recruiter/source/supporting docs only as needed
-
-## File naming conventions
-
-- Use lowercase `kebab-case`.
-- Avoid spaces and special characters.
-- Keep source-authoring files (`.docx`, `.xlsx`) in `source/` when needed.
-
-## PDF + Markdown policy
-
-- Keep both for important project docs:
-  - Markdown (`ai/`) for fast AI analysis.
-  - PDF/DOCX (`recruiter/`) for portfolio/recruiter presentation.
-- Remove duplicate binaries only when equivalent Markdown coverage exists.
+Use lowercase `kebab-case` names without spaces.

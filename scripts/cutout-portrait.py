@@ -22,7 +22,7 @@ from PIL import Image, ImageFilter
 from torchvision import transforms
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "public/images/Georgi_PFP.jpg"
+SOURCE = ROOT / "art-source/brand/Georgi_PFP.jpg"
 OUTPUT = ROOT / "public/images/georgi-hero-portrait.webp"
 MODELS = Path("G:/AI_Tools/ComfyUI_windows_portable/ComfyUI/models/RMBG")
 MODEL = sys.argv[1] if len(sys.argv) > 1 else "BiRefNet"  # or "RMBG-2.0"
