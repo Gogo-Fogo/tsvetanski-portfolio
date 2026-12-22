@@ -179,7 +179,7 @@ export const projects: Record<ProjectSlug, Project> = {
     primaryCategory: 'gameplay',
     status: 'In development',
     role: 'Co-owner. Characters, jutsu and duels, and movement with Christopher',
-    card: card('shinobi-story-2', 'Four Shinobi Story 2 ninja standing on a rooftop in the morning'),
+    card: card('shinobi-story-2', 'A Shinobi Story 2 ninja sprinting at the camera with shadow clones behind'),
     searchTerms: ['shinobi story 2', 'ss2', 'rust', 'bevy', 'engine', 'multiplayer', 'team', 'unreal', 'ue5', 'c++', 'character creator', 'ui', 'traversal', 'wall run', 'jutsu', 'shader'],
   },
   'lizard-wizard': {

@@ -154,10 +154,6 @@ const falloutEvidenceOutline: DocOutlineItem[] = [
 
 const falloutLearningReferences = [
   {
-    href: 'https://www.youtube.com/watch?v=qaKbOLdzC6-k',
-    label: 'Linking Cells Tutorial',
-  },
-  {
     href: 'https://www.youtube.com/watch?v=ZIWI7jalt9o',
     label: 'Terminals Setup',
   },

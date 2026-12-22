@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
       destination: "/resume.pdf",
       permanent: true,
     },
+    // An old copy of the resume; keep one current file.
+    {
+      source: "/images/Georgi-Tsvetanski-CV-2025.pdf",
+      destination: "/resume.pdf",
+      permanent: true,
+    },
     {
       source: "/projects/v4n-gogo-figurine-lab",
       destination: "/projects/figuresmith",

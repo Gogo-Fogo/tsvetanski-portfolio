@@ -97,12 +97,12 @@ export default function VrDriftSimulatorPage() {
           </DeepDive>
         </Section>
 
-        <Section id="stills" title="In the cockpit">
+        <Section id="stills" title="The road and the city">
           <MediaGrid>
-            <Figure caption="First-person view used to judge lane readability and the sense of speed.">
+            <Figure caption="Highway view used to judge lane readability and the sense of speed.">
               <LightboxImage
                 src="/images/drift-immersive-banner.jpg"
-                alt="First-person drift view entering a city highway curve at night"
+                alt="Yellow sports car on a walled city highway at night, seen from beside its front bumper"
                 width={766}
                 height={351}
                 className="h-auto w-full"

@@ -38,9 +38,9 @@ const shinobiTrailer: ProjectCardData = {
 
 /** One featured card plus two smaller ones per tab. */
 const lenses: Record<TabValue, readonly [ProjectCardData, ProjectCardData, ProjectCardData]> = {
-  all: [projects['mumosa-crisis-response-vr'], projects['shinobi-story'], projects['black-dice-engine']],
+  all: [projects['mumosa-crisis-response-vr'], projects['shinobi-story'], projects['shinobi-story-2']],
   xr: [projects['mumosa-crisis-response-vr'], projects['shift-culture-vr'], projects.birdwatching],
-  gameplay: [projects['shinobi-story'], projects['shonen-showdown'], projects['cranky-game-jam']],
+  gameplay: [projects['shinobi-story'], projects['shinobi-story-2'], projects['shonen-showdown']],
   tools: [projects['black-dice-engine'], projects['ami-research-companion'], projects['tur-workout-tracker']],
   creative: [projects.cpse, shinobiTrailer, projects.figuresmith],
 };

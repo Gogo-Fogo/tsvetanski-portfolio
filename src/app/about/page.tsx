@@ -16,6 +16,13 @@ export const metadata = pageMetadata({
 
 const experience = [
   {
+    role: 'Co-owner, characters and duels',
+    org: 'Shinobi Story 2 · small team',
+    period: 'in development',
+    detail: 'I make the characters in our own Rust engine: how they look, how they move, and how they fight.',
+    href: '/projects/shinobi-story-2',
+  },
+  {
     role: 'Game developer and multimedia specialist',
     org: 'Pixel Bulb Studio · Shinobi Story',
     period: 'May 2021 – Apr 2024',
@@ -31,7 +38,7 @@ const experience = [
   },
   {
     role: 'Gameplay QA and analysis',
-    org: 'Shokuho mod team · freelance',
+    org: 'Shokuho, a Mount & Blade II: Bannerlord mod · volunteer',
     period: 'Mar 2025 – Aug 2025',
     detail: 'Testing, balance and capture.',
     href: null,
