@@ -1,12 +1,10 @@
 import {
   ActionLinks,
-  BulletList,
   CaseStudyHeader,
   CaseStudyShell,
   DeepDive,
   Figure,
   MediaGrid,
-  Prose,
   Section,
   Split,
 } from '@/components/case-study/case-study';
@@ -20,30 +18,16 @@ const slug = 'shogun-flowers-fall-in-blood' as const;
 
 export const metadata = projectMetadata(
   slug,
-  'Solo mobile tactics RPG in Unity. First combat prototype in May 2025; the March 2026 build focuses on one battle slice, a revised HUD and cleaned-up support scenes.'
+  'I built a Unity tactics RPG for portrait screens. The March 2026 recording shows how dragging a unit previews its attack range in Courtyard Ambush.'
 );
 
-const VIDEOS = '/videos/projects/shogun-flowers-fall-in-blood';
 
 const glance = [
   { label: 'My role', value: 'Solo designer and developer' },
   { label: 'Built with', value: 'Unity; Aseprite and PixelLab for sprites; Gemini for portrait ideation' },
-  { label: 'Focus', value: 'One complete, readable battle slice before expanding scope' },
-  { label: 'Status', value: 'In development; playable combat, summon, barracks and settings scenes' },
+  { label: 'Focus', value: 'Targeting, attack range and turn order in portrait mode' },
+  { label: 'Status', value: 'In development. Footage from the March 2026 prototype.' },
 ] as const;
-
-const sliceScope = [
-  'Party: Ryoma, Kuro and Tsukiko against Ronin Footman, Oni Brute and Yurei Caster.',
-  <>One authored battle, <code>Courtyard Ambush</code>, in one gameplay scene, <code>Dev_Sandbox</code>.</>,
-  'Success means a readable battle from setup to result without manual repair.',
-];
-
-const inBuild = [
-  'CharacterDefinition, CharacterInstance and CharacterStats as the runtime data foundation.',
-  'Battle HUD, drag indicators, range displays, floating combat text and result-state scaffolding.',
-  'Authored encounter definitions and battle framing.',
-  'Main Menu, Barracks, Summon and Settings scenes that can be tested directly.',
-];
 
 export default function ShogunPage() {
   return (
@@ -52,34 +36,38 @@ export default function ShogunPage() {
         slug={slug}
         lede={
           <p>
-            I built the first combat prototype for this solo Unity tactics RPG in May 2025. For the March 2026 build, I focused on one battle,
-            reworked the HUD for portrait orientation and rebuilt the summon, barracks and settings scenes.
+            I built a Unity tactics game where you drag a fighter across the board to see who’s in range before you let go.
           </p>
         }
         hero={
-          <LightboxLocalVideo
-            src={`${VIDEOS}/shogun-2026-03-25-battle-prototype-web.mp4`}
-            title="Shogun battle slice, March 25 2026"
-            triggerLabel="Play the March 2026 battle slice"
-            className="aspect-video h-full w-full bg-black"
-            roundedClassName="rounded-none"
-          />
+          <div className="mx-auto grid max-w-[34rem] grid-cols-2 items-center gap-1 bg-black">
+            <LightboxLocalVideo
+              src="/media/shogun-battle"
+              poster="/media/shogun-battle-poster"
+              title="Courtyard Ambush, March 2026"
+              triggerLabel="Play battle"
+              portrait
+              className="aspect-[9/16] object-contain"
+              roundedClassName="rounded-none"
+            />
+            <LightboxImage
+              src="/media/shogun-battle-turn"
+              alt="Ronin Footman’s turn with two enemies left in the courtyard"
+              width={672}
+              height={1196}
+              className="h-auto w-full"
+              roundedClassName="rounded-none"
+            />
+          </div>
         }
-        heroCaption="The March 2026 battle slice: portrait-first HUD, clearer drag-and-release feedback, range readability, floating damage text."
+        heroCaption="Courtyard Ambush, March 2026. Kuro’s targeting circle on the left and the enemy turn later in the same battle on the right."
         glance={glance}
       />
 
       <CaseStudyBody>
         <Section
           id="before-after"
-          title="What changed since 2025"
-          intro={
-            <p>
-              The May 2025 prototype set the direction and pacing. Its problems were a loose battle loop, unclear UI and no reliable build target.
-              In March 2026 I audited the project, separated working systems from placeholders, cut claims that were ahead of the build, and
-              reset everything around one battle.
-            </p>
-          }
+          title="Fitting a battle on a phone"
         >
           <Split
             media={
@@ -96,61 +84,58 @@ export default function ShogunPage() {
               </Figure>
             }
           >
-            <h3>The current slice</h3>
-            <BulletList items={sliceScope} />
+            <p>
+              In my May 2025 prototype it was hard to tell what would happen when you released a unit.
+              I rebuilt the interface around one fight. The top bar shows whose turn it is, the range circle moves
+              with the fighter and damage numbers appear over the target.
+            </p>
           </Split>
         </Section>
 
         <Section
           id="support-scenes"
-          title="Support scenes"
-          intro={
-            <p>
-              I rebuilt the summon, barracks and settings scenes to make their layouts consistent between Unity&apos;s Scene view and Play mode.
-              Combat is still the main build target.
-            </p>
-          }
+          title="Summons and barracks"
         >
-          <MediaGrid>
-            <Figure caption="Summon screen: banner layout and featured-unit framing (March 25, 2026).">
-              <LightboxLocalVideo
-                src={`${VIDEOS}/shogun-2026-03-25-summons-prototype-web.mp4`}
-                title="Shogun summon screen prototype"
-                className="aspect-video h-full w-full bg-black"
-                roundedClassName="rounded-none"
-              />
-            </Figure>
-            <Figure caption="Barracks browsing and settings after the cleanup (March 25, 2026).">
-              <LightboxLocalVideo
-                src={`${VIDEOS}/shogun-2026-03-25-settings-and-barracks-prototype-web.mp4`}
-                title="Shogun barracks and settings prototype"
-                className="aspect-video h-full w-full bg-black"
-                roundedClassName="rounded-none"
-              />
-            </Figure>
-          </MediaGrid>
+          <DeepDive summary="Watch the March 2026 menu prototypes">
+            <MediaGrid>
+              <Figure caption="Summon screen: banner layout and featured-unit framing (March 25, 2026).">
+                <LightboxLocalVideo
+                  src="/media/shogun-summons"
+                  poster="/media/shogun-summons-poster"
+                  triggerLabel="Play summons"
+                  portrait
+                  title="Shogun summon screen prototype"
+                  className="mx-auto aspect-[9/16] max-h-[52dvh] bg-black"
+                  roundedClassName="rounded-none"
+                />
+              </Figure>
+              <Figure caption="Barracks browsing and settings after the cleanup (March 25, 2026).">
+                <LightboxLocalVideo
+                  src="/media/shogun-barracks"
+                  poster="/media/shogun-barracks-poster"
+                  triggerLabel="Play barracks"
+                  portrait
+                  title="Shogun barracks and settings prototype"
+                  className="mx-auto aspect-[9/16] max-h-[52dvh] bg-black"
+                  roundedClassName="rounded-none"
+                />
+              </Figure>
+            </MediaGrid>
+          </DeepDive>
         </Section>
 
         <Section
           id="pipeline"
-          title="Build and art pipeline"
+          title="Character art"
           intro={
-            <>
-              <p>
-                The art pipeline is deliberately simple: Gemini for portrait ideation, PixelLab for sprite and animation starting points,
-                Aseprite for cleanup, and Unity for integration. Ronin Footman is the first real test of that pipeline.
-              </p>
-              <p>Shogun is an independent personal project.</p>
-            </>
+            <p>
+              For the March prototype I used Gemini to try portrait ideas and PixelLab for the first sprites and animations.
+              I cleaned up the frames in Aseprite and tested them on the Ronin Footman in Unity.
+            </p>
           }
         >
-          <Prose>
-            <h3>What exists in the current build</h3>
-          </Prose>
-          <BulletList items={inBuild} />
           <ActionLinks
             links={[
-              { href: 'https://docs.google.com/document/d/1tQy-96n6PT-5ejI6dY2StB-Uuhs10RdjcZGwNd-t5xM/edit?usp=sharing', label: 'Systems audit (Google Doc)' },
               { href: 'https://docs.google.com/document/d/1H1RVHiRcTWC9bKdPeEIab16GYU6gXJxJ2aQxmZIGaZg/edit?tab=t.0#heading=h.p4vrpp5ibll6', label: 'Working GDD (Google Doc)' },
             ]}
           />

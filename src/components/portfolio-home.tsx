@@ -16,22 +16,24 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useState } from 'react';
+import ContactAction from '@/components/site/contact-action';
 import { useCommandPalette } from '@/components/site/command-palette-provider';
 import CategoryTabs, { type TabValue } from '@/components/ui/category-tabs';
 import ProjectCard, { type ProjectCardData } from '@/components/ui/project-card';
 import ui from '@/components/ui/ui.module.css';
 import { categories, categoryIds, type Category } from '@/content/categories';
 import { allProjects, projectsIn } from '@/content/project-helpers';
+import { shinobiFilms } from '@/content/portfolio-videos';
 import { projects } from '@/content/projects';
 import styles from './portfolio-home.module.css';
 
 /** Trailer highlight that shares the Shinobi Story case study. */
 const shinobiTrailer: ProjectCardData = {
-  title: 'Shinobi Story Highlight',
-  href: '/projects/shinobi-story',
+  title: shinobiFilms[0].title,
+  href: projects['shinobi-story'].href,
   summary: 'A trailer cut from five years of live-game footage.',
   tags: ['Trailer', 'Editing'],
-  card: { src: 'https://img.youtube.com/vi/bPsGUDkz6-0/maxresdefault.jpg', alt: 'Shinobi Story featured video highlight' },
+  card: { src: `https://img.youtube.com/vi/${shinobiFilms[0].id}/maxresdefault.jpg`, alt: 'Shinobi Story featured video highlight' },
 };
 
 /** One featured card plus two smaller ones per tab. */
@@ -93,7 +95,7 @@ export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomePr
             Georgi <span>Tsvetanski</span>
           </h1>
           <p className={styles.heroRole}>
-            <span>Simulation · XR ·</span> <span>Gameplay Systems</span>
+            <span>Simulation · XR</span> <span className={styles.roleDivider}>· </span><span>Gameplay Systems</span>
           </p>
           <p className={styles.heroLine}>I build VR prototypes, evidence-review tools and gameplay systems.</p>
           <div className={styles.heroActions}>
@@ -101,10 +103,10 @@ export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomePr
               <FileText aria-hidden="true" size={18} strokeWidth={1.8} />
               View Resume
             </a>
-            <a href="#contact" className={`${ui.buttonSecondary} ${ui.buttonIconTurn}`}>
+            <ContactAction className={`${ui.buttonSecondary} ${ui.buttonIconTurn}`}>
               <Send aria-hidden="true" size={17} strokeWidth={1.8} />
               Contact Me
-            </a>
+            </ContactAction>
           </div>
         </div>
         <div className={styles.heroPortrait}>

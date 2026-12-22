@@ -1,4 +1,4 @@
-import { CardGrid, CaseStudyHeader, CaseStudyShell, Figure, MediaGrid, Prose, Section } from '@/components/case-study/case-study';
+import { CardGrid, CaseStudyHeader, CaseStudyShell, Figure, MediaGrid, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
 import { projectMetadata } from '@/content/project-helpers';
@@ -16,12 +16,12 @@ const glance = [
   { label: 'My role', value: 'Toolkit programmer and tools designer' },
   { label: 'Team', value: 'Eden: writer and artist. Me: toolkit programming and tools design' },
   { label: 'Built with', value: 'Unity 6, C#, TextMeshPro, ScriptableObjects, custom editor drawers' },
-  { label: 'Status', value: 'Delivered as a university major project (spring 2026), packaged as a .unitypackage' },
+  { label: 'Status', value: 'Delivered as a university major project (spring 2026), with a Unity package and a designer’s manual' },
 ] as const;
 
 const systems = [
   {
-    title: 'Data, not scenes',
+    title: 'Character portraits',
     body: 'Characters and conversations are ScriptableObject assets. A character profile holds a list of named emotion portraits, so a writer can add a “Smirk” or a “NoFace” without anyone changing code.',
   },
   {
@@ -29,12 +29,8 @@ const systems = [
     body: 'Choices link to the next conversation asset. The dialogue manager remembers which branches the player has seen and hides choices that lead back to them, so a hub investigation can’t loop forever.',
   },
   {
-    title: 'Typewriter and audio',
-    body: 'A standalone typewriter reveals text without re-wrapping lines mid-reveal, plays randomized voice blips every few letters, and lets the player click to finish a line early.',
-  },
-  {
-    title: 'Horror text effects',
-    body: 'Per-character mesh effects like jitter, wobble and a blackout focus that darkens everything but one phrase. The writer picks an effect and types the target word into a box; no tags.',
+    title: 'Text effects and sound',
+    body: 'Eden can pick a word to shake or darken the rest of a line around it. The typewriter plays voice blips as it reveals letters and keeps the line breaks fixed.',
   },
 ];
 
@@ -44,7 +40,7 @@ const guardrails = [
     body: 'Every line shows a live count in the Inspector and turns red past 110 characters, the point where text would overflow the dialogue box.',
   },
   {
-    title: 'Emotion dropdowns that can’t lie',
+    title: 'Missing portraits',
     body: 'The emotion menu only lists portraits that character actually has. If an invalid one slips in, it snaps back to Neutral and logs a warning instead of showing an invisible character.',
   },
   {
@@ -60,8 +56,7 @@ export default function HorrorVnKitPage() {
         slug={slug}
         lede={
           <p>
-            A Unity toolkit for branching psychological-horror visual novels. I built the systems so Eden, our writer and artist, could author
-            every scene, choice and scare in the Inspector, without code or a scripting language.
+            I built a Unity toolkit so Eden, our writer and artist, could write scenes, link choices and make a single word shake in the Inspector.
           </p>
         }
         hero={
@@ -85,16 +80,14 @@ export default function HorrorVnKitPage() {
           title="The design goal"
           intro={
             <p>
-              The kit handles the tedious parts of a visual novel (memory, text formatting, portraits) so the writer can focus on writing and
-              atmosphere. Partway through, Eden found Ink, a narrative scripting language. I looked into it and decided against it: it&apos;s
-              powerful for huge branching games, but means learning markup and writing outside Unity, which broke our no-code goal. We spent
-              that time on horror effects instead.
+              Eden suggested Ink for branching dialogue. We wanted to keep the writing inside Unity, so I spent the time
+              I would have used to integrate a scripting language on the horror effects instead.
             </p>
           }
         />
 
-        <Section id="systems" title="Systems">
-          <CardGrid items={systems} columns={2} />
+        <Section id="systems" title="Building a conversation">
+          <CardGrid items={systems} />
           <MediaGrid>
             <Figure caption="A targeted jitter effect on one word, set up entirely in the Inspector.">
               <LightboxImage src={`${IMG}/jitter-text-effect.png`} alt="Dialogue line with the word jitter shaking in red" width={1190} height={703} className="h-auto w-full" roundedClassName="rounded-none" />
@@ -110,8 +103,7 @@ export default function HorrorVnKitPage() {
           title="Guardrails for the writer"
           intro={
             <p>
-              Most bugs in a writer-driven tool come from the data, not the code, so I put the checks where the writer works: a custom Inspector
-              drawer that lays itself out without overlapping labels.
+              Ares doesn’t have a SlightSmile portrait. If a line asks for it, my code logs a warning and shows his neutral expression.
             </p>
           }
         >
@@ -121,15 +113,6 @@ export default function HorrorVnKitPage() {
           </Figure>
         </Section>
 
-        <Section id="process" title="Process">
-          <Prose>
-            <p>
-              I documented the build in six dev diaries, from a Git ignore rule that tried to upload 33,000 Unity files to a typewriter flicker
-              caused by update order. I also wrote a designer&apos;s manual covering setup, branching and troubleshooting. The kit shipped as one
-              Unity package with the manual inside.
-            </p>
-          </Prose>
-        </Section>
       </CaseStudyBody>
 
       <CaseStudyFooter slug={slug} />

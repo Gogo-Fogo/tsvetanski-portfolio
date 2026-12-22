@@ -14,14 +14,10 @@ export const metadata = pageMetadata({
 export default function ProjectsPage() {
   return (
     <main className={ui.page}>
-      <p className={ui.eyebrow}>Simulation · XR · Gameplay Systems</p>
       <h1 className={ui.pageTitle}>Projects</h1>
-      <p className={ui.pageLede}>
-        Shipped games, research prototypes, tools and side projects. Each page says what I built and who I built it with.
-      </p>
 
       {/* Static HTML lists every project; the interactive filter takes over once loaded. */}
-      <Suspense fallback={<ProjectGrid projects={allProjects()} showGalleryCard />}>
+      <Suspense fallback={<ProjectGrid projects={allProjects()} />}>
         <ProjectsIndex />
       </Suspense>
     </main>

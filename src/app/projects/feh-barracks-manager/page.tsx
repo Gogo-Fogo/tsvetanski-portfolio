@@ -1,7 +1,6 @@
 import {
   ActionLinks,
-  BulletList,
-  CardGrid,
+  Prose,
   CaseStudyHeader,
   CaseStudyShell,
   DeepDive,
@@ -13,6 +12,7 @@ import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-stu
 import DocViewer from '@/components/doc-viewer';
 import type { DocOutlineItem, DocPage } from '@/components/doc-viewer';
 import LightboxImage from '@/components/lightbox-image';
+import LightboxLocalVideo from '@/components/lightbox-local-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'feh-barracks-manager' as const;
@@ -32,81 +32,27 @@ const glance = [
 const productScreens = [
   {
     src: '/images/projects/feh-barracks/feh-hero-library.png',
-    alt: 'FEH Barracks My Heroes library showing owned units, merges, dupes, and build summaries',
-    width: 1328,
-    height: 1213,
-    title: 'My Heroes Library',
-    caption: 'Owned units stay searchable and sortable, with merges, dupes, tags, and build-state summaries readable in one pass.',
-    popupCaption:
-      'Current My Heroes capture showing the owned-library grid, filter row, and the build-management direction for each synced barracks entry.',
+    alt: 'My Heroes grid with filters and the merge, duplicate and build information for each unit',
+    width: 1328, height: 1213,
+    caption: 'My Heroes library',
   },
   {
     src: '/images/projects/feh-barracks/feh-tavern.png',
-    alt: 'FEH Barracks Tavern screen with social panel, stage avatars, and friends list',
-    width: 1240,
-    height: 1436,
-    title: 'Tavern',
-    caption: 'The Tavern shows player avatars and friend status.',
-    popupCaption:
-      'Current Tavern capture showing the stage presentation, friend management panel, and social features beyond collection management.',
+    alt: 'Tavern with stage avatars and a friends list',
+    width: 1240, height: 1436,
+    caption: 'The Tavern shows friends and their avatars.',
   },
   {
     src: '/images/projects/feh-barracks/feh-aether-resort.png',
-    alt: 'FEH Barracks Aether Resort prototype with mini sprites roaming a map',
-    width: 1200,
-    height: 1250,
-    title: 'Aether Resort Prototype',
-    caption: 'Local mini sprites, slot selection, and saved background preferences turn collection data into a playful companion surface.',
-    popupCaption:
-      'Current Aether Resort capture showing the selected hero slots, background selection, and roaming mini-sprite prototype built on top of the FEH data set.',
+    alt: 'Aether Resort with mini sprites on a map',
+    width: 1200, height: 1250,
+    caption: 'In the Aether Resort prototype, selected heroes roam the map.',
   },
   {
     src: '/images/projects/feh-barracks/feh-login-screen.png',
-    alt: 'FEH Barracks login screen with account form and FEH presentation art',
-    width: 1600,
-    height: 1265,
-    title: 'Synced Entry Surface',
-    caption: 'The account entry flow frames the tool as a synced multi-device product instead of a local-only prototype.',
-    popupCaption:
-      'Current FEH Barracks login surface: account entry on the left, FEH presentation art on the right, and the project framed as a synced multi-device product.',
-  },
-];
-
-const productItems = [
-  'Account-based barracks with synced favorites, notes, team comps, and profile preferences.',
-  'Hero browser, owned-library management, and direct entry editing for merges, dupes, blessings, and tracked build inventory.',
-  'AI export endpoints that package owned-state context for planning and build-assistance workflows.',
-  'Aether Resort and Tavern side surfaces that push the project past a plain database shell.',
-  'Launcher-driven local install path for heavier asset bundles and desktop-first usage.',
-];
-
-const systemItems = [
-  {
-    title: 'App Product',
-    body: 'The app layer handles auth, account-bound user state, hero browsing, barracks CRUD, My Heroes editing, Aether Resort, Tavern, and the AI export surface.',
-  },
-  {
-    title: 'Data Pipeline',
-    body: 'Behind the UI is a custom FEH dataset built from Game8 and Fandom. Game8 stays the canonical identity source, while Fandom fills in art, quotes, and shared assets.',
-  },
-  {
-    title: 'Distribution',
-    body: 'The project also ships as a portable Windows launcher that installs update bundles from GitHub Releases and keeps the heavier local asset path viable.',
-  },
-];
-
-const hardProblemItems = [
-  {
-    title: 'Upstream Data Was Not Stable',
-    body: 'This was never a clean API integration. The project had to survive roster drift, naming mismatches, lazy-loaded discovery gaps, and repeated importer hardening work.',
-  },
-  {
-    title: 'Cloud Sync And Heavy Art Needed Different Homes',
-    body: 'I kept user metadata in Supabase, but treated the full FEH art archive as local release-bundle material. That kept the app useful without pushing storage costs in the wrong direction.',
-  },
-  {
-    title: 'Release Quality Mattered',
-    body: 'This project needed real maintenance habits: scheduled imports, reconcile checks, launcher updates, asset bundles, release notes, and safer fallbacks when source data drifted.',
+    alt: 'FEH Barracks sign-in form beside character artwork',
+    width: 1600, height: 1265,
+    caption: 'Sign in to open the same collection on another device.',
   },
 ];
 
@@ -140,109 +86,55 @@ const evidenceOutline: DocOutlineItem[] = [
   { heading: 'Release Notes', pageIndex: 2 },
 ];
 
-const documentLinks = [
-  {
-    href: '/documents/projects/FEH_Barracks/portfolio-case-study/07-portfolio-case-study-draft.md',
-    label: 'Case study notes (Markdown)',
-  },
-  {
-    href: '/documents/projects/FEH_Barracks/portfolio-case-study/01-project-summary.md',
-    label: 'Project summary (Markdown)',
-  },
-  {
-    href: '/documents/projects/FEH_Barracks/release-notes-v0.4.0.md',
-    label: 'Release notes v0.4.0 (Markdown)',
-  },
-];
-
 export default function FehBarracksManagerPage() {
   return (
     <CaseStudyShell>
       <CaseStudyHeader
         slug={slug}
-        lede={
-          <p>
-            A Fire Emblem Heroes companion app for tracking owned characters across devices. I built the interface, cloud sync, data importer,
-            release bundles and a portable Windows launcher, without an official game API.
-          </p>
-        }
+        lede={<p>I built an unofficial Fire Emblem Heroes collection manager that tracks duplicates, merges and builds across devices.</p>}
         hero={
-          <LightboxImage
-            src="/images/projects/feh-barracks/feh-hero-library.png"
-            alt="My Heroes library with owned units, merges, dupes and build summaries"
-            width={1328}
-            height={1213}
-            priority
-            className="h-auto w-full"
+          <LightboxLocalVideo
+            src="/media/feh"
+            poster="/media/feh-poster"
+            title="FEH Barracks Manager overview"
+            triggerLabel="Play FEH Barracks tour"
+            className="aspect-video h-auto w-full object-cover"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="The My Heroes library: owned units, merges, dupes, tags and build state, searchable in one place."
+        heroCaption="Product tour: My Heroes library, Tavern, Aether Resort prototype, cloud sync and local asset bundles."
         glance={glance}
       />
 
       <CaseStudyBody>
-        <Section
-          id="why"
-          title="Why I built it"
-          intro={
-            <>
-              <p>
-                Fire Emblem Heroes players track more than owned units: merge projects, duplicates, skill plans, favourites, team ideas, and a
-                roster that keeps changing. I wanted one place to keep that usable across devices.
-              </p>
-              <p>
-                The importer has to reconcile naming differences across sources as the roster changes. The Windows launcher handles the larger art
-                bundles separately from the browser experience.
-              </p>
-            </>
-          }
-        >
-          <BulletList items={productItems} />
+        <Section id="hard-problems" title="Matching heroes across two sources">
+          <Prose>
+            <p>There’s no official game API. I wrote an importer that reconciles Game8 and Fandom records. Names don’t always match, and pages that load entries as you scroll can leave gaps in the roster.</p>
+            <p>A missing or mismatched record matters when someone has already saved merges and duplicates for that hero. I added scheduled imports and reconciliation checks to catch changes in the source data.</p>
+          </Prose>
+          <Figure caption="The library shows each owned hero’s merges, duplicates and build details.">
+            <LightboxImage {...productScreens[0]} className="h-auto w-full" roundedClassName="rounded-none" />
+          </Figure>
         </Section>
 
-        <Section id="screens" title="Product screens">
-          <MediaGrid>
-            <Figure caption="Dashboard: synced account, quick hero add, favourites and the team builder.">
-              <LightboxImage src="/images/projects/feh-barracks/feh-barracks-dashboard.png" alt="FEH Barracks dashboard" width={1200} height={1376} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-            {productScreens
-              .filter((screen) => !screen.src.includes('hero-library'))
-              .map((screen) => (
-                <Figure key={screen.src} caption={<><strong>{screen.title}.</strong> {screen.caption}</>}>
+        <Section id="systems" title="What syncs and what stays local">
+          <Prose>
+            <p>Supabase stores each player’s collection, notes, favourites and teams. Shipping thousands of character images through the same service would add storage costs. The Windows launcher downloads the artwork in separate release bundles.</p>
+            <p id="outcome">The portable Windows launcher installs updates from GitHub Releases. Players can also open their collection in a browser on a phone or computer.</p>
+          </Prose>
+          <DeepDive summary="Tavern, Aether Resort and sign-in">
+            <MediaGrid>
+              {productScreens.slice(1).map((screen) => (
+                <Figure key={screen.src} caption={screen.caption}>
                   <LightboxImage src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} className="h-auto w-full" roundedClassName="rounded-none" />
                 </Figure>
               ))}
-          </MediaGrid>
-        </Section>
-
-        <Section id="systems" title="How it's built">
-          <CardGrid items={systemItems} />
-        </Section>
-
-        <Section id="hard-problems" title="Hard problems">
-          <CardGrid items={hardProblemItems} />
-        </Section>
-
-        <Section
-          id="outcome"
-          title="Outcome"
-          intro={
-            <p>
-              The release workflow keeps the tool usable while its source data changes, and lets someone else launch it without rebuilding my
-              development environment.
-            </p>
-          }
-        >
-          <ActionLinks links={documentLinks.map((link) => ({ href: link.href, label: link.label }))} />
-          <DeepDive summary="Evidence pack: summary, architecture and release notes">
-            <DocViewer
-              title="FEH Barracks Manager evidence pack"
-              description="Project summary, architecture and scale, and release-hardening notes from the working docs."
-              pages={evidencePages}
-              outline={evidenceOutline}
-            />
+            </MediaGrid>
           </DeepDive>
+          <DeepDive summary="Architecture and release notes">
+            <DocViewer title="FEH Barracks Manager" description="Project summary, architecture and release history." pages={evidencePages} outline={evidenceOutline} />
+          </DeepDive>
+          <ActionLinks links={[{ href: '/documents/projects/FEH_Barracks/release-notes-v0.4.0.md', label: 'Download v0.4.0 release notes' }]} />
         </Section>
       </CaseStudyBody>
 

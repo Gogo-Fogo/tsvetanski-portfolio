@@ -107,3 +107,10 @@
   font-weight: 500;
   color: var(--brand-orange-text);
 }
+
+.bio a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-color: var(--muted);
+}
+.bio a:hover, .bio a:focus-visible { text-decoration-color: currentColor; }

@@ -43,8 +43,8 @@ const nodesData: GraphNode[] = [
   },
   {
     id: "degree-ba",
-    label: "B.A. Communication and Media Studies",
-    labelLines: ["B.A", "Communication &", "Media Studies"],
+    label: "B.A. Digital Media and Communication",
+    labelLines: ["B.A", "Digital Media &", "Communication"],
     group: "degree",
     color: "#facc15",
     position: { x: 480, y: 160 },
@@ -52,8 +52,8 @@ const nodesData: GraphNode[] = [
   },
   {
     id: "degree-bs",
-    label: "B.S. Game & Simulation",
-    labelLines: ["B.S", "Game & Simulation"],
+    label: "B.S. Simulation and Game Design",
+    labelLines: ["B.S", "Simulation &", "Game Design"],
     group: "degree",
     color: "#38bdf8",
     position: { x: 340, y: 320 },
@@ -99,7 +99,7 @@ const nodesData: GraphNode[] = [
   },
   { 
     id: "sub-ba-2", 
-    label: "Rhetorics", 
+    label: "Rhetoric",
     group: "sub", 
     color: "#fde68a", 
     parentId: "degree-ba", 
@@ -2136,14 +2136,14 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
       <div className="pointer-events-none absolute left-6 top-6 z-10 hidden max-w-[280px] text-2xl font-bold tracking-tight text-[var(--foreground)] lg:block">
         Click a circle to explore.
       </div>
-      <div className="absolute right-4 top-4 z-20 flex gap-2">
+      <div className="absolute right-1 top-3 z-20 flex gap-1 sm:right-4 sm:top-4 sm:gap-2">
         {activeDegree && (
           <button
             type="button"
             onClick={closeActiveBranch}
             aria-label="Back to all degrees"
             title="Back to all degrees"
-            className="rounded-full bg-[var(--surface)] p-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+            className="inline-grid min-h-[44px] min-w-[44px] place-items-center rounded-full bg-[var(--surface)] p-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
@@ -2155,7 +2155,7 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
           onClick={() => handleZoom(1)}
           aria-label="Zoom in"
           title="Zoom in"
-          className="rounded-full bg-[var(--surface)] p-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+          className="inline-grid min-h-[44px] min-w-[44px] place-items-center rounded-full bg-[var(--surface)] p-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -2167,7 +2167,7 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
           onClick={() => handleZoom(-1)}
           aria-label="Zoom out"
           title="Zoom out"
-          className="rounded-full bg-[var(--surface)] p-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+          className="inline-grid min-h-[44px] min-w-[44px] place-items-center rounded-full bg-[var(--surface)] p-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -2178,7 +2178,7 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
           onClick={handleReset}
           aria-label="Reset graph view"
           title="Reset graph view"
-          className="rounded-full bg-[var(--surface)] p-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+          className="inline-grid min-h-[44px] min-w-[44px] place-items-center rounded-full bg-[var(--surface)] p-2 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -2188,7 +2188,7 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
         <button
           type="button"
           onClick={toggleExpandAllBranches}
-          className={`rounded-full bg-[var(--surface)] px-3 py-2 text-[10px] font-semibold tracking-[0.08em] transition-colors ${
+          className={`min-h-[44px] rounded-full bg-[var(--surface)] px-3 py-2 text-[10px] font-semibold tracking-[0.08em] transition-colors ${
             expandAllBranches
               ? "text-sky-300 hover:text-sky-200"
               : "text-[var(--muted)] hover:text-[var(--foreground)]"
@@ -2604,3 +2604,27 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
 
 
 
+
+export function DegreeSkills() {
+  return (
+    <details className="mb-4">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 underline underline-offset-4">
+        Skills by degree
+      </summary>
+      <dl className="grid gap-4 py-3 sm:grid-cols-2">
+        {nodesData.filter((degree) => degree.group !== "sub").map((degree) => (
+          <div key={degree.id}>
+            <dt className="font-semibold">{degree.label}</dt>
+            <dd>
+              <ul className="mt-1 list-disc pl-5 text-sm">
+                {nodesData.filter((skill) => skill.parentId === degree.id).map((skill) => (
+                  <li key={skill.id}>{skill.label}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
+}

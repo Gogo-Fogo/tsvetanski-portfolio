@@ -117,6 +117,20 @@ async function captureShot(debuggingUrl, shot) {
     );
     await delay(500);
 
+    if (shot.contact) {
+      await evaluate(client, `(async () => {
+        window.scrollTo(0, innerHeight);
+        await new Promise(requestAnimationFrame);
+        document.querySelector('#top nav button[aria-haspopup="dialog"]').click();
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        const dialog = document.querySelector('[role="dialog"]');
+        if (!dialog || dialog.scrollWidth > dialog.clientWidth || !dialog.querySelector('a[href^="mailto:"]')) {
+          throw new Error('Expected a contact panel with an email link and no sideways scrolling.');
+        }
+      })()`);
+    }
+
     const layout = shot.path === "/about"
       ? await inspectLayout(client)
       : await evaluate(

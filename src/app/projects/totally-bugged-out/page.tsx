@@ -1,4 +1,4 @@
-import { ActionLinks, CardGrid, CaseStudyHeader, CaseStudyShell, Figure, MediaGrid, Prose, Section } from '@/components/case-study/case-study';
+import { ActionLinks, CardGrid, CaseStudyHeader, CaseStudyShell, Figure, Prose, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
 import LightboxVideo from '@/components/lightbox-video';
@@ -25,7 +25,7 @@ const systems = [
   },
   {
     title: 'Roach behaviour',
-    body: 'Several states: wandering, climbing walls, chasing the player, and panic-fleeing when nearby roaches are destroyed.',
+    body: 'I used SphereCast to let roaches climb walls and ceilings. Squash one and the others nearby scatter.',
   },
   {
     title: 'Survival loop',
@@ -40,8 +40,7 @@ export default function TotallyBuggedOutPage() {
         slug={slug}
         lede={
           <p>
-            A solo first-person prototype: clear a cockroach-infested house with a spray and whatever household objects you can throw. I built it
-            to explore player-enemy interaction and reactive AI.
+            I built a first-person survival game where you can clear a house with bug spray and whatever you can pick up and throw.
           </p>
         }
         actions={<ActionLinks links={[{ href: 'https://gogo81.itch.io/totally-bugged-out', label: 'Play in the browser (itch.io)', primary: true }]} />}
@@ -63,23 +62,19 @@ export default function TotallyBuggedOutPage() {
       <CaseStudyBody>
         <Section id="systems" title="Combat and AI">
           <CardGrid items={systems} />
-          <MediaGrid>
-            <Figure caption="In the house.">
-              <LightboxImage src="/images/Totally Bugged Out_page_mainPhoto.png" alt="Totally Bugged Out gameplay screenshot" width={596} height={334} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-            <Figure caption="Tools and technologies snapshot.">
-              <LightboxImage src="/images/Totally Bugged Out_photo_Tools&Technologies.png" alt="Totally Bugged Out tools and technologies" width={595} height={335} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-          </MediaGrid>
+          <Figure caption="Household props double as weapons.">
+            <LightboxImage src="/images/Totally Bugged Out_page_mainPhoto.png" alt="Totally Bugged Out gameplay screenshot" width={596} height={334} className="h-auto w-full" roundedClassName="rounded-none" />
+          </Figure>
         </Section>
 
         <Section
           id="challenges"
-          title="The hard part"
+          title="Picking up a weapon"
           intro={
             <p>
-              Making throwing feel responsive while balancing it against reactive AI took several prototypes. I worked down physics clipping and
-              unintended exploits, and tuned it to run smoothly in WebGL. Props were edited and retopologised in Blender from free Unity kits.
+              I used Quick Outline to mark objects you can grab. One C# script, <code>PickupAndThrowManager</code>,
+              handles pickup and the throw arc for all of them. I adapted props from free Unity kits in Blender and used
+              Pixabay audio for the throws and impacts.
             </p>
           }
         >

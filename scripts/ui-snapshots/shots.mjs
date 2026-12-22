@@ -6,11 +6,13 @@ const VIEWPORTS = {
   desktop: { width: 1440, height: 1000 },
   tablet: { width: 768, height: 1024 },
   mobile: { width: 375, height: 812 },
+  narrow: { width: 320, height: 568 },
 };
 
 const PAGES = [
-  { name: "home", path: "/", viewports: ["desktop", "tablet", "mobile"] },
+  { name: "home", path: "/", viewports: ["desktop", "tablet", "mobile", "narrow"] },
   { name: "projects", path: "/projects", viewports: ["desktop", "tablet", "mobile"] },
+  { name: "ports", path: "/projects?q=porting", viewports: ["mobile"] },
   { name: "about", path: "/about", viewports: ["desktop", "mobile"] },
   { name: "creative", path: "/creative", viewports: ["desktop", "mobile"] },
   { name: "animation", path: "/animation", viewports: ["desktop", "tablet", "mobile"] },
@@ -43,6 +45,10 @@ const TESTUDO = [
 export const SHOTS = [];
 
 for (const theme of ["dark", "light"]) {
+  SHOTS.push({
+    file: `contact-mobile-${theme}.png`, path: "/projects/ami-research-companion",
+    theme, ...VIEWPORTS.mobile, contact: true,
+  });
   for (const page of PAGES) {
     for (const viewport of page.viewports) {
       SHOTS.push({ file: `${page.name}-${viewport}-${theme}.png`, path: page.path, theme, ...VIEWPORTS[viewport] });

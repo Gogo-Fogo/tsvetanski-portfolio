@@ -1,6 +1,7 @@
-import Image from 'next/image';
-import { CardGrid, CaseStudyHeader, CaseStudyShell, Prose, Section, Split } from '@/components/case-study/case-study';
+import LightboxImage from '@/components/lightbox-image';
+import { CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Prose, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
+import LightboxLocalVideo from '@/components/lightbox-local-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'tur-workout-tracker' as const;
@@ -18,18 +19,6 @@ const glance = [
 ] as const;
 
 const features = [
-  {
-    title: 'Fast set logging',
-    body: "Focused weight and rep controls, supersets, circuits, warm-up, drop and failure sets, and rest timers that keep running in the background. Each session starts from last time's numbers.",
-  },
-  {
-    title: 'Gym-swap mode',
-    body: "Save the equipment at each gym. When a gym can't support an exercise, the app suggests the closest substitutes, ranked by shared muscles, kind of work and movement pattern, without rewriting history.",
-  },
-  {
-    title: 'Heart-rate guided rest',
-    body: 'With a Garmin watch streaming heart rate, the rest bar shows your pulse dropping toward a recovery target, can end the rest automatically, and warns when recovery slows across sets.',
-  },
   {
     title: 'Race mode',
     body: 'For hybrid races, each station splits into work and transition on a wall-clock timer, with a live gap against a ghost of your previous attempt.',
@@ -68,68 +57,41 @@ export default function TurWorkoutTrackerPage() {
     <CaseStudyShell>
       <CaseStudyHeader
         slug={slug}
-        lede={
-          <p>
-            A local-first workout notebook for iPhone with a Garmin watch companion. I built it because I wanted a log that&apos;s fast
-            between sets and fits how I train: lifting, hybrid racing and switching gyms.
-          </p>
-        }
+        lede={<p>I built an iPhone workout log that keeps my history when I switch gyms and syncs sets and rest timers with my Garmin.</p>}
         hero={
-          <iframe
-            src="https://tur-app.tur-gym-georgi.workers.dev/"
-            title="TUR product website"
-            loading="lazy"
-            className="h-[680px] bg-[#0d0d0f] md:h-[760px]"
-          />
+          <div className="mx-auto grid max-w-[34rem] grid-cols-2 items-center gap-1 bg-black">
+            <LightboxLocalVideo
+              src="/media/tur"
+              poster="/media/tur-poster"
+              title="TUR workout logging and Garmin companion"
+              triggerLabel="Play reel"
+              portrait
+              className="aspect-[9/16] h-auto w-full object-contain"
+              roundedClassName="rounded-none"
+            />
+            <LightboxImage src="/media/tur-garmin" alt="Garmin watch showing bench press weight and reps in the TUR product reel" width={1080} height={1920} className="h-auto w-full" roundedClassName="rounded-none" />
+          </div>
         }
-        heroBleed
-        heroCaption={
-          <>
-            The live product website I designed and built. Its interactive demos use example data.{' '}
-            <a href="https://tur-app.tur-gym-georgi.workers.dev/" target="_blank" rel="noreferrer">
-              Open the site full screen
-            </a>
-          </>
-        }
+        heroCaption="The set logger and Garmin companion as shown in my product reel. The iPhone beta is available by invitation."
         glance={glance}
       />
 
       <CaseStudyBody>
-        <Section id="product" title="Why I built it">
-          <Split
-            media={
-              <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[#0d0d0f] p-8">
-                <Image
-                  src="/images/projects/tur-workout-tracker/tur-lockup.png"
-                  alt="TUR logo: a red aurochs-horn mark next to the TUR wordmark"
-                  width={900}
-                  height={288}
-                  className="mx-auto h-auto w-full max-w-sm"
-                />
-              </div>
-            }
-          >
-            <p>
-              I wanted faster set logging and control over my training history. TUR keeps one action in focus at a time, stores the
-              workout log on the phone, and lets the watch do the timing. Beta accounts and online backups add ways to carry that log
-              across devices.
-            </p>
-            <p>
-              I also designed the brand: a cave-wall theme with charcoal surfaces, one warm red for primary actions, and an aurochs-horn
-              mark. The marketing site includes a public feature-request and roadmap portal on Cloudflare Workers.
-            </p>
-          </Split>
-        </Section>
-
-        <Section id="features" title="What it does">
-          <CardGrid items={features} />
+        <Section id="features" title="Changing gyms mid-plan">
+          <Prose>
+            <p>I save the equipment at each gym. If a machine is missing, TUR ranks substitutes by the muscles they use, the type of work and the movement pattern. The substitution leaves past sessions intact.</p>
+            <p>Each session starts with my last numbers. When the watch sends heart rate data, the rest timer can end once my pulse reaches the recovery target.</p>
+          </Prose>
+          <DeepDive summary="Race timing, progress and exports">
+            <CardGrid items={features} />
+          </DeepDive>
         </Section>
 
         <Section
           id="engineering"
-          title="How it's built"
+          title="Keeping phone and watch in sync"
           intro={
-            <pre className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-4 font-mono text-sm leading-relaxed">
+            <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-4 font-mono text-sm leading-relaxed">
               {'feature views → feature controllers\n→ GymCore rules and projections\n→ repository (named actions) → SwiftData records\n→ after commit: Health, notifications, Garmin link'}
             </pre>
           }
@@ -140,12 +102,11 @@ export default function TurWorkoutTrackerPage() {
         <Section id="status" title="Where it stands">
           <Prose>
             <p>
-              TUR runs on a physical iPhone and is available to invited TestFlight testers. Its Garmin companion is listed on the{' '}
+              The Garmin companion is listed on the{' '}
               <a href="https://apps.garmin.com/apps/0d792d60-3471-4eab-bb92-4a1aa06f0a7a" target="_blank" rel="noreferrer">
                 Connect IQ Store
               </a>
-              . The iPhone app is not yet on the public App Store; device testing, Garmin sync reliability and release checks are still
-              in progress.
+              . I’m still testing device sync ahead of an iPhone App Store release. The <a href="https://tur-app.tur-gym-georgi.workers.dev/">TUR product site</a> includes interactive demos with example data.
             </p>
           </Prose>
         </Section>

@@ -62,7 +62,7 @@ export const animationUiDesign = piecesFor('ui-design');
 const CATEGORY_COPY = [
   {
     id: '3d',
-    label: '3D — rigging, modelling, and look dev',
+    label: '3D models, rigs and lighting',
     blurb: 'Rig tests, sculpts, low-poly scenes, and shading work from pipeline coursework.',
   },
   {
@@ -72,8 +72,8 @@ const CATEGORY_COPY = [
   },
   {
     id: 'traditional',
-    label: 'Traditional — charcoal, pencil, and colour',
-    blurb: 'Life drawing, still life, and tonal studies that built the fundamentals underneath everything else.',
+    label: 'Charcoal, pencil and colour',
+    blurb: 'Life drawings, still lifes and tonal studies.',
   },
 ];
 

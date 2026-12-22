@@ -1,6 +1,5 @@
 import {
   ActionLinks,
-  BulletList,
   CardGrid,
   CaseStudyHeader,
   CaseStudyShell,
@@ -23,7 +22,7 @@ export const metadata = projectMetadata(
 );
 
 const glance = [
-  { label: 'My role', value: 'Systems and narrative designer: insight cards, progression, risk-reward, playtest iteration, visual production' },
+  { label: 'My role', value: 'Insight cards, story, component art and shared work on enemies and equipment' },
   { label: 'Team', value: 'Georgi Tsvetanski, Alex Jeffries and Zefran Jehle' },
   { label: 'Format', value: 'Physical sci-fi board game, built over one semester' },
   { label: 'Result', value: 'A complete playable build, tested and revised with the team' },
@@ -31,24 +30,17 @@ const glance = [
 
 const pillars = [
   {
-    title: 'Procedural discovery',
-    body: 'Room tiles and encounters are placed as you explore, so no two runs through the ship feel the same.',
+    title: 'Reveal a room',
+    body: 'Roll the dice shown on the room card to place enemies, equipment and an Insight token on the grid.',
   },
   {
-    title: 'Risk and reward',
-    body: 'Loot, discoveries and hard choices give players reasons to push deeper. Alien Augments customise each build.',
+    title: 'Reach the token',
+    body: 'The first player to reach it draws an Insight card. Each one reveals part of the story and earns its holder a victory point.',
   },
   {
-    title: 'Insight system',
-    body: 'Players collect data logs that shape both scoring and the final confrontation with The Corpus.',
+    title: 'Face the Corpus',
+    body: 'After four sets of rooms the team fights the final boss together. The survivors then compare scores, so it matters who got to the logs first.',
   },
-];
-
-const challenges = [
-  'Balancing procedural generation with fairness.',
-  'Keeping player agency without overwhelming complexity.',
-  'Tuning difficulty after early playtests.',
-  'Iterating icons, cards and board layout until they read clearly.',
 ];
 
 const stockIds =
@@ -61,8 +53,7 @@ export default function TheSignalPage() {
         slug={slug}
         lede={
           <p>
-            A sci-fi board game inspired by FTL and Darkest Dungeon: play a scavenger, mercenary or scholar exploring a decaying alien ship room
-            by room. On our three-person team I designed the systems and narrative, and ran the visual production.
+            I wrote the ship’s logs for our sci-fi board game and made them worth fighting over. You need your teammates to survive, but only one of you can score each log.
           </p>
         }
         hero={
@@ -81,7 +72,7 @@ export default function TheSignalPage() {
       />
 
       <CaseStudyBody>
-        <Section id="design" title="Design pillars">
+        <Section id="design" title="Who gets the log?">
           <CardGrid items={pillars} />
           <Figure caption="Team walkthrough of the game.">
             <div className="aspect-video">
@@ -102,40 +93,39 @@ export default function TheSignalPage() {
           intro={
             <>
               <p>
-                I wrote over a dozen Insight cards: fragmented logs, cryptic data and research notes that slowly reveal the ship&apos;s purpose and
-                the nature of the Signal, aiming for isolation and unease.
+                I wrote the Insight cards and designed the room tiles, tokens and card layouts in Photoshop with licensed Adobe Stock art.
+                I also airbrushed the physical pieces.
               </p>
               <p>
-                I also ran the visual pipeline in Photoshop: room tiles, enemy tokens, player boards, card and token layouts and custom icons, with
-                licensed Adobe Stock art for the decaying sci-fi look.
+                Alex Jeffries came up with the game and designed the boss fight. Zefran Jehle made the player sheet art,
+                printed and cut the components and organised playtests. We worked together on enemy behaviour and equipment.
               </p>
             </>
           }
         >
-          <MediaGrid>
-            <Figure caption="The board and room layout.">
-              <LightboxImage src="/images/TheSignal_Board.png" alt="The Signal board and room layout" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-            <Figure caption="Building the board in Photoshop.">
-              <LightboxImage src="/images/TheSignal_PhotoshopBoardCreation.png" alt="Creating The Signal board in Photoshop" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-          </MediaGrid>
+          <DeepDive summary="Board layout and Photoshop screenshot">
+            <MediaGrid>
+              <Figure caption="The board and room layout.">
+                <LightboxImage src="/images/TheSignal_Board.png" alt="The Signal board and room layout" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
+              <Figure caption="Building the board in Photoshop.">
+                <LightboxImage src="/images/TheSignal_PhotoshopBoardCreation.png" alt="Creating The Signal board in Photoshop" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
+            </MediaGrid>
+          </DeepDive>
         </Section>
 
-        <Section
-          id="balance"
-          title="Balancing"
-          intro={<p>Balancing evolving enemy behaviour against player builds was the core challenge of the build phase.</p>}
-        >
-          <BulletList items={challenges} />
-          <MediaGrid>
-            <Figure caption="Monster designs.">
-              <LightboxImage src="/images/TheSignal_Monsters-scaled.png" alt="The Signal monster design sheet" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-            <Figure caption="Equipment and enemy sheet.">
-              <LightboxImage src="/images/TheSignal_Equipment_EnemySheet.png" alt="The Signal equipment and enemy sheet" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-          </MediaGrid>
+        <Section id="balance" title="Rules and playtest material">
+          <DeepDive summary="Monsters, equipment and enemy stats">
+            <MediaGrid>
+              <Figure caption="Monster designs.">
+                <LightboxImage src="/images/TheSignal_Monsters-scaled.png" alt="The Signal monster design sheet" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
+              <Figure caption="Equipment and enemy sheet.">
+                <LightboxImage src="/images/TheSignal_Equipment_EnemySheet.png" alt="The Signal equipment and enemy sheet" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
+            </MediaGrid>
+          </DeepDive>
           <ActionLinks
             links={[
               { href: 'https://docs.google.com/spreadsheets/d/1lhhB8pDsiwd-MkOLUejhbkQfkNkfXh6KfUYBQohW_Mk/edit?gid=0#gid=0', label: 'Balancing sheet' },

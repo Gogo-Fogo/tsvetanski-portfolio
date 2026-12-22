@@ -7,11 +7,6 @@
 
 /* Hero */
 
-/* Variation A, quieter: the same one-screen layout as main with the noise taken out (no tab
-   icons, plain-text tags, no rings around card arrows). The hero keeps main's look: the orange
-   glow and slash behind the portrait, and the rule under it that the portrait stands on.
-   Freed space goes to the gaps, not to extra height. */
-
 .hero {
   position: relative;
   display: grid;
@@ -146,7 +141,6 @@
 
 @keyframes gridIn {
   from {
-    opacity: 0;
     transform: translateY(0.5rem);
   }
 }
@@ -182,27 +176,79 @@
 /* Phones and narrow tablets */
 
 @media (max-width: 760px) {
+  /* Keep the name and role beside the uncropped portrait. The rule anchors the arms. */
   .hero {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 43%;
     min-height: 0;
     gap: 0;
+    padding-top: 0.85rem;
   }
 
-  .heroPortrait {
-    order: -1;
-    justify-content: flex-start;
-    width: 9.5rem;
-    height: 8rem;
+  .hero::before,
+  .heroSlashOrange,
+  .heroRole .roleDivider {
+    display: none;
   }
 
   .heroCopy {
-    padding: 1rem 0 1.25rem;
+    display: contents;
   }
 
-  .heroActions > a {
+  .heroName {
+    grid-area: 1 / 1;
+    font-size: clamp(1.8rem, 9.5vw, 2.65rem);
+    line-height: 1.04;
+  }
+
+  .heroName span,
+  .heroRole span {
+    display: block;
+  }
+
+  .heroRole {
+    grid-area: 2 / 1;
+    margin: 0.55rem 0 0.6rem;
+    align-self: start;
+    font-size: clamp(0.66rem, 3.2vw, 0.77rem);
+    line-height: 1.65;
+    letter-spacing: 0.12em;
+  }
+
+  .heroPortrait {
+    grid-area: 1 / 2 / 3;
+    width: 100%;
+    height: clamp(7.25rem, 38vw, 10.5rem);
+    overflow: hidden;
+  }
+
+  .heroPortraitImage {
+    /* The transparent source has more space to the right of the shoulders. */
+    left: 4%;
+    max-width: none;
+  }
+
+  .heroLine,
+  .heroActions {
+    grid-column: 1 / -1;
+  }
+
+  .heroLine {
+    max-width: none;
+    margin-top: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    text-wrap: pretty;
+  }
+
+  .heroActions {
+    margin-block: 1.15rem 1.35rem;
+  }
+
+  .heroActions > :is(a, button) {
     flex: 1 1 0;
     justify-content: center;
-    padding: 0 0.75rem;
+    padding: 0 clamp(0.35rem, 2vw, 0.75rem);
+    font-size: clamp(0.8rem, 4.2vw, 1rem);
   }
 
   .grid {
@@ -292,11 +338,7 @@
 }
 
 
-/* ---------- Phones, variation M3 "Hub" ----------
-   A centred intro, then the three selected projects as a short list, then every category as
-   a direct way into the full Projects list, with its size and what it holds. Phones swap
-   the in-place tabs (which hid three of five categories off-screen) for links, and get a
-   search entry, which the header hides on phones. Desktop is unchanged. */
+/* Phones link directly to categories below the three selected projects. */
 
 .phoneHeading,
 .browse {
@@ -304,60 +346,6 @@
 }
 
 @media (max-width: 760px) {
-  .hero {
-    justify-items: center;
-    padding-top: 1.5rem;
-    text-align: center;
-  }
-
-  .hero::before {
-    background: radial-gradient(ellipse 15rem 10rem at 50% 18%, color-mix(in srgb, var(--brand-orange) 10%, transparent), transparent 70%);
-  }
-
-  .heroPortrait {
-    justify-content: center;
-    width: 5.5rem;
-    height: 5.5rem;
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--brand-orange) 35%, var(--border));
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 80%, color-mix(in srgb, var(--brand-orange) 38%, transparent), color-mix(in srgb, var(--brand-orange) 8%, transparent) 72%);
-  }
-
-  .heroSlashOrange {
-    display: none;
-  }
-
-  .heroPortraitImage {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 8%;
-    transform: scale(1.8);
-    transform-origin: 50% 13%;
-  }
-
-  .heroCopy {
-    padding: 0.9rem 0 1.5rem;
-  }
-
-  .heroName {
-    font-size: clamp(1.9rem, 9vw, 2.4rem);
-  }
-
-  .heroRole {
-    margin-top: 0.7rem;
-    font-size: 0.7rem;
-  }
-
-  .heroLine {
-    margin-inline: auto;
-  }
-
-  .heroActions {
-    justify-content: center;
-  }
-
   .phoneHeading {
     display: block;
     max-width: var(--shell-max);

@@ -1,12 +1,10 @@
 import {
   ActionLinks,
   BulletList,
-  CardGrid,
   CaseStudyHeader,
   CaseStudyShell,
   Figure,
   MediaGrid,
-  Prose,
   Section,
   Split,
 } from '@/components/case-study/case-study';
@@ -25,34 +23,13 @@ const glance = [
   { label: 'My role', value: 'Technical implementation, VR interaction flow, gameplay feel and comfort testing' },
   { label: 'Team', value: "Zefran Jehle and Lewis Plested, in Dr. Elka Cahn's community game-design class" },
   { label: 'Client', value: 'B-360, a Baltimore youth STEM nonprofit' },
-  { label: 'Result', value: 'Reviewed in person with B-360; testers reported no motion sickness during the session' },
+  { label: 'Result', value: 'B-360 tried the class prototype in person' },
 ] as const;
 
 const loop = [
   'Inspect a dirt bike in a workshop to learn its parts.',
   'Answer short quiz prompts on safety and bike knowledge.',
   'Test-ride the bike in first person.',
-];
-
-const constraints = [
-  {
-    title: 'Affordable hardware',
-    body: 'Built for Google Cardboard-style mobile VR, not expensive headsets, so it could run in real workshops.',
-  },
-  {
-    title: 'Comfort first',
-    body: 'Camera behaviour, movement and pacing tuned to reduce sickness for people trying VR for the first time.',
-  },
-  {
-    title: 'Useful to the client',
-    body: 'The goal was a prototype B-360 could evaluate for its workshops and outreach, not a class demo.',
-  },
-];
-
-const process = [
-  'Regular class critiques and team check-ins kept the scope under control.',
-  'Desktop and mobile test loops caught comfort, clarity and stability problems early.',
-  'We kept revising the UI, onboarding and interactions so first-time users could follow along.',
 ];
 
 export default function ShiftCultureVrPage() {
@@ -62,9 +39,7 @@ export default function ShiftCultureVrPage() {
         slug={slug}
         lede={
           <p>
-            A VR dirt-bike safety prototype for B-360, a Baltimore youth STEM nonprofit. It had to run on cheap
-            phone-based VR and be comfortable for first-time users. I built the technical side: the VR interaction flow, the riding feel and
-            the comfort tuning.
+            I built the controls for a dirt-bike safety prototype that B-360 could run on a phone in a Cardboard-style headset.
           </p>
         }
         actions={
@@ -86,38 +61,15 @@ export default function ShiftCultureVrPage() {
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="The riding view we tuned for readability, obstacle awareness and comfort."
+        heroCaption="The riding section of our original class prototype."
         glance={glance}
       />
 
       <CaseStudyBody>
-        <Section
-          id="brief"
-          title="The brief"
-          intro={
-            <p>
-              The University of Baltimore newsroom featured the class collaboration on January 30, 2026. Our prototype had to reflect
-              B-360&apos;s mission, run on affordable mobile VR, and make sense in a workshop.
-            </p>
-          }
-        >
-          <CardGrid items={constraints} />
-          <Figure caption="B-360 riders. Photo: University of Baltimore newsroom.">
-            <LightboxImage
-              src="/images/B360_dirtbike_riders.jpg"
-              alt="B-360 dirt-bike riders in Baltimore"
-              width={1600}
-              height={900}
-              className="h-auto w-full"
-              roundedClassName="rounded-none"
-            />
-          </Figure>
-        </Section>
-
-        <Section id="prototype" title="The prototype">
+        <Section id="prototype" title="The workshop demo">
           <Split
             media={
-              <Figure caption="The menu and onboarding keep first-time players oriented before the workshop and riding sections.">
+              <Figure caption="The opening menu in the class prototype.">
                 <LightboxImage
                   src="/images/B360_mainmmenu.png"
                   alt="Main menu of the VR prototype"
@@ -129,9 +81,6 @@ export default function ShiftCultureVrPage() {
               </Figure>
             }
           >
-            <p>
-              <strong>The player loop:</strong>
-            </p>
             <BulletList items={loop} />
           </Split>
           <MediaGrid>
@@ -156,12 +105,6 @@ export default function ShiftCultureVrPage() {
               />
             </Figure>
           </MediaGrid>
-          <Prose>
-            <p>
-              <strong>How we worked:</strong>
-            </p>
-          </Prose>
-          <BulletList items={process} />
         </Section>
 
         <Section
@@ -170,16 +113,11 @@ export default function ShiftCultureVrPage() {
           intro={
             <>
               <p>
-                We showed B-360 a working prototype at our final in-person meeting and watched them play it. Nobody reported motion sickness,
-                which mattered a lot for a low-cost phone VR build, and the session showed how the project could fit real workshops.
+                We watched B-360 try the prototype at our final class meeting. Nobody reported motion sickness during that session.
               </p>
               <p>
-                The semester ended before the final cross-platform version was finished. In March 2026, Zefran and I planned to keep developing
-                it through summer 2026, aiming for a cleaner build on PC, Android phones and Meta Quest with better onboarding and polish.
-              </p>
-              <p>
-                It taught me to judge VR decisions by usefulness, comfort and access rather than novelty, and what working with a real client
-                is like.
+                Later work on the workshop produced builds for Windows, Quest 3, Android and iOS.
+                Physical testing on the target devices is still pending.
               </p>
             </>
           }

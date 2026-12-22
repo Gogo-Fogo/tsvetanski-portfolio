@@ -1,6 +1,6 @@
 import {
   ActionLinks,
-  BulletList,
+  DeepDive,
   CardGrid,
   CaseStudyHeader,
   CaseStudyShell,
@@ -33,12 +33,6 @@ const loop = [
   { title: 'Pressure', body: 'Enemy "globs" slow your momentum and force cleaner routes.' },
 ];
 
-const process = [
-  'Kept the scope small enough to finish in a week.',
-  'Used community resources when blocked, and tested every playable revision remotely.',
-  'Retopologised assets in Blender to keep the WebGL build light.',
-];
-
 export default function TrashBeenPage() {
   return (
     <CaseStudyShell>
@@ -46,8 +40,7 @@ export default function TrashBeenPage() {
         slug={slug}
         lede={
           <p>
-            A platformer where cleaning a polluted city restores its colour, its pace and your momentum. I designed and built it alone in one
-            week in May 2022 for my Breda application.
+            I built a platformer for my Breda application where each trash bag you collect helps bring colour back to the city.
           </p>
         }
         actions={<ActionLinks links={[{ href: 'https://gogo81.itch.io/trash-been', label: 'Play in the browser (itch.io)', primary: true }]} />}
@@ -73,29 +66,19 @@ export default function TrashBeenPage() {
 
         <Section
           id="process"
-          title="One week, start to finish"
-          intro={<p>The hardest part was building and debugging the whole loop in a week.</p>}
+          title="Jumping past the gate"
+          intro={<p>A tester jumped over a zone gate and flew up into the air. I added collision above the gate to close the shortcut and stop the launch. I also retopologised assets in Blender to keep the WebGL build light.</p>}
         >
-          <BulletList items={process} />
-          <MediaGrid>
-            <Figure caption="Gameplay and systems mind map.">
-              <LightboxImage src="/images/TB_MindMap.png" alt="Trash Been gameplay and systems mind map" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-            <Figure caption="QA and testing notes.">
-              <LightboxImage src="/images/TB_QA.png" alt="Trash Been QA and testing notes" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
-          </MediaGrid>
-          <Figure caption="A young tester playing the build.">
-            <div className="aspect-video">
-              <LightboxVideo
-                embedUrl="https://www.youtube.com/embed/BzVovBaY99o"
-                thumbnailUrl="https://img.youtube.com/vi/BzVovBaY99o/maxresdefault.jpg"
-                title="Trash Been young tester playthrough"
-                className="h-full w-full object-cover"
-                roundedClassName="rounded-none"
-              />
-            </div>
-          </Figure>
+          <DeepDive summary="Gameplay map and QA notes">
+            <MediaGrid>
+              <Figure caption="Gameplay and systems mind map.">
+                <LightboxImage src="/images/TB_MindMap.png" alt="Trash Been gameplay and systems mind map" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
+              <Figure caption="QA and testing notes.">
+                <LightboxImage src="/images/TB_QA.png" alt="Trash Been QA and testing notes" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
+            </MediaGrid>
+          </DeepDive>
         </Section>
       </CaseStudyBody>
 

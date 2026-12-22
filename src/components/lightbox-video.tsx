@@ -6,6 +6,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 
 type LightboxVideoProps = {
   embedUrl: string;
+  portrait?: boolean;
   thumbnailUrl: string;
   title: string;
   popupCaption?: string;
@@ -17,6 +18,7 @@ type LightboxVideoProps = {
 
 export default function LightboxVideo({
   embedUrl,
+  portrait = false,
   thumbnailUrl,
   title,
   popupCaption,
@@ -101,7 +103,7 @@ export default function LightboxVideo({
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/55 shadow-[0_0_28px_rgba(0,0,0,0.5)] transition-all duration-200 group-hover:scale-105 group-hover:bg-black/65"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/55 shadow-[0_0_28px_rgba(0,0,0,0.5)] transition-all duration-200 motion-safe:group-hover:scale-105 group-hover:bg-black/65"
           >
             <span className="ml-1 block h-0 w-0 border-y-[10px] border-y-transparent border-l-[16px] border-l-white" />
           </span>
@@ -111,7 +113,7 @@ export default function LightboxVideo({
 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[90vw] max-w-5xl -translate-x-1/2 -translate-y-1/2 outline-none">
+        <Dialog.Content className={`fixed left-1/2 top-[calc(50%+1.5rem)] z-50 w-[90vw] -translate-x-1/2 -translate-y-1/2 outline-none ${portrait ? 'max-w-[37dvh]' : 'max-w-5xl'}`}>
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
           <Dialog.Description className="sr-only">{popupCaption ?? `Video player for ${title}. Press Escape to close.`}</Dialog.Description>
           <Dialog.Close asChild>
@@ -122,36 +124,38 @@ export default function LightboxVideo({
               Close <span aria-hidden="true">✕</span>
             </button>
           </Dialog.Close>
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="video-ambient-glow pointer-events-none absolute inset-[-7%] -z-10 rounded-[2rem]"
-            />
-            <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_20px_80px_rgba(0,0,0,0.6)]">
-              <iframe
-                className="h-full w-full"
-                src={embedSrc}
-                title={title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
+          <div data-lenis-prevent className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="video-ambient-glow pointer-events-none absolute inset-0 -z-10 rounded-[2rem]"
               />
-            </div>
-            {hasCaption ? (
-              <div className="mt-3 rounded-xl border border-white/10 bg-black/55 px-4 py-3 text-sm text-white/85 backdrop-blur-sm">
-                <p className="max-w-[70ch] leading-relaxed">{resolvedCaption}</p>
-                {resolvedCtaHref && resolvedCtaLabel ? (
-                  <a
-                    href={resolvedCtaHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-2 inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70 transition-colors hover:text-white"
-                  >
-                    {resolvedCtaLabel}
-                  </a>
-                ) : null}
+              <div className={`w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_20px_80px_rgba(0,0,0,0.6)] ${portrait ? 'aspect-[9/16]' : 'aspect-video max-h-[65dvh]'}`}>
+                <iframe
+                  className="h-full w-full"
+                  src={embedSrc}
+                  title={title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
               </div>
-            ) : null}
+              {hasCaption ? (
+                <div className="mt-3 rounded-xl border border-white/10 bg-black/55 px-4 py-3 text-sm text-white/85 backdrop-blur-sm">
+                  <p className="max-w-[70ch] leading-relaxed">{resolvedCaption}</p>
+                  {resolvedCtaHref && resolvedCtaLabel ? (
+                    <a
+                      href={resolvedCtaHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.22em] text-white/70 transition-colors hover:text-white"
+                    >
+                      {resolvedCtaLabel}
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

@@ -1,7 +1,7 @@
-import { BulletList, CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Prose, Section } from '@/components/case-study/case-study';
+import { CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Prose, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
-import { projectMetadata } from '@/content/project-helpers';
+import { getProject, projectMetadata } from '@/content/project-helpers';
 
 const slug = 'patapon-vr-the-first-beat' as const;
 
@@ -19,12 +19,12 @@ const glance = [
 
 const design = [
   {
-    title: 'Drums, not buttons',
-    body: 'Four drums sit on the chariot railing at waist height. A hit must exceed 2.0 m/s to count, so resting hands do nothing. Commands are four-beat patterns; perfect sequences trigger Fever Mode.',
+    title: 'How hard should a hit be?',
+    body: 'I put four drums at waist height and proposed a speed threshold above 2.0 m/s to ignore resting hands. I haven’t tested how tiring that would be over a full run.',
   },
   {
-    title: 'Comfort by design',
-    body: 'The player never walks. The chariot glides behind the army on a smoothed "tow rope" while the army moves on the beat, keeping the player\'s frame of reference steady.',
+    title: 'Moving on the beat',
+    body: 'The army would step on each beat. I proposed smoothing the motion of the chariot behind it so the player’s view wouldn’t lurch with every step.',
   },
   {
     title: 'Roguelite runs',
@@ -37,11 +37,11 @@ const design = [
 ];
 
 const commands = [
-  'March: Pata – Pata – Pata – Pon',
-  'Attack: Pon – Pon – Pata – Pon',
-  'Defend: Chaka – Chaka – Pata – Pon',
-  'Charge: Don – Don – Chaka – Chaka',
-  'Miracle: Don – Don – Don – Don – Don',
+  ['March', 'Pata · Pata · Pata · Pon'],
+  ['Attack', 'Pon · Pon · Pata · Pon'],
+  ['Defend', 'Chaka · Chaka · Pata · Pon'],
+  ['Charge', 'Don · Don · Chaka · Chaka'],
+  ['Miracle', 'Don · Don · Don · Don · Don'],
 ];
 
 const roadmap = [
@@ -58,8 +58,7 @@ export default function PataponVrPage() {
         slug={slug}
         lede={
           <p>
-            I wrote a game design document for a VR prequel to Sony&apos;s Patapon series. You ride a chariot and drum commands by hand
-            to lead an army through a roguelite expedition.
+            I designed a VR prequel to Sony’s Patapon where you lead an army by striking four drums on a chariot.
           </p>
         }
         hero={
@@ -80,16 +79,27 @@ export default function PataponVrPage() {
       <CaseStudyBody>
         <Section id="design" title="The design">
           <CardGrid items={design} columns={2} />
-          <Prose>
-            <p>
-              <strong>Command patterns</strong>, kept from the original games:
-            </p>
-          </Prose>
-          <BulletList items={commands} />
+          <table className="w-full max-w-xl text-left text-sm">
+            <caption className="pb-3 text-left">The four basic commands take four hits. Miracle takes five.</caption>
+            <thead>
+              <tr><th scope="col" className="pr-3">Command</th><th scope="col">Drum pattern</th></tr>
+            </thead>
+            <tbody>
+              {commands.map(([name, pattern]) => (
+                <tr key={name} className="border-b border-[var(--border)]">
+                  <th scope="row" className="py-2 pr-3">{name}</th>
+                  <td>{pattern}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <DeepDive summary="Planned build order">
             <CardGrid items={roadmap} columns={4} />
           </DeepDive>
           <Prose>
+            <p>
+              My <a href={getProject('gogos-ports').href}>New 3DS port of Patapon<span className="sr-only"> (external site)</span> ↗</a> is a separate project.
+            </p>
             <p>
               <small>
                 All images are from the official Patapon series and belong to Sony Interactive Entertainment and Japan Studio. This is a fan

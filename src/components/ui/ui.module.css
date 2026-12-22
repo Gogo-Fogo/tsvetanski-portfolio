@@ -507,3 +507,87 @@
     color: var(--muted);
   }
 }
+
+/* Keep the directory filters visible together without horizontal swiping. */
+@media (max-width: 1060px) {
+  .directoryTabs .tab {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.35rem;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+  }
+  .directoryTabs .tab svg { display: none; }
+}
+
+@media (max-width: 860px) {
+  .directoryTabs::after { display: none; }
+  .directoryTabs .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: none;
+    overflow: visible;
+  }
+  .directoryTabs .tab {
+    min-height: 44px;
+    padding: 0.4rem 0.2rem;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    white-space: normal;
+    font-size: 0.82rem;
+  }
+  .directoryTabs .tab:first-child { grid-column: 1 / -1; }
+  .directoryTabs .tab[aria-pressed="true"] {
+    border-color: var(--brand-orange-text);
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 410px) {
+  .directoryTabs .tab:not(:first-child) .tabCount { display: none; }
+}
+
+@media (max-width: 700px) {
+  .cardGrid {
+    display: grid;
+    grid-template-columns: clamp(5.2rem, 27vw, 9rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem;
+  }
+  .cardGrid .cardMedia {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  .cardGrid .cardCopy { padding: 0; gap: 0.25rem; }
+  .cardGrid .cardTitle { font-size: 1rem; }
+  .cardGrid .cardSummary { font-size: 0.85rem; line-height: 1.4; }
+  .cardGrid .tags { gap: 0.12rem 0.5rem; margin-top: 0.1rem; }
+  .cardGrid .tag { padding: 0; border: 0; background: none; font-size: 0.74rem; color: var(--muted); }
+  .cardGrid .cardArrow { display: none; }
+}
+
+@media (max-width: 700px) {
+  .cardGrid.related {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0.5rem 0;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+  .related .cardMedia,
+  .related .cardSummary,
+  .related .tags { display: none; }
+  .related .cardArrow {
+    display: grid;
+    position: static;
+    flex-shrink: 0;
+    border: none;
+  }
+}

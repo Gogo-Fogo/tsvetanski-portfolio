@@ -1,4 +1,4 @@
-import { CardGrid, CaseStudyHeader, CaseStudyShell, Figure, MediaGrid, Prose, Section, Split } from '@/components/case-study/case-study';
+import { CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Figure, MediaGrid, Prose, Section, Split } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
 import LightboxLocalVideo from '@/components/lightbox-local-video';
@@ -22,27 +22,22 @@ const glance = [
 
 const toc = [
   { id: 'creator', label: 'Character creator UI' },
-  { id: 'verification', label: 'How I verified each pass' },
   { id: 'traversal', label: 'Traversal system' },
-  { id: 'combat', label: 'Combat prototypes' },
+  { id: 'combat', label: 'Combat sandbox' },
 ];
 
 const uiDecisions = [
   {
-    title: 'Hand-drawn, not 3D cards',
-    body: 'An earlier version used 3D card meshes. I moved to layered 2D parchment, brush lettering and ink icons, because matching the art target mattered more than keeping the 3D route.',
+    title: 'Layered parchment',
+    body: 'I replaced the 3D card meshes with layers of parchment, brush lettering and ink icons to match the concept art.',
   },
   {
     title: 'Clean cutouts',
     body: 'Frame, rope, cards and the confirm stamp were cut out with a Segment Anything workflow in my local ComfyUI. My export step strips the old white matte from soft edges and keeps thin rope gaps open.',
   },
   {
-    title: 'Native UI materials',
-    body: 'Shadows, a gold selection rim, warm grading, worn paper edges and the ground seal are UI materials with small HLSL expressions, not baked images, so they move with the cards.',
-  },
-  {
-    title: 'Motion that reads',
-    body: "Each talisman sways ±0.6° on its own phase. The motion stepped at first; turning off pixel snapping on the moving panels fixed it. A 565-frame profiling capture showed the widget ticking in 0.07 ms on average, so the UI wasn't the bottleneck.",
+    title: 'UI materials',
+    body: 'Shadows, a gold selection rim, warm grading, worn paper edges and the ground seal are UI materials with small HLSL expressions so they move with the cards.',
   },
 ];
 
@@ -53,11 +48,11 @@ const traversalLayers = [
   },
   {
     title: 'My C++: traversal query',
-    body: 'USS2TraversalQueryComponent picks the best target from camera aim, WASD intent, distance and actor tags. Scoring lives here, not in the character class, so new surface types plug into one contract.',
+    body: 'USS2TraversalQueryComponent picks the best target from camera aim, WASD intent, distance and actor tags. I can change how surfaces score without editing the character class.',
   },
   {
     title: 'My C++: leap, tree dash, wall run',
-    body: 'Separate components for leaping to a validated landing point, chaining tree-to-tree dashes and running along walls. Capsule movement stays code-driven; animation sells the pose but never owns the position.',
+    body: 'Separate components for leaping to a validated landing point, chaining tree-to-tree dashes and running along walls. My code moves the collision capsule while the animation controls the pose.',
   },
   {
     title: 'My C++ and Blueprint: feedback',
@@ -72,14 +67,13 @@ export default function ShinobiStory2Page() {
         slug={slug}
         lede={
           <p>
-            The Unreal Engine 5 follow-up to <a href="/projects/shinobi-story">Shinobi Story</a>. This page covers my two areas: the character
-            creator UI I designed and implemented, and the C++ traversal layer I wrote on top of third-party movement plugins.
+            For the Unreal sequel to <a href="/projects/shinobi-story">Shinobi Story</a>, I built the character creator UI and wrote the C++ that picks where a player can land.
           </p>
         }
         hero={
           <LightboxLocalVideo
-            src="/videos/projects/shinobi-story-2/character-creator-walkthrough.mp4"
-            poster={`${IMG}/character-creator-walkthrough-poster.jpg`}
+            src="/media/shinobi-creator"
+            poster="/media/shinobi-creator-poster"
             title="Shinobi Story 2 character creator walkthrough"
             triggerLabel="Play the character creator walkthrough"
             className="aspect-[1600/784] h-auto w-full object-cover"
@@ -96,22 +90,11 @@ export default function ShinobiStory2Page() {
           title="Character creator UI"
           intro={
             <p>
-              I explored eight art directions in two rounds, among them a clan-archive scroll, a field dossier, orbiting clan seals and a
-              hanging scroll. The talisman fan won: categories hang as paper tags from a rope, the selected tag swings forward, and a banner
-              below holds its slider or options. Then I rebuilt it in Unreal, comparing each version against the target.
+              Each paper tag selects a category. The tag swings forward and its controls appear on the banner below.
+              The tags originally jumped as they swayed through an angle of just ±0.6°. I turned off pixel snapping on the moving panels so they could move less than a pixel at a time.
             </p>
           }
         >
-          <Figure caption="The creator in engine (play-in-editor capture, version 17).">
-            <LightboxImage
-              src={`${IMG}/character-creator-in-engine.jpg`}
-              alt="Shinobi Story 2 character creator in Unreal: hanging parchment talismans, a slider banner and a Confirm Ninja stamp"
-              width={863}
-              height={487}
-              className="h-auto w-full"
-              roundedClassName="rounded-none"
-            />
-          </Figure>
           <MediaGrid>
             <Figure caption="The approved art target (concept round 2, option 4).">
               <LightboxImage
@@ -123,10 +106,10 @@ export default function ShinobiStory2Page() {
                 roundedClassName="rounded-none"
               />
             </Figure>
-            <Figure caption="In engine: the Face page, with previous/next arrows on the shape talismans.">
+            <Figure caption="The creator in engine (play-in-editor capture, version 17).">
               <LightboxImage
-                src={`${IMG}/character-creator-face.jpg`}
-                alt="In-engine character creator on the Face page"
+                src={`${IMG}/character-creator-in-engine.jpg`}
+                alt="Shinobi Story 2 character creator in Unreal: hanging parchment talismans, a slider banner and a Confirm Ninja stamp"
                 width={863}
                 height={487}
                 className="h-auto w-full"
@@ -134,12 +117,26 @@ export default function ShinobiStory2Page() {
               />
             </Figure>
           </MediaGrid>
-          <CardGrid items={uiDecisions} columns={2} />
-        </Section>
-
-        <Section id="verification" title="How I verified each pass">
-          <Split
-            media={
+          <Prose>
+            <p>
+              I recorded 565 frames in the Unreal editor. Slate widget updates averaged 0.067 ms per frame, while GPU time averaged
+              21.085 ms. The preview ran at about 47 FPS. The capture showed steady frame times while the tags moved.
+            </p>
+            <p>I still need to check controller input and other aspect ratios.</p>
+          </Prose>
+          <DeepDive summary="Artwork, materials and UI checks">
+            <CardGrid items={uiDecisions} />
+            <MediaGrid>
+              <Figure caption="In engine: the Face page, with previous/next arrows on the shape talismans.">
+                <LightboxImage
+                  src={`${IMG}/character-creator-face.jpg`}
+                  alt="In-engine character creator on the Face page"
+                  width={863}
+                  height={487}
+                  className="h-auto w-full"
+                  roundedClassName="rounded-none"
+                />
+              </Figure>
               <Figure caption="The landing menu (version 19) shares the creator's paper grain and seal.">
                 <LightboxImage
                   src={`${IMG}/landing-menu.jpg`}
@@ -150,14 +147,12 @@ export default function ShinobiStory2Page() {
                   roundedClassName="rounded-none"
                 />
               </Figure>
-            }
-          >
-            <p>
-              The creator went through 19 numbered versions. For each one I compiled with warnings as errors, captured every creator page in
-              play mode, checked the log for Blueprint errors, and confirmed the sway graph was unchanged unless the pass meant to change it.
+            </MediaGrid>
+            <p id="verification">
+              Across 19 versions I compared play-mode screenshots with the art target, compiled with warnings as errors
+              and checked the log for Blueprint errors.
             </p>
-            <p>The notes also say plainly what wasn&apos;t tested yet, such as controller input and other aspect ratios.</p>
-          </Split>
+          </DeepDive>
         </Section>
 
         <Section
@@ -165,25 +160,21 @@ export default function ShinobiStory2Page() {
           title="Traversal system"
           intro={
             <p>
-              The goal is fast surface-to-surface movement: leap to a branch, dash between trees, run along a wall, chain them together.
-              Traversal is a shared effort, so here is exactly which layer is mine.
+              If I aim at a branch while moving forward, the query scores nearby targets against the camera and movement direction.
+              The leap component checks the landing before moving the player.
             </p>
           }
         >
           <CardGrid items={traversalLayers} columns={2} />
-          <pre className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-4 font-mono text-sm leading-relaxed">
-            {'camera aim + WASD intent\n→ traversal query (score tagged targets)\n→ leap / dash / wall-run component (validate landing, move capsule)\n→ feedback events → Blueprint VFX, camera, audio'}
-          </pre>
-          <Prose>
+          <DeepDive summary="How I split up the movement code">
             <p>
-              Early on, most of this lived in one movement bridge component. In a second audit I split it up: input binding, traversal focus,
-              traversal execution, sprint presentation and cosmetic cues each got their own owner, so teammates can extend movement without
-              breaking each other&apos;s work.
+              One component used to handle input, target selection, movement and effects. I separated them so a teammate
+              can change the camera shake on landing without editing the code that moves the capsule.
             </p>
-          </Prose>
+          </DeepDive>
         </Section>
 
-        <Section id="combat" title="Combat prototypes">
+        <Section id="combat" title="Combat sandbox">
           <Split
             media={
               <Figure caption="Shadow-clone prototype in an Unreal test level.">
@@ -199,8 +190,7 @@ export default function ShinobiStory2Page() {
             }
           >
             <p>
-              Alongside traversal I prototype combat ideas in a separate test project, such as a shadow-clone ability that spawns AI-driven
-              copies of the player. They stay outside the main project until they prove themselves.
+              In a separate Unreal project I built a shadow-clone ability that spawns AI-controlled copies of the player.
             </p>
           </Split>
         </Section>

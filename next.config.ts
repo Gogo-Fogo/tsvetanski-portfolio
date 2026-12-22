@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
+import { projects } from "./src/content/projects";
 
 const nextConfig: NextConfig = {
   redirects: async () => [
+    {
+      source: "/projects/gogos-ports",
+      destination: projects["gogos-ports"].href,
+      permanent: true,
+    },
     {
       source: "/resume",
       destination: "/resume.pdf",
@@ -34,7 +40,12 @@ const nextConfig: NextConfig = {
     // Breda was a duplicate of the Trash Been case study.
     { source: "/projects/breda", destination: "/projects/trash-been", permanent: true },
   ],
+  outputFileTracingIncludes: {
+    "/media/*": ["./showcase-media/*"],
+  },
   images: {
+    // The public optimizer must never cache a second, unguarded copy of /media assets.
+    localPatterns: [{ pathname: "/images/**" }, { pathname: "/_next/static/media/**" }],
     remotePatterns: [
       {
         protocol: "https",

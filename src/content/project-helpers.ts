@@ -20,34 +20,58 @@ export function projectsIn(category: CategoryId): Project[] {
   return allProjects().filter((project) => project.categories.includes(category));
 }
 
-/** The project after this one in its primary category, wrapping around. */
+// Follow the skill demonstrated on the page. Unlisted projects use the category order.
+const connections: Partial<Record<ProjectSlug, readonly ProjectSlug[]>> = {
+  'mumosa-crisis-response-vr': ['birdwatching', 'shift-culture-vr', 'ami-research-companion'],
+  birdwatching: ['shift-culture-vr', 'vr-drift-simulator', 'mumosa-crisis-response-vr'],
+  'shift-culture-vr': ['vr-drift-simulator', 'birdwatching', 'mumosa-crisis-response-vr'],
+  'vr-drift-simulator': ['shift-culture-vr', 'birdwatching', 'patapon-vr-the-first-beat'],
+  'patapon-vr-the-first-beat': ['birdwatching', 'gogos-ports', 'the-signal'],
+  'shinobi-story': ['shinobi-story-2', 'cpse', 'lizard-wizard'],
+  'shinobi-story-2': ['shinobi-story', 'lizard-wizard', 'mumosa-crisis-response-vr'],
+  'shonen-showdown': ['guilty-as-arrr', 'prince-of-persia-warrior-within-mod', 'shogun-flowers-fall-in-blood'],
+  'guilty-as-arrr': ['shonen-showdown', 'cranky-game-jam', 'shinobi-story'],
+  'prince-of-persia-warrior-within-mod': ['shonen-showdown', 'shinobi-story-2', 'comfyui-production-pipeline'],
+  'lizard-wizard': ['shinobi-story-2', 'totally-bugged-out', 'cranky-game-jam'],
+  'shogun-flowers-fall-in-blood': ['shonen-showdown', 'feh-barracks-manager', 'prince-of-persia-warrior-within-mod'],
+  'bg3-toolkit-modding': ['fallout-level-design', 'horror-vn-kit', 'prince-of-persia-warrior-within-mod'],
+  'fallout-level-design': ['bg3-toolkit-modding', 'trash-been', 'shinobi-story'],
+  'totally-bugged-out': ['cranky-squirrel-annihilator', 'lizard-wizard', 'trash-been'],
+  'cranky-game-jam': ['cranky-squirrel-annihilator', 'guilty-as-arrr', 'figuresmith'],
+  'cranky-squirrel-annihilator': ['cranky-game-jam', 'totally-bugged-out', 'trash-been'],
+  'trash-been': ['totally-bugged-out', 'cranky-squirrel-annihilator', 'fallout-level-design'],
+  'the-signal': ['the-last-paycheck', 'black-dice-engine', 'patapon-vr-the-first-beat'],
+  'the-last-paycheck': ['the-signal', 'horror-vn-kit', 'bg3-toolkit-modding'],
+  'ami-research-companion': ['protocol-failsafe', 'mumosa-crisis-response-vr', 'horror-vn-kit'],
+  'protocol-failsafe': ['ami-research-companion', 'black-dice-engine', 'legion-go-console-dock'],
+  'black-dice-engine': ['protocol-failsafe', 'the-signal', 'comfyui-production-pipeline'],
+  'feh-barracks-manager': ['tur-workout-tracker', 'shogun-flowers-fall-in-blood', 'shonen-showdown'],
+  'tur-workout-tracker': ['feh-barracks-manager', 'ami-research-companion', 'gogos-ports'],
+  'horror-vn-kit': ['ami-research-companion', 'the-last-paycheck', 'bg3-toolkit-modding'],
+  'comfyui-production-pipeline': ['black-dice-engine', 'prince-of-persia-warrior-within-mod', 'figuresmith'],
+  'legion-go-console-dock': ['gogos-ports', 'figuresmith', 'tur-workout-tracker'],
+  figuresmith: ['cpse', 'legion-go-console-dock', 'cranky-game-jam'],
+  cpse: ['figuresmith', 'shinobi-story', 'comfyui-production-pipeline'],
+};
+
 export function nextInCategory(slug: ProjectSlug): Project {
-  const project = projects[slug];
-  const list = projectsIn(project.primaryCategory);
+  const category = projects[slug].primaryCategory;
+  const match = connections[slug]?.find((id) => id !== slug && projects[id].categories.includes(category));
+  if (match) return projects[match];
+  const list = projectsIn(category);
   const index = list.findIndex((candidate) => candidate.slug === slug);
   return list[(index + 1) % list.length];
 }
 
-/**
- * Two related projects: others that share a category, preferring the primary category,
- * skipping the "next" project so the footer never repeats a card.
- */
 export function relatedProjects(slug: ProjectSlug, count = 2): Project[] {
-  const project = projects[slug];
-  const next = nextInCategory(slug);
-  const exclude = new Set<ProjectSlug>([slug, next.slug]);
-  const primary = projectsIn(project.primaryCategory).filter((p) => !exclude.has(p.slug));
-  const secondary = allProjects().filter(
-    (p) =>
-      !exclude.has(p.slug) &&
-      p.primaryCategory !== project.primaryCategory &&
-      p.categories.some((category) => project.categories.includes(category))
-  );
-  // A project in several categories can sit in both lists; keep each one once.
-  const seen = new Set<ProjectSlug>();
-  return [...secondary, ...primary]
-    .filter((candidate) => !seen.has(candidate.slug) && seen.add(candidate.slug))
-    .slice(0, count);
+  const category = projects[slug].primaryCategory;
+  const candidates = new Set([
+    ...connections[slug] ?? [],
+    ...projectsIn(category).map((project) => project.slug),
+  ]);
+  candidates.delete(slug);
+  candidates.delete(nextInCategory(slug).slug);
+  return Array.from(candidates).slice(0, count).map(getProject);
 }
 
 export function categoryLabel(id: CategoryId): string {

@@ -27,7 +27,7 @@ interface CategoryTabsProps {
 
 /**
  * Toggle buttons that swap a list in place. Same labels everywhere (categories.ts).
- * On narrow screens the row scrolls sideways with an edge fade; the selected tab is kept in view.
+ * The project directory wraps filters on phones. The homepage has a separate phone layout.
  */
 export default function CategoryTabs({ value, onChange, counts, controls, label = 'Project categories' }: CategoryTabsProps) {
   const rowRef = useRef<HTMLDivElement>(null);
@@ -62,12 +62,12 @@ export default function CategoryTabs({ value, onChange, counts, controls, label 
   }, [value]);
 
   const options: { id: TabValue; label: string; Icon: LucideIcon }[] = [
-    { id: 'all', label: 'All Projects', Icon: LayoutGrid },
+    { id: 'all', label: counts ? 'All projects' : 'Selected work', Icon: LayoutGrid },
     ...categoryIds.map((id) => ({ id, label: categories[id].label, Icon: icons[categories[id].icon] })),
   ];
 
   return (
-    <div ref={wrapRef} className={styles.tabsWrap}>
+    <div ref={wrapRef} className={counts ? `${styles.tabsWrap} ${styles.directoryTabs}` : styles.tabsWrap}>
       <div ref={rowRef} role="group" aria-label={label} className={styles.tabs}>
         {options.map(({ id, label: optionLabel, Icon }) => (
           <button

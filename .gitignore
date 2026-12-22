@@ -54,3 +54,6 @@ next-env.d.ts
 /CONTEXT_FOR_CLINE.md
 /implementation_plan.md
 /.clinerules
+
+# Web copies served by /media. They live in private storage (scripts/fetch-showcase-media.mjs)
+/showcase-media/

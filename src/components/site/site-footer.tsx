@@ -1,8 +1,7 @@
 import { ArrowUp, FileText, Instagram, Linkedin, Mail } from 'lucide-react';
 import CopyEmailButton from '@/components/copy-email-button';
+import { CONTACT_EMAIL, LINKEDIN_URL } from '@/content/contact';
 import styles from './site.module.css';
-
-export const CONTACT_EMAIL = 'georgi.tsvetanski@gmail.com';
 
 export default function SiteFooter() {
   return (
@@ -23,7 +22,7 @@ export default function SiteFooter() {
           </div>
           <ul className={styles.footerLinks}>
             <li>
-              <a href="https://www.linkedin.com/in/georgitsvetanski-526373234" target="_blank" rel="noreferrer" className={styles.footerLink}>
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className={styles.footerLink}>
                 <Linkedin aria-hidden="true" size={19} strokeWidth={1.6} />
                 LinkedIn
               </a>

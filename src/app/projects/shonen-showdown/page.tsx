@@ -1,13 +1,11 @@
 import {
   ActionLinks,
-  BulletList,
   CardGrid,
   CaseStudyHeader,
   CaseStudyShell,
   DeepDive,
   Figure,
   MediaGrid,
-  Prose,
   Section,
   Split,
 } from '@/components/case-study/case-study';
@@ -29,22 +27,22 @@ const DOCS = '/documents/projects/shonen-showdown/recruiter';
 const glance = [
   { label: 'My role', value: 'Lead developer: battle rules, turn flow, networking and card-data architecture' },
   { label: 'Team', value: 'Three-person student team: Georgi (lead developer), Ricardo (art), Sam (data and audio)' },
-  { label: 'Built with', value: 'Unity 6 (URP), C#, Photon Fusion 2 shared mode, Photon Voice, ScriptableObjects' },
+  { label: 'Built with', value: 'Unity 6 (URP), C#, Photon Fusion 2, ScriptableObjects' },
   { label: 'Challenge', value: 'Keep turn phases, card effects, summons, attacks and visible state in sync across the network' },
 ] as const;
 
 const rules = [
   {
-    title: 'Six-phase turns',
-    body: 'A TurnManager state machine enforces Draw → Standby → Main 1 → Battle → Main 2 → End, with UI feedback at each step.',
+    title: 'Whose turn is it?',
+    body: 'My TurnManager shares the active player, turn number and phase over Photon Fusion 2. A normal summon is legal once per turn, in either main phase.',
   },
   {
-    title: 'Summoning rules',
-    body: 'Level 1–4 summon free, 5–6 need one tribute, 7+ need two. A successful summon spawns the 3D monster above the flat card.',
+    title: 'Declaring an attack',
+    body: 'Drag from a monster to its target. The turn manager blocks attacks on turn one and checks that the active player is in the battle step.',
   },
   {
-    title: 'The chain stack',
-    body: 'Last-in, first-out resolution: Attack → Trap → Quick-Spell resolve in reverse. At most three conditional effects per card, enforced in the data.',
+    title: 'During damage calculation',
+    body: 'The activation check narrows the choices to counter traps and cards that change attack or defence. A regular trap fails that check.',
   },
 ];
 
@@ -58,7 +56,7 @@ const modes = [
 const team = [
   {
     title: 'Georgi: lead developer',
-    body: 'Core battle scene and logic, lobby and menus, Photon Fusion 2 networking, the turn state machine, the card-data schema and keyword architecture, VR interaction handling.',
+    body: 'Core battle scene and logic, lobby and menus, Photon Fusion 2 networking, the turn state machine, the card templates and keywords.',
   },
   {
     title: 'Ricardo: art (in production)',
@@ -70,16 +68,6 @@ const team = [
   },
 ];
 
-const systemsBuilt = [
-  'Full six-phase turn state machine.',
-  'Last-in, first-out chain resolution.',
-  'Level-based tribute summoning.',
-  'Attack and defence damage with life-point tracking.',
-  'Drag-to-target attack declaration.',
-  'A cinematic "Showdown Phase" for boss monster clashes.',
-  'ScriptableObject card registry with keyword references.',
-];
-
 export default function ShonenShowdownPage() {
   return (
     <CaseStudyShell>
@@ -87,18 +75,15 @@ export default function ShonenShowdownPage() {
         slug={slug}
         lede={
           <p>
-            A networked trading card game played in first person: you hold your cards, declare attacks, and summoned monsters appear as 3D
-            holograms on the board. I was the lead developer on our three-person team, building the rules engine, the networking and the card
-            data everyone else builds on.
+            I built the turn rules, networking and card data for a first-person card game where you drag from your monster to the one you want to attack.
           </p>
         }
-        heroBeforeLede
         hero={
           <LightboxLocalVideo
-            src="/videos/projects/shonen-showdown/shonen-showdown-showcase-web.mp4"
-            poster="/videos/projects/shonen-showdown/shonen-showdown-showcase-poster.webp"
+            src="/media/shonen"
+            poster="/media/shonen-poster"
             title="Shonen Showdown gameplay showcase"
-            triggerLabel="Watch gameplay · 0:38"
+            triggerLabel="Play gameplay showcase"
             popupCaption="Card play and attack targeting from both sides of a recorded duel."
             popupCtaHref="https://www.youtube.com/watch?v=CIesifEUpTg"
             popupCtaLabel="Full prototype recording"
@@ -111,14 +96,10 @@ export default function ShonenShowdownPage() {
       />
 
       <CaseStudyBody>
-        <Section
-          id="rules"
-          title="The rules engine"
-          intro={<p>I own the core battle logic: turn management, the chain stack, summoning, damage, and keeping it all in sync over Photon Fusion 2.</p>}
-        >
+        <Section id="rules" title="When can a player attack?">
           <CardGrid items={rules} />
           <MediaGrid>
-            <Figure caption="Turn 11: both fields full, the turn manager running the whole phase flow.">
+            <Figure caption="Turn 11 with both sides of the board full.">
               <LightboxImage
                 src={`${IMG}/field-full.png`}
                 alt="Full board with monsters on both sides during the battle phase"
@@ -144,7 +125,7 @@ export default function ShonenShowdownPage() {
         <Section id="data" title="Card data the team can extend">
           <Split
             media={
-              <Figure caption="The CardData template in the Unity inspector. I designed it; teammates add cards by filling it in.">
+              <Figure caption="The CardData template in the Unity Inspector.">
                 <LightboxImage
                   src={`${IMG}/unity-editor.png`}
                   alt="Unity editor with the CardData ScriptableObject inspector"
@@ -157,16 +138,12 @@ export default function ShonenShowdownPage() {
             }
           >
             <p>
-              I designed the <code>CardData</code> ScriptableObject schema: ID, name, frame, rarity, attribute, level, attack and defence,
-              keyword references and effect text. The battle engine reads it directly.
+              Sam can change a monster’s level in a <code>CardData</code> ScriptableObject. The card calculates its own tribute cost.
+              Raising it from level four to five costs one tribute. At level seven it costs two.
             </p>
             <p>
-              Keywords such as <em>Piercing</em> and <em>SpecialSummon</em> are separate assets, so a balance change reaches every card that
-              uses them, with no script edits or merge conflicts.
-            </p>
-            <p>
-              The roster lives in a shared spreadsheet kept by our data lead. A custom &quot;anime race&quot; column sits beside the standard
-              one, so a card can be a Spellcaster by the rules and an Arrancar by lore.
+              I kept the game rules and the character’s background in separate fields. A card can count as a Spellcaster in battle
+              and an Arrancar in the story.
             </p>
           </Split>
           <ActionLinks
@@ -176,14 +153,14 @@ export default function ShonenShowdownPage() {
           />
         </Section>
 
-        <Section id="team" title="Who did what" intro={<p>We worked with strict scene ownership and Git discipline: each person owned their own scenes.</p>}>
+        <Section id="team" title="Who did what">
           <CardGrid items={team} />
-          <DeepDive summary="Game modes and the full systems list">
+          <DeepDive summary="Design notes on chaining effects and multiplayer modes">
+            <p>
+              In the proposed chain, one player attacks, the other responds with a trap and the attacker plays a quick spell.
+              The spell resolves first, then the trap, then the attack. The design documents also describe four multiplayer modes.
+            </p>
             <CardGrid items={modes} columns={2} />
-            <Prose>
-              <h3>Systems I built</h3>
-            </Prose>
-            <BulletList items={systemsBuilt} />
           </DeepDive>
         </Section>
 

@@ -1,6 +1,6 @@
 import {
   ActionLinks,
-  BulletList,
+  DeepDive,
   CardGrid,
   CaseStudyHeader,
   CaseStudyShell,
@@ -38,39 +38,22 @@ const art = [
   },
 ];
 
-const management = [
-  {
-    title: 'Trello sprint board',
-    body: 'Structured the sprint tasks and live progress tracking so everyone stayed aligned on a tight timeline.',
-  },
-  {
-    title: 'Team coordination',
-    body: 'Split design and art tasks and managed the timeline so every core pug animation was in before the final build.',
-  },
-];
-
-const results = [
-  'A complete, playable jam build in one week.',
-  'The pug character pipeline integrated into gameplay.',
-  'Designed and tested for keyboard and handheld controller play.',
-];
-
 export default function CrankyGameJamPage() {
   return (
     <CaseStudyShell>
       <CaseStudyHeader
         slug={slug}
         lede={
-          <>
-            <p>
-              A local split-screen game where players control pugs trying to catch squirrels, built in one week for Global Game Jam 2024 under
-              the theme &quot;Make Me Laugh&quot;. The movement is intentionally clunky, inspired by Party Animals and Fall Guys.
-            </p>
-            <p>
-              I was the project manager and built the pug: model, rig, textures and animation. I later made a solo follow-up,{' '}
-              <a href="/projects/cranky-squirrel-annihilator">Cranky: The Squirrel Annihilator</a>.
-            </p>
-          </>
+          <p>
+            I managed our jam team and built the floppy pug you control in a split-screen race to catch squirrels.
+          </p>
+        }
+        actions={
+          <ActionLinks links={[{
+            href: 'https://docs.google.com/presentation/d/1-Pe5afGlmk3xhx1DTXY-sLpxyAqgKiaYJ33Mq-4bof8/edit?usp=sharing',
+            label: 'View jam slides',
+            primary: true,
+          }]} />
         }
         hero={
           <LightboxImage
@@ -83,7 +66,7 @@ export default function CrankyGameJamPage() {
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="The pug rig in Blender."
+        heroCaption="My Blender rig for the “Make Me Laugh” challenge at Global Game Jam 2024."
         glance={glance}
       />
 
@@ -105,40 +88,35 @@ export default function CrankyGameJamPage() {
                 scratch for this project.
               </small>
             </p>
-            <p>See how this character work grew from my <a href="/animation">Digital Animation foundation</a>.</p>
+            <p>I later rebuilt the game as a <a href="/projects/cranky-squirrel-annihilator">solo project</a>.</p>
           </Prose>
         </Section>
 
         <Section
           id="management"
           title="Running the jam"
-          intro={<p>As project manager and 3D lead, my job was to keep a one-week scope realistic without dropping the visual standard.</p>}
+          intro={<p>I split the art and design tasks across the team and tracked which animations still needed to go into the Windows build. We tested it with a keyboard and a handheld controller.</p>}
         >
-          <CardGrid items={management} columns={2} />
-          <MediaGrid>
-            <Figure caption="Planning with the team board.">
-              <LightboxImage src="/images/GAMEJAM_CRANKY_PlanningWithTeamBoard.jpg" alt="Cranky jam planning board" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
-            </Figure>
+          <DeepDive summary="Team tasks on Trello">
             <Figure caption="The Trello sprint board.">
               <LightboxImage src="/images/Cranky_GameJam_Trello.png" alt="Cranky jam Trello board" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
             </Figure>
-          </MediaGrid>
+          </DeepDive>
         </Section>
 
-        <Section id="results" title="Results">
-          <BulletList items={results} />
+        <Section id="results" title="Demo day">
           <Figure caption="Demo day, playing on a Lenovo Legion Go.">
             <LightboxImage src="/images/Cranky_GameJam_DemoDay_Handheld_LegionGo.jpg" alt="Cranky demo day on a Lenovo Legion Go" width={1400} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
           </Figure>
-          <ActionLinks
-            links={[
-              { href: 'https://globalgamejam.org/games/2024/cranky-6', label: 'Global Game Jam page', primary: true },
-              { href: 'https://drive.google.com/drive/folders/1Ptmv3frb4hGwuTKd5TdjwfhNmiuD52Ra?usp=sharing', label: 'Build and source files' },
-              { href: 'https://docs.google.com/presentation/d/1-Pe5afGlmk3xhx1DTXY-sLpxyAqgKiaYJ33Mq-4bof8/edit?usp=sharing', label: 'Presentation' },
-              { href: 'https://docs.google.com/document/d/1tJRc-iaIuqC71HeNq85wr4q9N26GP7WCNk34q3LItCQ/edit?usp=sharing', label: 'Jam GDD' },
-              { href: 'https://docs.google.com/document/d/1eFnm2fgrBZUmR9nk0wMXdvT5SPWTmVtTMpOW1DCmleg/edit?usp=sharing', label: 'Concept overview' },
-            ]}
-          />
+          <DeepDive summary="Jam page and design documents">
+            <ActionLinks
+              links={[
+                { href: 'https://globalgamejam.org/games/2024/cranky-6', label: 'Global Game Jam page', primary: true },
+                { href: 'https://docs.google.com/document/d/1tJRc-iaIuqC71HeNq85wr4q9N26GP7WCNk34q3LItCQ/edit?usp=sharing', label: 'Jam GDD' },
+                { href: 'https://docs.google.com/document/d/1eFnm2fgrBZUmR9nk0wMXdvT5SPWTmVtTMpOW1DCmleg/edit?usp=sharing', label: 'Concept overview' },
+              ]}
+            />
+          </DeepDive>
           <Prose>
             <p>
               Thanks to Julian Apostolov (

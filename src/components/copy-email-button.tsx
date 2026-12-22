@@ -22,7 +22,7 @@ export default function CopyEmailButton({ email }: CopyEmailButtonProps) {
   };
 
   return (
-    <button type="button" onClick={handleCopy} className={styles.copyButton}>
+    <button type="button" aria-label={copied ? "Copied email address" : "Copy email address"} onClick={handleCopy} className={styles.copyButton}>
       {copied ? <Check aria-hidden="true" size={16} strokeWidth={2} /> : <Copy aria-hidden="true" size={16} strokeWidth={1.8} />}
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>

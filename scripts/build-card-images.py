@@ -1,7 +1,7 @@
 """Build web-sized project card images for the registry (src/content/projects.ts).
 
 Each card is a 16:10 JPEG, at most 1200 px wide, written to public/images/cards/<slug>.jpg.
-Sources are real captures already in public/ (or the project's own YouTube thumbnail).
+Sources are real captures in public/ or art-source/, or the project's YouTube thumbnail.
 `focus` is the crop centre as fractions of width and height; tune it when a crop cuts
 off the subject.
 
@@ -48,7 +48,7 @@ CARDS: dict[str, tuple[str, tuple[float, float]]] = {
     "the-signal": ("images/Banner_TheSignal.jpg", (0.5, 0.5)),
     "the-last-paycheck": ("images/TheLastPaycheck_Banner.png", (0.5, 0.5)),
     "black-dice-engine": ("images/projects/black-dice-engine/black-dice-home-card.jpg", (0.5, 0.5)),
-    "gogos-ports": ("images/projects/gogos-ports/patapon-showcase.jpg", (0.5, 0.5)),
+    "gogos-ports": ("art-source/cards/patapon-showcase.jpg", (0.5, 0.5)),
     "ami-research-companion": ("images/projects/ami/ami-chat-evidence-illustrated.png", (0.5, 0.3)),
     # Placeholder: a pipeline diagram until a real capture of the chat page exists.
     "protocol-failsafe": ("images/projects/protocol-failsafe/protocol-failsafe-pipeline-diagram.png", (0.5, 0.5)),
@@ -66,7 +66,8 @@ def load(source: str) -> Image.Image:
     if source.startswith("http"):
         with urllib.request.urlopen(source, timeout=30) as response:
             return Image.open(io.BytesIO(response.read())).convert("RGB")
-    return Image.open(PUBLIC / source).convert("RGB")
+    base = ROOT if source.startswith("art-source/") else PUBLIC
+    return Image.open(base / source).convert("RGB")
 
 
 def crop_to_ratio(image: Image.Image, focus: tuple[float, float]) -> Image.Image:
@@ -98,7 +99,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for slug, (source, focus) in CARDS.items():
         card = build_card(slug, source, focus)
-        path = OUT / f"{slug}.jpg"
+        directory = ROOT / "showcase-media" if slug == "gogos-ports" else OUT
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / f"{slug}.jpg"
         card.save(path, "JPEG", quality=82, optimize=True, progressive=True)
         print(f"{slug}: {card.width}x{card.height}, {path.stat().st_size // 1024} KB")
 

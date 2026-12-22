@@ -1,4 +1,5 @@
-import { CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Figure, MediaGrid, Prose, Section } from '@/components/case-study/case-study';
+import Link from 'next/link';
+import { CaseStudyHeader, CaseStudyShell, DeepDive, Figure, MediaGrid, Prose, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
 import LightboxLocalVideo from '@/components/lightbox-local-video';
@@ -18,103 +19,24 @@ const glance = [
   { label: 'House rule', value: 'Large models, private prompts and generated output stay out of public Git repositories' },
 ] as const;
 
-const pipelineItems = [
-  {
-    title: 'Prompt + Workflow Registry',
-    body: 'Each job records its workflow, prompt template, output category, and visibility before it enters the generation queue.',
-  },
-  {
-    title: 'Local Job Routing',
-    body: 'A router prepares each request, validates its workflow metadata, and stores outputs outside the public repository.',
-  },
-  {
-    title: 'Asset Preparation',
-    body: 'Game and mod assets move through mask extraction, layer cleanup, contact sheets, scale checks, UI bakes, and source labeling.',
-  },
-];
-
-const workflowCards = [
-  {
-    title: 'Scene Reveal',
-    body: 'Player-visible fantasy scene illustration for campaign moments, routed as a background image job.',
-  },
-  {
-    title: 'Portrait Variant',
-    body: 'GM-only character portrait exploration for NPCs, player-facing reveals, and visual canon review.',
-  },
-  {
-    title: 'Location Study',
-    body: 'Environment stills focused on layout, landmarks, atmosphere, and table handouts.',
-  },
-  {
-    title: 'Item Or Clue',
-    body: 'Close-up prop and clue imagery used when an object needs more attention than a text description can carry.',
-  },
-];
-
-const lessons = [
-  {
-    title: 'Make AI output auditable',
-    body: 'Each generated asset should record its workflow, storage location, visibility, and publication status.',
-  },
-  {
-    title: 'Do not block live play on rendering',
-    body: 'ComfyUI belongs behind queues, approvals, and fallback states. A stalled image job should not freeze a game session or derail a prototype demo.',
-  },
-  {
-    title: 'Separate lookdev from implementation',
-    body: 'Generated source material still needs clean layers, readable UI treatment, usable sprites, or a consistent visual direction.',
-  },
-];
-
 const cleanupStages = [
   {
-    title: 'Raw Source Sheet',
+    title: 'AI-generated source',
     src: '/images/projects/comfyui-production-pipeline/prince-source-sheet.png',
     alt: 'Generated Prince-style asset sheet used as source material for cleanup',
-    caption: 'The source sheet still includes the background and pieces to separate.',
+    caption: 'The background and loose parts are still on the sheet.',
   },
   {
-    title: 'Mask Extraction',
+    title: 'BiRefNet mask',
     src: '/images/projects/comfyui-production-pipeline/prince-birefnet-cutout.png',
     alt: 'BiRefNet cutout pass for Prince-style asset sheet',
-    caption: 'BiRefNet pass: background removal isolates the character and component pieces for downstream cleanup.',
+    caption: 'Background removal isolates the character and its parts.',
   },
   {
-    title: 'Final Clean Sheet',
+    title: 'Manual cleanup',
     src: '/images/projects/comfyui-production-pipeline/prince-final-clean-sheet.png',
     alt: 'Final cleaned Prince-style asset sheet',
-    caption: 'The cleaned sheet can serve as reference, a matte source or presentation material.',
-  },
-];
-
-const supportingExamples = [
-  {
-    title: 'Shogun Character Reference',
-    src: '/images/projects/comfyui-production-pipeline/shogun-ronin-footman-portrait.png',
-    alt: 'Ronin Footman character portrait from the Shogun production folder',
-    caption:
-      'A cleaner Shogun production asset used as the kind of source/reference material that can move through local ComfyUI cleanup and variant workflows.',
-    width: 832,
-    height: 1248,
-  },
-  {
-    title: 'Shogun Environment Source',
-    src: '/images/projects/comfyui-production-pipeline/shogun-courtyard-bamboo.png',
-    alt: 'Bamboo courtyard background from the Shogun production folder',
-    caption:
-      'Environment art from the Shogun folder shows how the workflow extends beyond character-only examples.',
-    width: 1024,
-    height: 1792,
-  },
-  {
-    title: 'Shogun Sprite Cleanup Target',
-    src: '/images/projects/comfyui-production-pipeline/shogun-ronin-footman-attack.png',
-    alt: 'Ronin Footman attack sprite from the Shogun production folder',
-    caption:
-      'Sprite/action material is where the pipeline becomes practical: alpha, consistency, scale, and downstream implementation matter more than one flashy render.',
-    width: 2048,
-    height: 3072,
+    caption: 'I cleaned the cutout and checked the separated pieces before export.',
   },
 ];
 
@@ -123,53 +45,26 @@ export default function ComfyUiProductionPipelinePage() {
     <CaseStudyShell>
       <CaseStudyHeader
         slug={slug}
-        lede={
-          <>
-            <p>
-              A repeatable ComfyUI process for creating, reviewing, cleaning and exporting media used across my game prototypes, mods and
-              tabletop tools.
-            </p>
-            <p>
-              I built the job router and workflow registry, and I do the cleanup before the exports go into a project. I label AI-assisted images
-              in the examples.
-            </p>
-          </>
-        }
-        heroBeforeLede
+        lede={<p>I built a router for local ComfyUI jobs and use it to turn generated artwork into cutouts I can clean up for game projects.</p>}
         hero={
           <LightboxLocalVideo
-            src="/videos/projects/comfyui-production-pipeline/comfyui-production-pipeline-showcase-web.mp4"
-            poster="/videos/projects/comfyui-production-pipeline/comfyui-production-pipeline-showcase-poster.webp"
-            title="ComfyUI Production Pipeline demo"
-            triggerLabel="Watch demo · 0:37"
-            className="aspect-video"
+            src="/media/comfyui"
+            poster="/media/comfyui-poster"
+            title="ComfyUI Production Pipeline walkthrough"
+            triggerLabel="Play pipeline walkthrough"
+            className="aspect-video h-auto w-full object-cover"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="A sprite cleanup walkthrough from the raw sheet to the transparent export."
+        heroCaption="A walkthrough of the local workflows, AI-assisted Prince sprite cleanup and normal maps."
         glance={glance}
       />
 
       <CaseStudyBody>
-        <Section id="pipeline" title="Pipeline shape">
-          <CardGrid items={pipelineItems} />
-          <Figure caption="The Dahaka cleanup graph combines multiple masks, repairs the edges and joins the alpha channel before export.">
-            <LightboxImage
-              src="/images/projects/comfyui-production-pipeline/workflow-dahaka-cleanup-graph.png"
-              alt="ComfyUI cleanup graph with two background-removal passes, a mask combine and an alpha join"
-              width={1920}
-              height={1080}
-              className="h-auto w-full"
-              roundedClassName="rounded-none"
-            />
-          </Figure>
-        </Section>
-
-        <Section
-          id="cleanup"
-          title="One cleanup, start to finish"
-          intro={<p>A Prince source sheet goes through mask extraction and cleanup before it&apos;s used in the mod and its presentation.</p>}
-        >
+        <Section id="cleanup" title="Separating a character from the background">
+          <Prose>
+            <p>I started with an AI-generated sheet for the <Link href="/projects/prince-of-persia-warrior-within-mod">Prince of Persia mod</Link>. A mask isolated the figure, but I still had to check the edges, separate the layers and verify the scale in game.</p>
+          </Prose>
           <MediaGrid columns={3}>
             {cleanupStages.map((stage) => (
               <Figure key={stage.src} caption={<><strong>{stage.title}.</strong> {stage.caption}</>}>
@@ -179,39 +74,25 @@ export default function ComfyUiProductionPipelinePage() {
           </MediaGrid>
         </Section>
 
-        <Section
-          id="router"
-          title="Local workflow router"
-          intro={
-            <p>
-              Projects submit media requests through a small router. It picks a saved workflow, validates the prompt metadata, sends the job to
-              ComfyUI and stores the result outside the public repository. In Black Dice Engine it works like this:
-            </p>
-          }
-        >
-          <pre className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-4 font-mono text-sm leading-relaxed">
-            {'GM or AI proposes media\n→ workflow and prompt template selected\n→ GM approves or edits\n→ router prepares the job\n→ ComfyUI renders locally\n→ output stored outside Git'}
-          </pre>
-          <CardGrid items={workflowCards} columns={2} />
-          <DeepDive summary="Shogun examples">
-            <MediaGrid columns={3}>
-              {supportingExamples.map((example) => (
-                <Figure key={example.src} caption={<><strong>{example.title}.</strong> {example.caption}</>}>
-                  <LightboxImage src={example.src} alt={example.alt} width={example.width} height={example.height} className="h-auto w-full" roundedClassName="rounded-none" />
-                </Figure>
-              ))}
+        <Section id="router" title="What the router checks">
+          <Prose>
+            <p>Each request names a saved workflow, prompt template, output type and who can see the result. My router checks that metadata before queuing the job in ComfyUI. It saves the output outside the public repository.</p>
+            <p>For <Link href="/projects/black-dice-engine">Black Dice Engine</Link>, the full session can use the router to generate a scene from a character reference. Party Mode runs without it.</p>
+          </Prose>
+          <Figure caption="A separate cleanup graph for the Dahaka. This graph and the Prince sheet above are different jobs.">
+            <LightboxImage src="/images/projects/comfyui-production-pipeline/workflow-dahaka-cleanup-graph.png" alt="ComfyUI nodes for the Dahaka cleanup workflow" width={1920} height={1080} className="h-auto w-full" roundedClassName="rounded-none" />
+          </Figure>
+          <DeepDive summary="AI-assisted artwork for Shogun">
+            <Prose><p>I used Gemini for portrait ideas, PixelLab for sprite and animation starting points and Aseprite for cleanup on <Link href="/projects/shogun-flowers-fall-in-blood">Shogun</Link>.</p></Prose>
+            <MediaGrid>
+              <Figure caption="AI-assisted Ronin Footman portrait reference.">
+                <LightboxImage src="/images/projects/comfyui-production-pipeline/shogun-ronin-footman-portrait.png" alt="Ronin Footman portrait reference" width={832} height={1248} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
+              <Figure caption="AI-assisted attack sprite for the same character.">
+                <LightboxImage src="/images/projects/comfyui-production-pipeline/shogun-ronin-footman-attack.png" alt="Ronin Footman attack sprite" width={2048} height={3072} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
             </MediaGrid>
           </DeepDive>
-        </Section>
-
-        <Section id="lessons" title="What I learned">
-          <CardGrid items={lessons} />
-          <Prose>
-            <p>
-              The pipeline&apos;s output feeds the <a href="/projects/prince-of-persia-warrior-within-mod">Prince of Persia mod</a>,{' '}
-              <a href="/projects/shogun-flowers-fall-in-blood">Shogun</a> and <a href="/projects/black-dice-engine">Black Dice Engine</a>.
-            </p>
-          </Prose>
         </Section>
       </CaseStudyBody>
 
