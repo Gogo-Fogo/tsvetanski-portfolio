@@ -1,6 +1,6 @@
 """Split the Digital Animation contact sheets into individual artwork files.
 
-The source sheets in public/images are 2-column collages holding 4-8 separate
+The source sheets in art-source/sheets are 2-column collages holding 4-8 separate
 pieces each. Shown as single gallery tiles they are unreadable, so this detects
 the white gutters, cuts each panel out, upscales it, and writes the pieces to
 public/images/animation/<category>/ along with a manifest.json that
@@ -25,7 +25,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_DIR = ROOT / "public" / "images"
+SOURCE_DIR = ROOT / "art-source" / "sheets"
 OUTPUT_DIR = ROOT / "public" / "images" / "animation"
 CHECK_DIR = ROOT / "outputs" / "animation-split-check"
 
