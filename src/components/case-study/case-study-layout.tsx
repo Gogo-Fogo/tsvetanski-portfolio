@@ -73,7 +73,7 @@ export function CaseStudyFooter({ slug }: { slug: ProjectSlug }) {
         {related.map((item) => (
           <li key={item.slug}>
             <p className={styles.footerLabel}>Related · {categories[item.primaryCategory].label}</p>
-            <ProjectCard project={item} variant="grid" />
+            <ProjectCard project={item} variant="grid" compactRelated />
           </li>
         ))}
       </ul>

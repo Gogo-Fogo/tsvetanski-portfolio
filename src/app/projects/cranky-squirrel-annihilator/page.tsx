@@ -49,12 +49,9 @@ export default function CrankySquirrelAnnihilatorPage() {
       <CaseStudyHeader
         slug={slug}
         lede={
-          <>
-            <p>
-              You alternate the front paws with two shoulder buttons or keys as you chase squirrels. I built this solo Unity version after the
-              {' '}<a href="/projects/cranky-game-jam">2024 game jam</a>, from the Blender pug model through squirrel AI and WebGL packaging.
-            </p>
-          </>
+          <p>
+            I rebuilt our <a href="/projects/cranky-game-jam">2024 jam game</a> on my own, from modelling the pug in Blender to programming the squirrels it chases.
+          </p>
         }
         actions={<ActionLinks links={[{ href: 'https://gogo81.itch.io/cranky-v1', label: 'Play in the browser (itch.io)', primary: true }]} />}
         hero={
@@ -75,20 +72,18 @@ export default function CrankySquirrelAnnihilatorPage() {
       <CaseStudyBody>
         <Section id="mechanics" title="Core mechanics">
           <CardGrid items={mechanics} />
-          <CrankyPugViewer />
+          <Figure caption="The pug I modelled in Blender. Open the 3D view to turn it around.">
+            <CrankyPugViewer />
+          </Figure>
         </Section>
 
         <Section
           id="development"
           title="Development"
           intro={
-            <>
-              <p>
-                Midway through, I rebuilt the movement system to reduce hand fatigue while keeping the playful, dog-like feel. Balancing awkward
-                physics with responsive controls, and keeping everything smooth in WebGL, took constant testing; I compared each revision against
-                playtest feedback.
-              </p>
-            </>
+            <p>
+              The original controls caused hand fatigue. I reworked the movement so you could use a controller or a keyboard and mouse. I also tried the DualSense gyroscope for camera input and cut it from the build.
+            </p>
           }
         >
           <MediaGrid>

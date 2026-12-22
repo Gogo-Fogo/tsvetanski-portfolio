@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -10,6 +10,7 @@ import SiteHeader from "@/components/site/site-header";
 import SiteFooter from "@/components/site/site-footer";
 import { themeBootstrapScript } from "@/components/site/theme";
 import { SITE_NAME, SITE_ROLE, SITE_URL } from "@/content/project-helpers";
+import { usgPosts, writingPath } from "@/content/usg-writing";
 import styles from "@/components/site/site.module.css";
 
 const geistSans = Geist({
@@ -24,6 +25,8 @@ const geistMono = Geist_Mono({
 
 const description =
   "Georgi Tsvetanski builds XR simulations, gameplay systems and interactive tools, from research prototypes to shipped games.";
+
+export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export const metadata: Metadata = {
   title: {
@@ -59,7 +62,7 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <NuqsAdapter>
-          <CommandPaletteProvider>
+          <CommandPaletteProvider articles={usgPosts.map(({ title, slug }) => ({ title, href: `${writingPath}/${slug}` }))}>
             <a href="#main" className={styles.skipLink}>
               Skip to content
             </a>

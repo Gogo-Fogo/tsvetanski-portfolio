@@ -1,7 +1,9 @@
 import PortfolioHome from '@/components/portfolio-home';
 import { formatYouTubeStats, getYouTubeVideoStats } from '@/app/youtube';
 
-const shinobiFeaturedVideoId = 'bPsGUDkz6-0';
+import { shinobiFilms } from '@/content/portfolio-videos';
+
+const shinobiFeaturedVideoId = shinobiFilms[0].id;
 
 export const revalidate = 3600;
 

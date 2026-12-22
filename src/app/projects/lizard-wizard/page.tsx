@@ -1,20 +1,18 @@
-import { ActionLinks, CardGrid, CaseStudyHeader, CaseStudyShell, Section } from '@/components/case-study/case-study';
+import { ActionLinks, CardGrid, CaseStudyHeader, CaseStudyShell, DeepDive, Figure, Prose, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
-import { getProject, projectMetadata } from '@/content/project-helpers';
+import LightboxImage from '@/components/lightbox-image';
+import LightboxLocalVideo from '@/components/lightbox-local-video';
+import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'lizard-wizard' as const;
-const menuVideo = 'mwi88rrtq5g';
 
-export const metadata = projectMetadata(
-  slug,
-  'A five-person Unity capstone. I built the startup flow and worked on the dragon encounter and movement polish.'
-);
+export const metadata = projectMetadata(slug, 'I built startup screens, worked on the dragon encounter and tuned movement for a five-person Unity capstone.');
 
 const glance = [
-  { label: 'My role', value: getProject(slug).role },
+  { label: 'My role', value: 'Startup flow, dragon encounter, movement fixes, predator sensing prototype and production setup' },
   { label: 'Team', value: 'Ibrahim Shaheed, Vivian, Xavier McIntosh, Diego Santiago-Rodriguez and me' },
-  { label: 'Built with', value: 'Unity 6 (URP), new Input System, GitHub feature-branch workflow' },
-  { label: 'Milestone', value: 'Senior capstone, fall 2026. Playable alpha released December 9.' },
+  { label: 'Built with', value: 'Unity 6, URP and the Input System' },
+  { label: 'Milestone', value: 'Fall 2026 senior capstone. Playable alpha released December 9.' },
 ] as const;
 
 const team = [
@@ -48,43 +46,37 @@ export default function LizardWizardPage() {
     <CaseStudyShell>
       <CaseStudyHeader
         slug={slug}
-        lede={
-          <p>
-            Surf down dunes and carry water in your hat to thirsty critters before it runs dry. I built the startup flow and worked on
-            the dragon encounter and movement polish for our five-person capstone.
-          </p>
-        }
+        lede={<p>For our five-person desert platformer, I built the startup screens, worked on the dragon encounter and fixed how the lizard slides down dunes.</p>}
         hero={
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${menuVideo}?playsinline=1`}
-            title="Lizard Wizard main menu and startup screens"
-            className="aspect-video w-full bg-black"
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="encrypted-media; picture-in-picture; web-share"
-            allowFullScreen
+          <LightboxLocalVideo
+            src="/media/lizard-wizard"
+            poster="/media/lizard-wizard-poster"
+            title="Lizard Wizard gameplay and predator sensing AI overview"
+            triggerLabel="Play Lizard Wizard overview"
+            className="aspect-video h-auto w-full object-cover"
+            roundedClassName="rounded-none"
           />
         }
-        heroBleed
-        heroCaption={
-          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`https://youtu.be/${menuVideo}`}>
-            Watch the main menu and startup screens on YouTube
-          </a>
-        }
+        heroCaption="Slide across the dunes to deliver water before your hat runs dry. The spider sequence shows an earlier sensing prototype."
         glance={glance}
       />
 
       <CaseStudyBody>
-        <Section id="team" title="Team credits">
-          <CardGrid items={team} columns={2} />
-        </Section>
-
         <Section id="contribution" title="What I built">
           <CardGrid items={contributions} columns={2} />
+          <ActionLinks links={[{ href: 'https://youtu.be/mwi88rrtq5g', label: 'Watch the startup screens' }]} />
         </Section>
-
-        <Section id="blog" title="Production blog">
-          <ActionLinks links={[{ href: 'https://primenuggets.github.io/Production-Blog/', label: 'Read the production blog', primary: true }]} />
+        <Section id="team" title="Team credits">
+          <CardGrid items={team} columns={2} />
+          <DeepDive summary="Earlier prototype on spider vision and hearing">
+            <Prose>
+              <p id="predator-ai">For my first spider prototype I checked distance and view angle before casting a ray for line of sight. The diagram shows my original 75/25 pounce-or-retreat design. In the later build, hearing sends the spider to investigate the sound and sight triggers a chase.</p>
+            </Prose>
+            <Figure caption="My early state diagram for the spider. The later build separates hearing from sight.">
+              <LightboxImage src="/images/projects/lizard-wizard/spider-ai-state-machine.jpg" alt="Early spider design with a 75% pounce and 25% retreat split" width={1122} height={1402} className="h-auto w-full" roundedClassName="rounded-none" />
+            </Figure>
+          </DeepDive>
+          <ActionLinks links={[{ href: 'https://primenuggets.github.io/Production-Blog/', label: 'Read the production blog' }]} />
         </Section>
       </CaseStudyBody>
 

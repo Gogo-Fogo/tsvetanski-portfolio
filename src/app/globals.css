@@ -29,8 +29,8 @@ html {
   --shell-max: 92rem;
   --content-max: 68rem;
   --prose-max: 44rem;
-  --header-height: 4.25rem;
-  --anchor-offset: 1rem;
+  --header-height: 3.4rem;
+  --anchor-offset: calc(var(--header-height) + 1rem);
   --radius-sm: 0.65rem;
   --radius-md: 1rem;
   --focus-ring: 0 0 0 3px var(--background), 0 0 0 5px var(--ui-strong);
@@ -47,8 +47,7 @@ html {
 
 @media (min-width: 768px) {
   :root {
-    /* The header is sticky from tablet width up. */
-    --anchor-offset: calc(var(--header-height) + 1rem);
+    --header-height: 4.25rem;
   }
 }
 
@@ -96,8 +95,10 @@ body {
     outline-offset: 3px;
   }
 
-  /* In-page anchors land below the sticky header. */
-  [id] {
+  /* Keep anchor destinations and keyboard focus clear of the sticky header. */
+  [id],
+  #main :focus-visible,
+  footer :focus-visible {
     scroll-margin-top: var(--anchor-offset);
   }
 
@@ -105,6 +106,17 @@ body {
   [aria-disabled="true"] {
     cursor: not-allowed;
   }
+}
+
+/* Keep normal link menus, text selection, zoom and player controls everywhere else. */
+img[src^="/media/"],
+video[poster^="/media/"] {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+img[src^="/media/"] {
+  pointer-events: none;
 }
 
 @keyframes nodePulseLight {
@@ -171,17 +183,6 @@ html.lenis body {
     opacity: 0.55;
   }
 
-}
-
-/* Keep third-party Instagram markup from forcing page-level horizontal scroll. */
-.instagram-embed-shell .instagram-media,
-.instagram-embed-shell iframe {
-  box-sizing: border-box !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  width: 100% !important;
 }
 
 .degree-graph-node:focus-visible .degree-graph-node-target {

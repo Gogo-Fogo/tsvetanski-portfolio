@@ -29,25 +29,6 @@ const glance = [
   { label: 'Result', value: 'Playable drift prototype plus a GDD, UI analysis, code-quality report and annotated deck' },
 ] as const;
 
-const contributions = [
-  {
-    title: 'Drift handling',
-    body: 'Iterated traction response and drift behaviour until the car felt expressive but controllable.',
-  },
-  {
-    title: 'Cockpit interaction',
-    body: 'Steering and speed feedback inside the cockpit, built so attention stays on the road.',
-  },
-  {
-    title: 'Project structure',
-    body: 'Modules organised for maintainability while gameplay kept changing.',
-  },
-  {
-    title: 'UX evaluation',
-    body: 'Documented control response and friction in cockpit layout, gear feedback and camera comfort.',
-  },
-];
-
 const fixes = [
   {
     title: 'Steering wheel conflicts',
@@ -59,7 +40,7 @@ const fixes = [
   },
   {
     title: 'Camera jitter in turns',
-    body: 'Decoupled the XR camera from the car body to reduce rotational jitter during turns.',
+    body: 'I separated the XR camera from the car body so the view wouldn’t shake every time the car turned.',
   },
 ];
 
@@ -70,17 +51,8 @@ export default function VrDriftSimulatorPage() {
         slug={slug}
         lede={
           <p>
-            Drift Immersive is a VR driving prototype about one thing: making a drift feel good without making you sick. I tuned the vehicle
-            handling, built the cockpit interaction, and debugged the camera and instruments.
+            In Drift Immersive, I tuned the car’s handling and built the cockpit instruments. The tricky part was keeping the view steady as the car slid through a turn.
           </p>
-        }
-        actions={
-          <ActionLinks
-            links={[
-              { href: 'https://youtu.be/wYnWfsZomgk', label: 'Watch the demo', primary: true },
-              { href: `${DOCS}/drift-immersive-annotated-deck.pdf`, label: 'Annotated deck (PDF)' },
-            ]}
-          />
         }
         hero={
           <div className="aspect-video">
@@ -99,15 +71,7 @@ export default function VrDriftSimulatorPage() {
       />
 
       <CaseStudyBody>
-        <Section id="contribution" title="What I built">
-          <CardGrid items={contributions} columns={2} />
-        </Section>
-
-        <Section
-          id="debugging"
-          title="Making it stable"
-          intro={<p>Most of the work was debugging the cockpit so it felt solid in a headset. Three fixes mattered most:</p>}
-        >
+        <Section id="debugging" title="Keeping the cockpit steady">
           <CardGrid items={fixes} />
           <DeepDive summary="Debugging and instrument slides">
             <Figure caption="Problem-to-solution breakdown: local rotation rebuild, speed normalisation and XR camera decoupling.">

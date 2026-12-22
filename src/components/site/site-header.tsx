@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSyncExternalStore } from 'react';
 import { useCommandPalette } from './command-palette-provider';
+import ContactAction from './contact-action';
 import LogoMark from './logo-mark';
 import ThemeButton from './theme-button';
 import styles from './site.module.css';
@@ -43,9 +44,7 @@ export default function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <a href="#contact" className={styles.navLink}>
-            Contact
-          </a>
+          <ContactAction className={`${styles.navLink} ${styles.contact}`}>Contact</ContactAction>
         </nav>
 
         <div className={styles.headerTools}>

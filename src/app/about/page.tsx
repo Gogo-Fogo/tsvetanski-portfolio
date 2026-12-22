@@ -1,7 +1,7 @@
 import { ArrowRight, FileText } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import DegreeGraph from '@/components/degree-graph';
+import DegreeGraph, { DegreeSkills } from '@/components/degree-graph';
 import ui from '@/components/ui/ui.module.css';
 import { pageMetadata } from '@/content/project-helpers';
 import { writingPath, writingTitle } from '@/content/usg-writing';
@@ -26,7 +26,7 @@ const experience = [
     role: 'Digital and visual media specialist',
     org: 'UMD Cyber-Physical Systems Engineering',
     period: 'Sep 2023 – Oct 2024',
-    detail: 'Led video production and social media; managed interns and campaigns for a program rebrand.',
+    detail: 'Led video production, social media and intern mentoring during a program rebrand.',
     href: '/cpse',
   },
   {
@@ -52,12 +52,12 @@ const education = [
   {
     school: 'University of Maryland, College Park',
     degree: "Bachelor's, Digital Media and Communication",
-    period: '2023 – 2024',
+    period: 'Completed in 2024',
   },
   {
     school: 'Montgomery College',
     degree: "Associate's, Digital Animation",
-    period: '2020 – 2023',
+    period: 'Completed in 2023',
   },
 ] as const;
 
@@ -71,16 +71,7 @@ export default function AboutPage() {
             About
           </h1>
           <div className={styles.bio}>
-            <p>
-              I&apos;m Georgi Tsvetanski. I started on Shinobi Story, a live Naruto MMORPG, in player support, hearing from the people who played it. From 2021 to 2024
-              my work expanded to animation, producing new content and helping new developers get started. The game passed a million
-              downloads.
-            </p>
-            <p>
-              I study Simulation and Game Design at the University of Baltimore. I built an Unreal prototype for reviewing crisis evidence on
-              an Army Research Laboratory client project and worked on a VR dirt-bike safety prototype for Baltimore nonprofit B-360.
-              On my own, I&apos;m prototyping a tabletop RPG engine that runs on the host&apos;s computer.
-            </p>
+            <p>I’m Georgi Tsvetanski. I started in player support on <Link href="/projects/shinobi-story">Shinobi Story</Link>. From 2021 to 2024 I went from answering players’ questions to animating characters, planning updates and mentoring developers.</p>
           </div>
           <div className={styles.actions}>
             <a href="/resume.pdf" target="_blank" rel="noreferrer" className={ui.buttonPrimary}>
@@ -91,6 +82,9 @@ export default function AboutPage() {
               See all projects
               <ArrowRight aria-hidden="true" size={17} strokeWidth={1.8} />
             </Link>
+          </div>
+          <div className={styles.bio}>
+            <p>I study Simulation and Game Design at the University of Baltimore. I built an <Link href="/projects/mumosa-crisis-response-vr">Unreal prototype for reviewing crisis evidence</Link> on an Army Research Laboratory client project and worked on a <Link href="/projects/shift-culture-vr">VR dirt-bike safety prototype for B-360</Link>, a Baltimore nonprofit.</p>
           </div>
         </div>
         <div className={styles.portrait}>
@@ -153,8 +147,9 @@ export default function AboutPage() {
           Skills map
         </h2>
         <p className={styles.sectionLede}>
-          How the degrees connect to the skills I use. Select a degree to see what it added; the list above has the same information.
+          Select a degree to explore its skills, or open the text list.
         </p>
+        <DegreeSkills />
         <DegreeGraph className="mx-auto h-[560px] w-full max-w-3xl sm:h-[500px] lg:h-[540px]" />
       </section>
       <section className={styles.section} aria-labelledby="writing-title">

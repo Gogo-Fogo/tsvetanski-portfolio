@@ -16,6 +16,7 @@ import DocViewer from '@/components/doc-viewer';
 import type { DocOutlineItem, DocPage } from '@/components/doc-viewer';
 import LightboxImage from '@/components/lightbox-image';
 import LightboxLocalVideo from '@/components/lightbox-local-video';
+import LightboxVideo from '@/components/lightbox-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'birdwatching' as const;
@@ -32,38 +33,24 @@ const glance = [
   { label: 'My role', value: 'Camera capture, bird detection and scoring, field-guide progress, backpack tools, comfort settings and builds' },
   { label: 'Team', value: 'Three-person student team with Felix Chughtai and Talulla Allen' },
   { label: 'Built with', value: 'Unity 6, C#, URP, XR Interaction Toolkit, OpenXR, XR Hands' },
-  { label: 'Status', value: 'Playable prototype with PCVR support and Quest standalone build work; shown at an IGDA Baltimore showcase' },
+  { label: 'Status', value: 'Playable on PCVR. Standalone Quest build in development.' },
 ] as const;
 
 const toc = [
   { id: 'loop', label: 'Camera to field guide' },
-  { id: 'systems', label: 'What I built' },
+  { id: 'systems', label: 'Using the tools in VR' },
   { id: 'playtests', label: 'Playtests and showcase' },
   { id: 'logs', label: 'Dev logs and documents' },
 ];
 
 const cameraPipeline = [
-  'Hold the camera; it renders a live preview.',
-  'Pull the trigger to save the view as a PNG.',
-  'Rays find the most visible bird in frame.',
-  'Framing, visibility, distance and fill become a 1–4 star score.',
-  'Species progress is saved to disk.',
-  'The field guide in your hand updates with the photo, name and stars.',
+  'Pull the trigger to save a PNG of the view through the camera.',
+  'The camera casts rays into the scene. If several birds qualify, the highest scoring one gets the photo.',
+  'Framing, visibility, distance and how much of the view the bird fills all count toward a rating of 1–4 stars.',
+  'The book shows the photo, species and stars. It saves your best and latest ratings separately.',
 ];
 
 const systems = [
-  {
-    title: 'VR camera capture',
-    body: 'Held camera with live preview, trigger capture, zoom, shutter feedback, saved PNGs and preview repair.',
-  },
-  {
-    title: 'Bird detection and scoring',
-    body: 'Camera rays identify the bird, then score framing, visibility, distance and fill into a 1–4 star rating.',
-  },
-  {
-    title: 'Bingo field guide',
-    body: 'In-hand book with page turning, saved photos, species names, lock states, and best and latest stars.',
-  },
   {
     title: 'Backpack tools',
     body: 'Camera, book and feeding stick stowed on the body: shoulder retrieval, stow anchors, haptics, outlines and a right-shoulder camera summon.',
@@ -135,7 +122,7 @@ const deckPages: DocPage[] = [
   { file: 'birdwatching-slide-02-description.png', alt: 'Description slide: a field biologist with a camera and feeding stick', caption: 'The pitch: a field biologist studying birds with a camera and feeding stick.' },
   { file: 'birdwatching-slide-04-art-style.png', alt: 'Art-style slide with low-poly references and a mood board', caption: 'Low-poly art references, chosen for readable VR silhouettes and a student scope.' },
   { file: 'birdwatching-slide-06-mechanics.png', alt: 'Mechanics slide: camera, feeding, currency and bingo book', caption: 'Original mechanics. Several are now in the Unity prototype.' },
-  { file: 'birdwatching-slide-09-research.png', alt: 'Research slide on render textures and in-world cameras', caption: 'The render-texture camera question became the technical spine of the prototype.' },
+  { file: 'birdwatching-slide-09-research.png', alt: 'Research slide on render textures and in-world cameras', caption: 'Early research on rendering the viewfinder image.' },
 ].map((page) => ({ src: `${IMG}/${page.file}`, alt: page.alt, width: 2880, height: 1620, caption: page.caption }));
 
 export default function BirdwatchingPage() {
@@ -145,23 +132,21 @@ export default function BirdwatchingPage() {
         slug={slug}
         lede={
           <p>
-            A Unity VR prototype: explore a low-poly forest, photograph birds and fill a star-rated field guide. On our three-person student
-            team I built the main systems: camera capture, bird detection, photo scoring, field-guide progress, backpack tools, comfort
-            settings and the builds.
+            I adapted a Unity camera for VR so players could photograph a bird and see the shot appear in the field guide in their other hand.
           </p>
         }
         hero={
-          <LightboxImage
-            src={`${IMG}/birdwatching-bird-closeup-qa-20260505.png`}
-            alt="Close-up bird model in the Birdwatching VR Unity prototype"
-            width={1009}
-            height={706}
-            priority
-            className="h-auto w-full"
-            roundedClassName="rounded-none"
-          />
+          <div className="aspect-video">
+            <LightboxVideo
+              embedUrl="https://www.youtube.com/embed/NpmMcHEXMTE"
+              thumbnailUrl="https://img.youtube.com/vi/NpmMcHEXMTE/maxresdefault.jpg"
+              title="Birdwatching VR — Developer Breakdown | VR Interaction, Level Design & Demo Day"
+              className="h-full w-full object-cover"
+              roundedClassName="rounded-none"
+            />
+          </div>
         }
-        heroCaption="A bird in the playable Unity prototype."
+        heroCaption="Developer breakdown of Birdwatching VR: VR interaction, level design and demo-day reactions."
         glance={glance}
       />
 
@@ -169,14 +154,13 @@ export default function BirdwatchingPage() {
         <Section
           id="loop"
           title="Camera to field guide"
-          intro={<p>The core loop: take a photo, the game identifies and scores the bird, and the physical book in your hand updates.</p>}
         >
           <Split
             media={
               <Figure caption="Unity dev footage of the in-hand field guide: open and closed states, anchored pages and page turning.">
                 <LightboxLocalVideo
-                  src="/videos/projects/birdwatching/birdwatching-bingo-book-footage-2026-04-15.mp4"
-                  poster={`${IMG}/birdwatching-bingo-book-footage-20260415-poster.png`}
+                  src="/media/birdwatching"
+                  poster="/media/birdwatching-poster"
                   title="Bingo book prototype footage, April 15 2026"
                   triggerLabel="Play field-guide footage"
                   className="aspect-video h-auto w-full object-contain"
@@ -193,7 +177,7 @@ export default function BirdwatchingPage() {
           </Split>
         </Section>
 
-        <Section id="systems" title="What I built">
+        <Section id="systems" title="Using the tools in VR">
           <CardGrid items={systems} />
           <DeepDive summary="What's in the current build, and the stack">
             <Prose>
@@ -247,12 +231,10 @@ export default function BirdwatchingPage() {
           </MediaGrid>
         </Section>
 
-        <Section
-          id="logs"
-          title="Dev logs and documents"
-          intro={<p>Short PDFs I wrote during the semester as the camera, field guide, backpack and comfort work came together.</p>}
-        >
-          <ActionLinks links={devLogs} />
+        <Section id="logs" title="Dev logs and documents">
+          <DeepDive summary="Camera, controllers and backpack dev logs (PDF)">
+            <ActionLinks links={devLogs} />
+          </DeepDive>
           <DeepDive summary="Build notes and the original planning deck">
             <MediaGrid>
               <DocViewer

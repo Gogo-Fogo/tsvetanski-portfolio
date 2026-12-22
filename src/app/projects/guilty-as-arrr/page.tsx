@@ -1,7 +1,5 @@
 import {
   ActionLinks,
-  BulletList,
-  CardGrid,
   CaseStudyHeader,
   CaseStudyShell,
   DeepDive,
@@ -28,34 +26,9 @@ const DOCS = '/documents/projects/guilty-as-arrr/recruiter';
 const glance = [
   { label: 'My role', value: 'Team lead, systems developer and playtest coordinator' },
   { label: 'Built with', value: 'Unity URP, Photon Fusion, Photon Voice 2' },
-  { label: 'Challenge', value: 'Keep proximity voice and social cues readable over a network' },
-  { label: 'Result', value: 'A testable multiplayer slice, rescoped and delivered within one semester' },
+  { label: 'Team', value: 'Melanie on environment art, Jeffrey T. Dooms on writing and systems. Connor was on the original team.' },
+  { label: 'Result', value: 'Playable multiplayer prototype delivered in one semester' },
 ] as const;
-
-const contributions = [
-  {
-    title: 'Proximity voice',
-    body: 'Photon Voice 2 attenuates speech by in-game distance and direction. I tuned the baselines for clarity and social tension, so deception and accusation both work.',
-  },
-  {
-    title: 'Session flow',
-    body: 'Lightweight session management and round rules on Photon Fusion, kept simple so playtests stayed reliable after the rescope.',
-  },
-  {
-    title: 'Spatial cues',
-    body: 'Balanced visual and audio feedback so players can read each other in chaotic rounds.',
-  },
-  {
-    title: 'Scope and delivery',
-    body: 'Re-prioritised the backlog and cut non-essential features so the remaining systems could be polished and documented.',
-  },
-];
-
-const rescope = [
-  'Reframed the goal from a broad feature set to a stable multiplayer prototype.',
-  'Prioritised session flow, proximity voice and readable social feedback.',
-  'Tracked ownership and weekly priorities on Trello, re-ranking after every playtest to protect core gameplay over polish.',
-];
 
 export default function GuiltyAsArrrPage() {
   return (
@@ -64,41 +37,46 @@ export default function GuiltyAsArrrPage() {
         slug={slug}
         lede={
           <p>
-            A multiplayer pirate social-deduction game built around proximity voice: distance and direction change who can hear you, so where
-            you stand is part of every private conversation and accusation. I led the team, built the core systems and ran the playtests.
+            I built proximity voice into our pirate game so players could pull someone aside to make an accusation without the whole crew hearing.
           </p>
         }
-        heroBeforeLede
         hero={
           <LightboxLocalVideo
-            src="/videos/projects/guilty-as-arrr/guilty-as-arrr-showcase-web.mp4"
-            poster="/videos/projects/guilty-as-arrr/guilty-as-arrr-showcase-poster.webp"
-            title="Guilty As Arrr showcase"
-            triggerLabel="Watch showcase · 0:34"
-            className="aspect-video"
+            src="/media/guilty"
+            poster="/media/guilty-poster"
+            title="Guilty As Arrr overview"
+            triggerLabel="Play Guilty As Arrr overview"
+            className="aspect-video h-auto w-full object-cover"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="Playtest captures and a diagram of how proximity voice works on the ship."
+        heroCaption="How voice chat worked on the ship and what changed after playtesting."
         glance={glance}
       />
 
       <CaseStudyBody>
-        <Section id="what-i-built" title="What I built">
-          <CardGrid items={contributions} columns={2} />
-        </Section>
+        <Section
+          id="what-i-built"
+          title="Who can hear you?"
+          intro={
+            <p>
+              I used Photon Fusion for sessions and round rules. In Photon Voice 2 I tuned how voices fade with distance
+              and direction. Walking closer to a conversation makes it easier to overhear.
+            </p>
+          }
+        />
 
         <Section
           id="rescope"
-          title="Rescoping mid-semester"
+          title="From four teammates to three"
           intro={
             <p>
-              Midway through, a teammate left the class. That forced a full scope reset and moved more of the implementation, testing and
-              delivery onto me. I cut scope to the lobby, proximity voice and the cues players needed to know who could hear them.
+              Our first design included bribes and a mutiny vote to replace the captain. When a teammate left mid-semester,
+              I narrowed the work to the multiplayer session, voice chat and round rules.
+              In the revised design the crew votes in private and the captain decides who walks the plank.
             </p>
           }
         >
-          <BulletList items={rescope} />
           <ActionLinks
             links={[
               { href: `${DOCS}/guilty-as-arrr-gdd-original.docx`, label: 'Original GDD (Word)' },
@@ -111,7 +89,7 @@ export default function GuiltyAsArrrPage() {
         <Section id="playtests" title="Playtests">
           <Split
             media={
-              <Figure caption="A tester used collision seams to climb the rigging, then walked along a rope.">
+              <Figure caption="A playtester up in the rigging.">
                 <LightboxImage
                   src="/images/GuiltyAsArr_Playtest.png"
                   alt="Playtester exploring ship traversal routes and collision boundaries"
@@ -124,11 +102,8 @@ export default function GuiltyAsArrrPage() {
             }
           >
             <p>
-              My favourite part of development is watching people either play the intended loop or break it creatively. In one session a tester
-              climbed higher than we expected using collision seams, then walked a rope like a true pirate.
-            </p>
-            <p>
-              <strong>Feature, not a bug</strong>, and useful data for navigation boundaries, movement readability and player freedom.
+              My favourite part of playtesting is watching people break the game. One tester used the seams between colliders
+              to climb higher than we’d planned, then walked a rope like a true pirate.
             </p>
             <p>I also ran a project social account to share progress and collect playtest feedback.</p>
           </Split>
@@ -150,16 +125,6 @@ export default function GuiltyAsArrrPage() {
           </DeepDive>
         </Section>
 
-        <Section
-          id="outcome"
-          title="Outcome"
-          intro={
-            <p>
-              A testable multiplayer slice that proved the social loop and stayed realistic after the team shrank. The lesson was production
-              judgement: with less capacity, I traded feature breadth for execution quality and still shipped something coherent and testable.
-            </p>
-          }
-        />
       </CaseStudyBody>
 
       <CaseStudyFooter slug={slug} />

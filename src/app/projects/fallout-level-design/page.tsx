@@ -1,19 +1,18 @@
 import {
   ActionLinks,
-  BulletList,
   CardGrid,
   CaseStudyHeader,
   CaseStudyShell,
   DeepDive,
   Figure,
   MediaGrid,
-  Prose,
   Section,
 } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import DocViewer from '@/components/doc-viewer';
 import type { DocOutlineItem, DocPage } from '@/components/doc-viewer';
 import LightboxImage from '@/components/lightbox-image';
+import LightboxVideo from '@/components/lightbox-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'fallout-level-design' as const;
@@ -180,13 +179,12 @@ const glance = [
   { label: 'My role', value: 'Third-floor level designer and merge support on the team level; project lead on my earlier Milestone One build' },
   { label: 'Team', value: 'Joined an active Fallout 4 mod team mid-project' },
   { label: 'Built with', value: 'Fallout 4 Creation Kit, Blender, NifSkope, B.A.E.' },
-  { label: 'Result', value: 'A stable merged build with connected, optimised interior spaces' },
+  { label: 'Result', value: 'Connected interiors in the merged team build' },
 ] as const;
 
 const toc = [
-  { id: 'hall-of-idols', label: 'Hall of Idols puzzle' },
-  { id: 'team-level', label: 'The team level' },
-  { id: 'milestone-one', label: 'Earlier work: Milestone One' },
+  { id: 'team-level', label: 'The Floating Institute' },
+  { id: 'hall-of-idols', label: 'Ashen Vale puzzle' },
   { id: 'documents', label: 'Documents' },
 ];
 
@@ -201,15 +199,8 @@ const challenges = [
   },
   {
     title: 'Performance',
-    body: 'Dense NPC, light and model setups strained performance. I reduced them while keeping rooms readable and atmospheric.',
+    body: 'I cut back the number of NPCs, lights and models in crowded rooms and used load doors between cells.',
   },
-];
-
-const optimisation = [
-  'No oversized enemy rooms or over-dense encounters where they hurt frame rate most.',
-  'Teleport and load-door routing keep traversal broad without rendering everything at once.',
-  'Room bounds and portals so only relevant geometry is processed each frame.',
-  'Readability first: stable navigation and clear combat spaces over visual excess.',
 ];
 
 export default function FalloutLevelDesignPage() {
@@ -219,107 +210,66 @@ export default function FalloutLevelDesignPage() {
         slug={slug}
         lede={
           <p>
-            Fallout 4 level design in the Creation Kit. I joined a team building the Floating Institute expansion mid-project and owned its
-            third-floor interiors, then kept the merged build stable and fast. Before that, I was project lead on a smaller build, Ashen Vale,
-            and designed its Hall of Idols puzzle chamber.
+            I designed the third-floor interiors of The Floating Institute and fixed problems that showed up when our Fallout 4 team merged the levels.
           </p>
         }
         hero={
-          <LightboxImage
-            src="/images/projects/fallout/hall-of-idols/hall-of-idols-p01-img01.png"
-            alt="Hall of Idols chamber with illuminated statues and trigger markers"
-            width={2048}
-            height={959}
-            priority
-            className="h-auto w-full"
-            roundedClassName="rounded-none"
-          />
+          <div className="aspect-video">
+            <LightboxVideo
+              embedUrl="https://www.youtube.com/embed/RJU3cFyVeDQ"
+              thumbnailUrl="https://img.youtube.com/vi/RJU3cFyVeDQ/maxresdefault.jpg"
+              title="The Floating Institute — Fallout 4 Quest Mod | Developer Breakdown (Creation Kit)"
+              className="h-full w-full object-cover"
+              roundedClassName="rounded-none"
+            />
+          </div>
         }
-        heroCaption="The Hall of Idols puzzle chamber: spotlight-guided statues and traversal staging."
+        heroCaption="Developer breakdown of The Floating Institute: Creation Kit level design, pipelines and optimization."
         glance={glance}
       />
 
       <CaseStudyBody toc={toc}>
         <Section
-          id="hall-of-idols"
-          title="Hall of Idols puzzle"
-          intro={
-            <>
-              <p>
-                I narrowed the design to one production-ready module: rotate the idol statues, reveal hidden stairs, and descend into the Sun
-                Chamber. Keeping it standalone also reduced merge conflicts.
-              </p>
-              <p>
-                <strong>Player loop:</strong> read the dead end → rotate the idols → unlock the stairs → descend. Built with scripted
-                placeholders, spotlight guidance and a modular handoff to the next area.
-              </p>
-            </>
-          }
-        >
-          <MediaGrid>
-            {hallOfIdolsRevisedImages
-              .filter((_, index) => index !== 2)
-              .map((image) => (
-                <Figure key={image.src} caption={image.caption}>
-                  <LightboxImage src={image.src} alt={image.alt} width={image.width} height={image.height} className="h-auto w-full" roundedClassName="rounded-none" />
-                </Figure>
-              ))}
-          </MediaGrid>
-        </Section>
-
-        <Section
           id="team-level"
-          title="The team level"
-          intro={
-            <>
-              <p>
-                On the team&apos;s Floating Institute level I built room variants for the third floor and stabilised door links, portals,
-                bounds, lighting and merged cells, so the combined build stayed connected and readable.
-              </p>
-              <p>
-                I used Blender, NifSkope and B.A.E. to understand mesh and collision edits, and built in the Creation Kit with load doors and
-                XMarkerHeading markers for reliable travel between cells. In-engine commands like <code>coc</code> and <code>tgm</code> let me
-                jump between cells to isolate problems.
-              </p>
-            </>
-          }
-        >
-          <CardGrid items={challenges} />
-          <Prose>
-            <h3>How I kept it fast</h3>
-          </Prose>
-          <BulletList items={optimisation} />
-          <Figure caption="Creation Kit editor view: object placement, door links and room bounds.">
-            <LightboxImage
-              src="/images/projects/fallout/milestone-one/milestone-one-p02-img01.png"
-              alt="Creation Kit editor view of a Hall of Idols puzzle space"
-              width={1717}
-              height={1388}
-              className="h-auto w-full"
-              roundedClassName="rounded-none"
-            />
-          </Figure>
-        </Section>
-
-        <Section
-          id="milestone-one"
-          title="Earlier work: Milestone One"
+          title="The Floating Institute"
           intro={
             <p>
-              My first Creation Kit project, where I was project lead, was deliberately much smaller than the team level. It taught me puzzle
-              spaces, traversal setup, encounter pacing and editor-side debugging before I worked inside the larger merged build.
+              I joined the team mid-project. I built room variants in the Creation Kit and linked doors to <code>XMarkerHeading</code> markers so players would arrive facing the right way.
+              I used <code>coc</code> to jump between cells and check the merged level.
             </p>
           }
         >
-          <DeepDive summary="Milestone One screenshots">
-            <MediaGrid>
-              {milestoneOneImages.map((image) => (
-                <Figure key={image.src} caption={image.caption}>
-                  <LightboxImage src={image.src} alt={image.alt} width={image.width} height={image.height} className="h-auto w-full" roundedClassName="rounded-none" />
-                </Figure>
-              ))}
-            </MediaGrid>
-          </DeepDive>
+          <CardGrid items={challenges} />
+        </Section>
+
+        <Section
+          id="hall-of-idols"
+          title="Ashen Vale and the Hall of Idols"
+          intro={
+            <p>
+              I led this earlier project for our first milestone. The player reaches a dead end.
+              Spotlights draw attention to the statues. Rotating the idols reveals stairs to the Sun Chamber.
+            </p>
+          }
+        >
+          <MediaGrid>
+            {[hallOfIdolsRevisedImages[0], hallOfIdolsRevisedImages[2]].map((image) => (
+              <Figure key={image.src} caption={image.caption}>
+                <LightboxImage src={image.src} alt={image.alt} width={image.width} height={image.height} className="h-auto w-full" roundedClassName="rounded-none" />
+              </Figure>
+            ))}
+          </MediaGrid>
+          <div id="milestone-one">
+            <DeepDive summary="Milestone One screenshots">
+              <MediaGrid>
+                {[...milestoneOneImages, hallOfIdolsRevisedImages[1], hallOfIdolsRevisedImages[3]].map((image) => (
+                  <Figure key={image.src} caption={image.caption}>
+                    <LightboxImage src={image.src} alt={image.alt} width={image.width} height={image.height} className="h-auto w-full" roundedClassName="rounded-none" />
+                  </Figure>
+                ))}
+              </MediaGrid>
+            </DeepDive>
+          </div>
         </Section>
 
         <Section id="documents" title="Documents">

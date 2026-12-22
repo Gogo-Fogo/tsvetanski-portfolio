@@ -13,7 +13,7 @@ const glance = [
   { label: 'My role', value: 'Programmer on the Path to Menzoberranzan tech team' },
   { label: 'Built with', value: 'BG3 Toolkit, Osiris, Dialog and Timeline editors, Stats editor' },
   { label: 'Focus', value: 'Dialogue, flags, skill checks and Osiris scripts' },
-  { label: 'Status', value: 'Still learning. Started September 2026, joined PtM October 2026.' },
+  { label: 'Status', value: 'Started modding in September 2026. Joined the team in October 2026.' },
 ] as const;
 
 const skills = [
@@ -48,21 +48,19 @@ export default function Bg3ToolkitModdingPage() {
         slug={slug}
         lede={
           <p>
-            I&apos;ve been modding Baldur&apos;s Gate 3 with Larian&apos;s Toolkit since September 2026, mostly scripting. In October 2026 I
-            joined Path to Menzoberranzan (PtM), a fan-made BG3 campaign, as a programmer on their tech team.
+            I script dialogue and skill checks in Osiris. These examples come from my own practice with Larian’s Toolkit, separate from my work on the fan campaign Path to Menzoberranzan.
           </p>
         }
         glance={glance}
       />
 
       <CaseStudyBody>
-        <Section id="what-i-build" title="What I script in the Toolkit">
+        <Section id="what-i-build" title="Personal Toolkit projects">
           <CardGrid items={skills} columns={2} />
         </Section>
 
         <Section id="learning-log" title="Learning log">
           <Prose>
-            <p>I&apos;m still learning the Toolkit, so this page changes as I go. Recent notes:</p>
             <ul>
               {learningLog.map((note) => (
                 <li key={note}>{note}</li>

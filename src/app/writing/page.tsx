@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import ui from '@/components/ui/ui.module.css';
 import { pageMetadata } from '@/content/project-helpers';
-import { formatPostDate, usgPosts, writingPath, writingTitle } from '@/content/usg-writing';
+import { formatPostDate, testudoPostPath, usgPosts, writingPath, writingTitle } from '@/content/usg-writing';
 import styles from './writing.module.css';
 
 const description = 'Student blog posts I wrote for The Universities at Shady Grove while studying Communication at the University of Maryland.';
@@ -23,6 +23,10 @@ export default function WritingPage() {
         </nav>
         <h1 className={ui.pageTitle}>{writingTitle}</h1>
         <p className={ui.pageLede}>{description}</p>
+        <nav className={`${styles.pageLinks} mt-4`} aria-label="Selected articles">
+          <Link href={testudoPostPath}>Printing Testudo</Link>
+          <Link href={`${writingPath}/keep-it-brave-keep-it-bold`}>Starting a figurine studio</Link>
+        </nav>
         <ol className={styles.posts}>
           {usgPosts.map((post) => (
             <li key={post.slug}>

@@ -1,149 +1,66 @@
-import { CardGrid, CaseStudyHeader, CaseStudyShell, Prose, Section } from '@/components/case-study/case-study';
+import Link from 'next/link';
+import { CaseStudyHeader, CaseStudyShell, Prose, Section } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
-import LightboxImage from '@/components/lightbox-image';
+import LightboxLocalVideo from '@/components/lightbox-local-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'black-dice-engine' as const;
 
-export const metadata = projectMetadata(
-  slug,
-  'A local-first tabletop RPG engine: a Game Master dashboard, player companion screens, deterministic dice and state services, campaign memory and optional AI help.'
-);
+export const metadata = projectMetadata(slug);
 
 const glance = [
-  { label: 'My role', value: 'Solo product architect and gameplay-systems engineer' },
-  { label: 'Built with', value: 'Node.js, TypeScript, local web clients, structured campaign storage, media adapters' },
-  { label: 'Key rule', value: 'AI may suggest actions; deterministic services validate dice, permissions and campaign state' },
-  { label: 'Status', value: 'Early prototype: game server, GM dashboard, player companion, session state and dice endpoints' },
+  { label: 'My role', value: 'Solo designer and developer' },
+  { label: 'Built with', value: 'Node.js, TypeScript, SQLite and browser clients' },
+  { label: 'Full session', value: 'Tabletop rules, player sheets and optional local image generation' },
+  { label: 'Party Mode', value: 'One server for the host, TV and phones. Physical table rehearsal is pending.' },
 ] as const;
-
-const productPillars = [
-  {
-    title: 'GM Command Center',
-    body: 'A dashboard for scene framing, live narration support, party state, hidden notes, dice logs, memory review, and approvals for heavier media jobs.',
-  },
-  {
-    title: 'Player Companion',
-    body: 'Phone/tablet views for character sheets, status, rolls, submitted actions, handouts, and player-visible scene updates over the local network.',
-  },
-  {
-    title: 'Local-First Runtime',
-    body: 'Campaign databases, generated media, models, secrets, and private PDFs stay outside Git and on the host machine unless remote services are explicitly enabled.',
-  },
-];
-
-const architectureItems = [
-  {
-    title: 'Game Server',
-    body: 'Single API boundary for the GM dashboard, player phones, WebSocket updates, permissions, and service orchestration.',
-  },
-  {
-    title: 'Dice + State Services',
-    body: 'Dice parsing, roll history, explicit state events, inventory/resource updates, conditions, initiative, quest flags, and auditability.',
-  },
-  {
-    title: 'Memory Service',
-    body: 'Campaign canon, summaries, unresolved threads, NPC facts, locations, faction state, and session history stay structured instead of becoming loose chat history.',
-  },
-  {
-    title: 'AI + Media Adapters',
-    body: 'Local LLM adapters, optional director calls, ComfyUI scene generation routing, and local audio cues sit behind approvals and runtime health checks.',
-  },
-];
-
-const lessons = [
-  {
-    title: 'Do not make the LLM the source of truth',
-    body: 'The AI may propose narration, dice calls, memory updates, or state changes. The game server validates and applies mechanics through explicit services.',
-  },
-  {
-    title: 'Keep player-visible and GM-only data separate',
-    body: 'A table tool has real privacy boundaries: hidden notes, future reveals, private character details, and imported material cannot leak into companion views.',
-  },
-  {
-    title: 'Graceful degradation matters',
-    body: 'If image generation, audio, or a local model fails, the session should keep running. Runtime health, reconnect state, and backups are part of the design.',
-  },
-];
 
 export default function BlackDiceEnginePage() {
   return (
     <CaseStudyShell>
       <CaseStudyHeader
         slug={slug}
-        lede={
-          <p>
-            I&apos;m building a tabletop RPG engine that runs on the host&apos;s machine and serves a dashboard to the GM and companion screens
-            to players&apos; phones. The prototype has a dice endpoint and session snapshots. The design gives the rules services control of
-            campaign state and lets the GM review actions suggested by a language model.
-          </p>
-        }
+        lede={<p>I built a local tabletop RPG server that rolls dice, tracks the session and decides what each player can see.</p>}
         hero={
-          <LightboxImage
-            src="/images/projects/black-dice-engine/black-dice-engine-banner.png"
-            alt="Black Dice Engine brand banner with a dark fantasy character and black dice"
-            width={1672}
-            height={941}
-            priority
-            className="h-auto w-full"
-            roundedClassName="rounded-none"
-          />
+          <dl className="grid grid-cols-3 divide-x divide-[var(--border)] bg-[var(--surface)] py-6 text-center">
+            {[['Roll', '2d6+3'], ['Dice', '4 + 1'], ['Total', '8']].map(([label, result]) => (
+              <div key={label}>
+                <dt className="text-sm text-[var(--muted)]">{label}</dt>
+                <dd className="mt-2 font-mono text-xl font-semibold sm:text-3xl">{result}</dd>
+              </div>
+            ))}
+          </dl>
         }
-        heroCaption="Brand banner. The prototype's dashboard and player screens are still bare shells, so they aren't shown yet."
+        heroCaption="One recorded run of the server’s dice function. The two dice came up 4 and 1, then the server added the +3 modifier."
         glance={glance}
       />
 
       <CaseStudyBody>
-        <Section
-          id="problem"
-          title="What it solves"
-          intro={
-            <>
-              <p>
-                If the model narrates a successful roll, the game still needs to check whether the player actually rolled and whether the move is legal.
-                The rule checks and the narration run through separate services.
-              </p>
-              <p>
-                The architecture calls for structured campaign memory and schema and permission checks on generated requests. The GM reviews
-                proposed actions before they change the session.
-              </p>
-            </>
-          }
-        >
-          <CardGrid items={productPillars} />
-        </Section>
-
-        <Section
-          id="architecture"
-          title="Architecture"
-          intro={
-            <p>
-              The GM dashboard and player phones connect to one local game server, which coordinates dice, state,
-              memory, AI, media, runtime health and persistence.
-            </p>
-          }
-        >
-          <pre className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-4 font-mono text-sm leading-relaxed">
-            {'GM dashboard / player phones\n→ local game server\n→ dice, state, memory, AI and media services\n→ database and local asset folders\n→ WebSocket updates back to clients'}
-          </pre>
-          <CardGrid items={architectureItems} columns={2} />
-        </Section>
-
-        <Section id="lessons" title="Engineering lessons">
-          <CardGrid items={lessons} />
-        </Section>
-
-        <Section id="status" title="Where it stands">
+        <Section id="problem" title="Who decides whether a roll counts?">
           <Prose>
-            <p>
-              The repository has the first local prototype: a Node/TypeScript game server with health, runtime-status, session-snapshot and
-              dice-roll endpoints, plus small GM dashboard and player companion shells.
-            </p>
-            <p>
-              Next: persistence, local model adapters, ComfyUI routing, campaign memory ingestion, permissions, imports and hardened runtime
-              recovery.
-            </p>
+            <p>A language model can describe a successful attack before a player has rolled. I keep that decision in the game server. It parses the dice expression, checks the requested dice and modifier, rolls and records the result. The narration can refer to that record.</p>
           </Prose>
+        </Section>
+        <Section id="status" title="One session, two views">
+          <Prose>
+            <p>Each client receives a filtered snapshot. The server builds the player view from an explicit list of fields so adding a new game master field doesn’t automatically expose it to players.</p>
+            <p>In a test with a sample character, Rowan, both players saw 12 of 18 hit points. Only the player controlling Rowan saw the note “Meet at dusk”. The other player received an empty notes list.</p>
+          </Prose>
+        </Section>
+        <Section id="architecture" title="Running a session">
+          <Prose>
+            <p>Party Mode serves the host, TV and phone screens without model or media services. I’ve checked the layouts in a browser. A rehearsal with physical phones and a TV is still pending.</p>
+            <p>In a full session the host can enable the <Link href="/projects/comfyui-production-pipeline">ComfyUI router</Link> for character portraits and scenes. Keeping that service optional lets me run the table without loading an image model.</p>
+          </Prose>
+          <div className="max-w-2xl">
+            <LightboxLocalVideo
+              src="/media/black-dice"
+              poster="/media/black-dice-poster"
+              title="Black Dice Engine architecture overview"
+              triggerLabel="Play architecture overview"
+              className="aspect-video h-auto w-full object-cover"
+            />
+          </div>
         </Section>
       </CaseStudyBody>
 

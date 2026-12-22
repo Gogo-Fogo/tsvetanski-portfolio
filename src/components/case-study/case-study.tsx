@@ -31,23 +31,14 @@ interface CaseStudyHeaderProps {
   heroCaption?: ReactNode;
   /** Let the hero run edge to edge on phones (embeds that need the width). */
   heroBleed?: boolean;
-  /** Place the hero directly below the title for video-led case studies. */
-  heroBeforeLede?: boolean;
   /** Four facts: My role, Team, Built with, Status/Result. */
   glance: readonly GlanceItem[];
   /** Optional links shown under the lede (play, repo, video). */
   actions?: ReactNode;
 }
 
-export function CaseStudyHeader({ slug, lede, hero, heroCaption, heroBleed = false, heroBeforeLede = false, glance, actions }: CaseStudyHeaderProps) {
+export function CaseStudyHeader({ slug, lede, hero, heroCaption, heroBleed = false, glance, actions }: CaseStudyHeaderProps) {
   const project = getProject(slug);
-  const heroFigure = hero ? (
-    <figure className={heroBleed ? `${styles.hero} ${styles.heroBleed}` : styles.hero}>
-      <div className={styles.heroMedia}>{hero}</div>
-      {heroCaption ? <figcaption className={styles.caption}>{heroCaption}</figcaption> : null}
-    </figure>
-  ) : null;
-
   return (
     <header className={styles.header}>
       <Breadcrumbs
@@ -68,10 +59,14 @@ export function CaseStudyHeader({ slug, lede, hero, heroCaption, heroBleed = fal
         <li className={styles.status}>{project.status}</li>
       </ul>
       <h1 className={styles.title}>{project.title}</h1>
-      {heroBeforeLede ? heroFigure : null}
       <div className={styles.lede}>{lede}</div>
       {actions ? <div className={styles.headerActions}>{actions}</div> : null}
-      {heroBeforeLede ? null : heroFigure}
+      {hero ? (
+        <figure className={heroBleed ? `${styles.hero} ${styles.heroBleed}` : styles.hero}>
+          <div className={styles.heroMedia}>{hero}</div>
+          {heroCaption ? <figcaption className={styles.caption}>{heroCaption}</figcaption> : null}
+        </figure>
+      ) : null}
       <dl className={styles.glance} aria-label="At a glance">
         {glance.map((item) => (
           <div key={item.label} className={styles.glanceItem}>

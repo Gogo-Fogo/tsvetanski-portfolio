@@ -67,6 +67,9 @@ Don't add or update third-party skills without pinning a reviewed commit in
   `Figure`, `MediaGrid`, `Split`, `DeepDive`, `ActionLinks`, `VideoGrid`, `CaseStudyBody` with
   optional contents menu, `CaseStudyFooter`). Shared UI: `src/components/ui/` (`ProjectCard`,
   `CategoryTabs`, buttons, page intro).
+- **Videos:** never commit them. They live in a private Vercel Blob store, are fetched into the
+  git-ignored `showcase-media/` before each build and are served by `/media/<id>`. See
+  "Embedded media" in the README.
 - **Brand:** `src/components/site/logo-mark.tsx` (GT logo from `art-source/brand/`), tokens in
   `src/app/globals.css` (`--brand-orange`, `--brand-orange-text`, `--ui-strong`, type scale).
 

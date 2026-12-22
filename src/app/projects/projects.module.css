@@ -1,25 +1,21 @@
 .controls {
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  position: relative;
+  margin-top: 1rem;
 }
 
 .searchRow {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-top: 1.25rem;
+  gap: 0.4rem 1rem;
+  margin-top: 0.8rem;
 }
 
 .search {
   display: grid;
   gap: 0.4rem;
   width: min(100%, 24rem);
-}
-
-.searchLabel {
-  font-size: var(--text-sm);
-  font-weight: 500;
 }
 
 .searchField {
@@ -57,8 +53,8 @@
 .clearButton {
   display: inline-grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   color: var(--muted);
 }
@@ -89,43 +85,49 @@
   flex: 1;
 }
 
-.galleryCard {
+.tools {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  min-height: 14rem;
-  padding: 1.25rem;
-  border: 1px dashed color-mix(in srgb, var(--ui-strong) 45%, var(--border));
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--ui-strong) 5%, var(--surface));
-  transition: border-color 0.25s ease;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-width: min(100%, 16rem);
 }
 
-.galleryCard:hover,
-.galleryCard:focus-visible {
-  border-color: var(--brand-orange);
+.status {
+  overflow-wrap: anywhere;
 }
 
-.galleryTitle {
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.gallerySummary {
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: color-mix(in srgb, var(--foreground) 78%, transparent);
-}
-
-.galleryCta {
+.galleryLink,
+.siteSearch {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.4rem;
-  font-weight: 600;
-  color: var(--brand-orange-text);
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.siteSearch {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .siteSearch {
+    display: inline-flex;
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 1rem);
+  }
+
+  .search { width: 100%; }
+  .grid { margin-top: 0.5rem; }
+}
+
+@media (max-width: 360px) {
+  .siteSearch { font-size: var(--text-xs); }
 }
 
 .empty {

@@ -6,26 +6,18 @@ import { useEffect, useMemo } from 'react';
 import CategoryTabs, { type TabValue } from '@/components/ui/category-tabs';
 import { categories, categoryIds } from '@/content/categories';
 import { allProjects, projectsIn } from '@/content/project-helpers';
-import type { Project } from '@/content/projects';
+import Link from 'next/link';
+import { useCommandPalette } from '@/components/site/command-palette-provider';
+import { searchProjects } from '@/content/search';
 import ProjectGrid from './project-grid';
 import styles from './projects.module.css';
 
 const tabValues = ['all', ...categoryIds] as const;
 
-function matches(project: Project, query: string) {
-  const haystack = [project.title, project.summary, ...project.tags, ...(project.searchTerms ?? [])]
-    .join(' ')
-    .toLowerCase();
-  return query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((word) => haystack.includes(word));
-}
-
 const countLabel = (count: number) => `${count} ${count === 1 ? 'project' : 'projects'}`;
 
 export default function ProjectsIndex() {
+  const { openPalette } = useCommandPalette();
   const [{ category, q, filter }, setQuery] = useQueryStates(
     {
       category: parseAsStringLiteral(tabValues).withDefault('all'),
@@ -43,7 +35,7 @@ export default function ProjectsIndex() {
   const inCategory = useMemo(() => (category === 'all' ? allProjects() : projectsIn(category)), [category]);
   const query = q.trim();
   const results = useMemo(
-    () => (query ? inCategory.filter((project) => matches(project, query)) : inCategory),
+    () => searchProjects(inCategory, query),
     [inCategory, query]
   );
 
@@ -55,12 +47,13 @@ export default function ProjectsIndex() {
 
   const categoryName = category === 'all' ? 'all projects' : categories[category].label;
   const status = query
-    ? `${countLabel(results.length)} match “${query}” in ${categoryName}`
+    ? `${countLabel(results.length)} ${results.length === 1 ? 'matches' : 'match'} “${query}” in ${categoryName}`
     : `${countLabel(results.length)}${category === 'all' ? '' : ` in ${categoryName}`}`;
 
   return (
     <>
       <div className={styles.controls}>
+        <button className={styles.siteSearch} type="button" onClick={openPalette}>Search entire site</button>
         <CategoryTabs
           value={category}
           onChange={(value) => setQuery({ category: value === 'all' ? null : value })}
@@ -69,13 +62,13 @@ export default function ProjectsIndex() {
         />
         <div className={styles.searchRow}>
           <label className={styles.search}>
-            <span className={styles.searchLabel}>Search projects</span>
+            <span className="sr-only">Search projects</span>
             <span className={styles.searchField}>
               <Search aria-hidden="true" size={17} strokeWidth={1.8} />
               <input
                 type="search"
                 value={q}
-                placeholder="Engine, genre or name"
+                placeholder="Search by skill, engine or name"
                 autoComplete="off"
                 onChange={(event) =>
                   setQuery({ q: event.target.value || null }, { limitUrlUpdates: debounce(300) })
@@ -88,15 +81,18 @@ export default function ProjectsIndex() {
               ) : null}
             </span>
           </label>
-          <p className={styles.status} role="status" aria-live="polite">
-            {status}
-          </p>
+          <div className={styles.tools}>
+            <p className={styles.status} role="status">{status}</p>
+            {!query && (category === 'creative' || category === 'all') ? (
+              <Link className={styles.galleryLink} href="/creative">Creative gallery</Link>
+            ) : null}
+          </div>
         </div>
       </div>
 
       <section id="project-results" aria-label={`Results: ${categoryName}`}>
         {results.length ? (
-          <ProjectGrid projects={results} showGalleryCard={!query && (category === 'creative' || category === 'all')} />
+          <ProjectGrid projects={results} />
         ) : (
           <div className={styles.empty}>
             <h2 className={styles.emptyTitle}>No projects match “{query}”</h2>
