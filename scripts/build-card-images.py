@@ -28,6 +28,7 @@ CARDS: dict[str, tuple[str, tuple[float, float]]] = {
     "birdwatching": ("art-source/cards/birdwatching-forest-hero.jpg", (0.5, 0.5)),
     "shift-culture-vr": ("images/B360_bike_simulator.png", (0.5, 0.55)),
     "vr-drift-simulator": ("images/DriftImmersive_Banner.png", (0.5, 0.5)),
+    "neighbours-from-hell-vr": ("images/projects/neighbours-from-hell-vr/side-by-side.jpg", (0.5, 0.5)),
     "patapon-vr-the-first-beat": ("art-source/cards/patapon-boss-battle.png", (0.5, 0.5)),
     "shinobi-story": ("art-source/cards/ShinobiStoryHeroClean.png", (0.5, 0.45)),
     "shinobi-story-2": ("images/projects/shinobi-story-2/rust-shadow-clones.jpg", (0.5, 0.5)),

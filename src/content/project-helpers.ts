@@ -26,6 +26,7 @@ const connections: Partial<Record<ProjectSlug, readonly ProjectSlug[]>> = {
   birdwatching: ['shift-culture-vr', 'vr-drift-simulator', 'mumosa-crisis-response-vr'],
   'shift-culture-vr': ['vr-drift-simulator', 'birdwatching', 'mumosa-crisis-response-vr'],
   'vr-drift-simulator': ['shift-culture-vr', 'birdwatching', 'patapon-vr-the-first-beat'],
+  'neighbours-from-hell-vr': ['birdwatching', 'lizard-wizard', 'gogos-ports'],
   'patapon-vr-the-first-beat': ['birdwatching', 'gogos-ports', 'the-signal'],
   'shinobi-story': ['shinobi-story-2', 'cpse', 'lizard-wizard'],
   'shinobi-story-2': ['shinobi-story', 'lizard-wizard', 'mumosa-crisis-response-vr'],
