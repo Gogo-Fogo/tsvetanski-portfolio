@@ -27,6 +27,7 @@ const PAGES = [
   { name: "shinobi", path: "/projects/shinobi-story", viewports: ["desktop", "mobile"] },
   { name: "shinobi-story-2", path: "/projects/shinobi-story-2", viewports: ["desktop", "tablet", "mobile"] },
   { name: "neighbours", path: "/projects/neighbours-from-hell-vr", viewports: ["desktop", "tablet", "mobile"] },
+  { name: "patapon", path: "/projects/patapon-vr-the-first-beat", viewports: ["desktop", "tablet", "mobile"] },
   { name: "prince", path: "/projects/prince-of-persia-warrior-within-mod", viewports: ["desktop", "mobile"] },
   { name: "protocol-failsafe", path: "/projects/protocol-failsafe", viewports: ["desktop", "tablet", "mobile"] },
   { name: "comfyui-production-pipeline", path: "/projects/comfyui-production-pipeline", viewports: ["desktop", "tablet", "mobile"] },
