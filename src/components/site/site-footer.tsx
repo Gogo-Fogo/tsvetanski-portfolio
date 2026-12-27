@@ -1,6 +1,7 @@
 import { ArrowUp, FileText, Instagram, Linkedin, Mail } from 'lucide-react';
+import Link from 'next/link';
 import CopyEmailButton from '@/components/copy-email-button';
-import { CONTACT_EMAIL, LINKEDIN_URL } from '@/content/contact';
+import { CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL } from '@/content/contact';
 import styles from './site.module.css';
 
 export default function SiteFooter() {
@@ -34,7 +35,7 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href="https://www.instagram.com/v4n_gogo/" target="_blank" rel="noreferrer" className={styles.footerLink}>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className={styles.footerLink}>
                 <Instagram aria-hidden="true" size={19} strokeWidth={1.6} />
                 Instagram
               </a>
@@ -44,6 +45,7 @@ export default function SiteFooter() {
 
         <div className={styles.footerMeta}>
           <span>© 2026 Georgi Tsvetanski</span>
+          <Link href="/verify" className={styles.footerLink}>Verify it’s me</Link>
           <a href="#top" className={styles.footerLink}>
             <ArrowUp aria-hidden="true" size={17} strokeWidth={1.6} />
             Back to top

@@ -1,6 +1,6 @@
 // Checks every sitemap route at phone, tablet and desktop widths in both themes:
-// no horizontal page scroll, exactly one <main> and one <h1>, and the name not doubled in
-// the title. Run against a local build: `npx next start -p 3000 -H 127.0.0.1`.
+// no horizontal page scroll, exactly one <main> and one <h1>, the name not doubled in the
+// title, and nothing blocked by the Content-Security-Policy. Run against a local build: `npx next start -p 3000 -H 127.0.0.1`.
 //
 //   node scripts/ui-snapshots/sweep.mjs            # every route
 //   node scripts/ui-snapshots/sweep.mjs projects   # routes containing "projects"
@@ -59,6 +59,9 @@ async function main() {
     await client.ready;
     await client.send("Page.enable");
     await client.send("Runtime.enable");
+    await client.send("Page.addScriptToEvaluateOnNewDocument", {
+      source: "window.__blocked = []; addEventListener('securitypolicyviolation', (e) => window.__blocked.push(`${e.effectiveDirective} ${e.blockedURI}`))",
+    });
 
     for (const theme of THEMES) {
       await client.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }] });
@@ -86,6 +89,7 @@ async function main() {
                 mains: document.querySelectorAll('main').length,
                 h1s: document.querySelectorAll('h1').length,
                 title: document.title,
+                blocked: [...new Set(window.__blocked)],
                 wide: [...document.querySelectorAll('body *')]
                   .filter((el) => el.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed')
                   .slice(0, 3)
@@ -97,6 +101,7 @@ async function main() {
             if (result.mains !== 1) problems.push(`${result.mains} <main>`);
             if (result.h1s !== 1) problems.push(`${result.h1s} <h1>`);
             if ((result.title.match(/Georgi Tsvetanski/g) || []).length > 1) problems.push(`title "${result.title}"`);
+            if (result.blocked.length) problems.push(`blocked by the security policy: ${result.blocked.join(", ")}`);
             if (problems.length) failures.push(`${label}: ${problems.join("; ")}`);
           } catch (error) {
             failures.push(`${label}: ${error.message}`);

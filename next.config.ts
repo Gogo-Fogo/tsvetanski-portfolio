@@ -1,7 +1,41 @@
 import type { NextConfig } from "next";
 import { projects } from "./src/content/projects";
 
+// Pages are static, so Next's inline scripts can't carry a per-request nonce. The policy instead
+// limits where code, frames, forms and connections may come from. Add new embeds here.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://live.staticflickr.com",
+  "font-src 'self'",
+  "media-src 'self'",
+  "connect-src 'self' data: blob:",
+  "worker-src 'self' blob:",
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  headers: async () => [
+    { source: "/:path*", headers: securityHeaders },
+    // A copied page can't load these files straight from this site.
+    { source: "/:folder(images|models)/:path*", headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-site" }] },
+  ],
   redirects: async () => [
     {
       source: "/projects/gogos-ports",
