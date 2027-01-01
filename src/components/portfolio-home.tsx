@@ -7,12 +7,10 @@ import {
   BrainCircuit,
   ChevronRight,
   Clapperboard,
-  FileText,
   Gamepad2,
   LayoutGrid,
   RectangleGoggles,
   Search,
-  Send,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -34,24 +32,20 @@ const shinobiTrailer: ProjectCardData = {
   href: projects['shinobi-story'].href,
   summary: 'A trailer cut from five years of live-game footage.',
   tags: ['Trailer', 'Editing'],
-  card: { src: `https://img.youtube.com/vi/${shinobiFilms[0].id}/maxresdefault.jpg`, alt: 'Shinobi Story featured video highlight' },
+  card: { src: '/images/cards/home/shinobi-trailer.jpg', alt: 'A walled village seen from above in the Shinobi Story trailer' },
 };
 
-/** One featured card plus two smaller ones per tab. */
-const lenses: Record<TabValue, readonly [ProjectCardData, ProjectCardData, ProjectCardData]> = {
-  all: [projects['mumosa-crisis-response-vr'], projects['shinobi-story'], projects['shinobi-story-2']],
-  xr: [projects['mumosa-crisis-response-vr'], projects['shift-culture-vr'], projects.birdwatching],
-  gameplay: [projects['shinobi-story'], projects['shinobi-story-2'], projects['shonen-showdown']],
-  tools: [projects['black-dice-engine'], projects['ami-research-companion'], projects['tur-workout-tracker']],
-  creative: [projects.cpse, shinobiTrailer, projects.figuresmith],
-};
-
-const viewAll: Record<TabValue, { href: string; label: string }> = {
-  all: { href: '/projects', label: 'See all projects' },
-  xr: { href: '/projects?category=xr', label: `All ${categories.xr.label} projects` },
-  gameplay: { href: '/projects?category=gameplay', label: `All ${categories.gameplay.label} projects` },
-  tools: { href: '/projects?category=tools', label: `All ${categories.tools.label} projects` },
-  creative: { href: '/projects?category=creative', label: `All ${categories.creative.label} projects` },
+/**
+ * One lead card plus two smaller ones per tab: the top three of the matching /projects list, so both
+ * pages agree (see `allOrder` and `categoryLeads`). The trailer is the only card without its own project.
+ */
+const [creativeLead, creativeSecond] = projectsIn('creative');
+const lenses: Record<TabValue, readonly ProjectCardData[]> = {
+  all: allProjects().slice(0, 3),
+  xr: projectsIn('xr').slice(0, 3),
+  gameplay: projectsIn('gameplay').slice(0, 3),
+  tools: projectsIn('tools').slice(0, 3),
+  creative: [creativeLead, shinobiTrailer, creativeSecond],
 };
 
 /** Phones: every category is a direct way into the full list, with its size up front. */
@@ -73,6 +67,12 @@ const browseRows = categoryIds.map((id) => ({
 
 const totalProjects = allProjects().length;
 
+/** Follows the open tab: the whole list, or that category with its size. */
+function viewAll(tab: TabValue) {
+  if (tab === 'all') return { href: '/projects', count: totalProjects, subject: 'projects' };
+  return { href: `/projects?category=${tab}`, count: projectsIn(tab).length, subject: `${categories[tab].label} projects` };
+}
+
 interface PortfolioHomeProps {
   shinobiVideoStatsText?: string | null;
 }
@@ -87,6 +87,7 @@ export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomePr
     project === shinobiTrailer && views ? { ...project, tags: [project.tags[0], views] } : project
   );
   const label = activeLens === 'all' ? 'Selected' : categories[activeLens].label;
+  const more = viewAll(activeLens);
 
   return (
     <main className={styles.page}>
@@ -98,20 +99,15 @@ export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomePr
           <p className={styles.heroRole}>
             <span>Simulation · XR</span> <span className={styles.roleDivider}>· </span><span>Gameplay Systems</span>
           </p>
-          <p className={styles.heroLine}>I build VR prototypes, evidence-review tools and gameplay systems.</p>
-          <div className={styles.heroActions}>
-            <a href="/resume.pdf" target="_blank" rel="noreferrer" className={`${ui.buttonPrimary} ${ui.buttonIconTurn}`}>
-              <FileText aria-hidden="true" size={18} strokeWidth={1.8} />
-              View Resume
-            </a>
-            <ContactAction className={`${ui.buttonSecondary} ${ui.buttonIconTurn}`}>
-              <Send aria-hidden="true" size={17} strokeWidth={1.8} />
-              Contact Me
-            </ContactAction>
-          </div>
+          <p className={styles.heroLine}>I build VR prototypes and gameplay systems in Unity, Unreal and Rust.</p>
+        </div>
+        <div className={styles.heroActions}>
+          <a href="/resume.pdf" target="_blank" rel="noreferrer" className={ui.buttonPrimary}>
+            View Resume
+          </a>
+          <ContactAction className={ui.buttonSecondary}>Contact Me</ContactAction>
         </div>
         <div className={styles.heroPortrait}>
-          <span className={styles.heroSlashOrange} aria-hidden="true" />
           <Image
             src="/images/georgi-hero-portrait.webp"
             alt="Georgi Tsvetanski"
@@ -128,6 +124,13 @@ export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomePr
 
       <div className={styles.tabBar}>
         <CategoryTabs value={activeLens} onChange={setActiveLens} controls="project-panel" />
+        <Link href={more.href} className={styles.viewAll}>
+          <span>
+            See all {more.count}
+            <span className="sr-only"> {more.subject}</span>
+          </span>
+          <ArrowRight aria-hidden="true" size={18} strokeWidth={1.6} />
+        </Link>
       </div>
 
       <section id="project-panel" className={styles.panel} aria-label={`${label} projects`}>
@@ -136,14 +139,11 @@ export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomePr
             <ProjectCard
               key={project.title}
               project={project}
-              variant={index === 0 ? 'featured' : 'compact'}
+              variant={index === 0 ? 'lead' : 'side'}
               priority={index === 0}
             />
           ))}
         </div>
-        <Link href={viewAll[activeLens].href} className={styles.viewAll}>
-          {viewAll[activeLens].label} <ArrowRight aria-hidden="true" size={18} strokeWidth={1.6} />
-        </Link>
       </section>
 
       <nav className={styles.browse} aria-labelledby="browse-heading">
