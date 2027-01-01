@@ -61,7 +61,7 @@ export default function TheSignalPage() {
             src="/media/the-signal"
             poster="/media/the-signal-poster"
             title="The Signal team walkthrough"
-            triggerLabel="Watch walkthrough · 3:16"
+            triggerLabel="Watch walkthrough · 2:41"
             captions="/captions/the-signal.vtt"
             className="aspect-video h-auto w-full object-cover"
             roundedClassName="rounded-none"
