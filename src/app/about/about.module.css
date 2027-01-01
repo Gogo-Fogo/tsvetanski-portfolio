@@ -108,6 +108,56 @@
   color: var(--brand-orange-text);
 }
 
+.degreeList {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.degreeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.degreeHead {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.skillList {
+  display: flex;
+  flex: 1 1 17rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skillChip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--foreground) 86%, transparent);
+}
+
+@media (max-width: 640px) {
+  .skillList {
+    justify-content: flex-start;
+  }
+}
+
 .bio a {
   text-decoration: underline;
   text-underline-offset: 0.15em;

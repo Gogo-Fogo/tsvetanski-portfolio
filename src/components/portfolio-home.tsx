@@ -22,6 +22,7 @@ import CategoryTabs, { type TabValue } from '@/components/ui/category-tabs';
 import ProjectCard, { type ProjectCardData } from '@/components/ui/project-card';
 import ui from '@/components/ui/ui.module.css';
 import { categories, categoryIds, type Category } from '@/content/categories';
+import { education } from '@/content/education';
 import { allProjects, projectsIn } from '@/content/project-helpers';
 import { shinobiFilms } from '@/content/portfolio-videos';
 import { projects } from '@/content/projects';
@@ -195,6 +196,16 @@ export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomePr
           Search projects and pages
         </button>
       </nav>
+
+      <Link href="/about#skills" className={styles.eduStrip}>
+        <span className={styles.eduLabel}>Education &amp; skills</span>
+        <span className={styles.eduDegrees}>
+          {education.map((entry) => entry.short).join(' · ')}
+        </span>
+        <span className={styles.eduCue}>
+          Skills map <ArrowRight aria-hidden="true" size={16} strokeWidth={1.6} />
+        </span>
+      </Link>
     </main>
   );
 }

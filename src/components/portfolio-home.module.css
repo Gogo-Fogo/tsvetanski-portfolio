@@ -338,6 +338,74 @@
 }
 
 
+/* Quiet pointer from the projects to the education and skills section on About. */
+
+.eduStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  width: 100%;
+  max-width: var(--shell-max);
+  min-height: 2.75rem;
+  margin: 0 auto;
+  padding: 0.75rem var(--gutter);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.eduLabel {
+  flex: none;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--foreground) 72%, transparent);
+}
+
+.eduDegrees {
+  flex: 1 1 20rem;
+  color: var(--foreground);
+}
+
+.eduCue {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 550;
+  color: var(--brand-orange-text);
+  transition: gap 0.2s ease, filter 0.2s ease;
+}
+
+.eduStrip:hover .eduCue,
+.eduStrip:focus-visible .eduCue {
+  gap: 0.6rem;
+  filter: brightness(1.12);
+}
+
+.eduStrip:hover,
+.eduStrip:focus-visible {
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+
+.eduStrip:focus-visible {
+  outline: 2px solid var(--ui-strong);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eduCue {
+    transition: none;
+  }
+
+  .eduStrip:hover .eduCue,
+  .eduStrip:focus-visible .eduCue {
+    gap: 0.35rem;
+  }
+}
+
 /* Phones link directly to categories below the three selected projects. */
 
 .phoneHeading,
