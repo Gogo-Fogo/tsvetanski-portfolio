@@ -51,13 +51,13 @@ export default function LizardWizardPage() {
           <LightboxLocalVideo
             src="/media/lizard-wizard"
             poster="/media/lizard-wizard-poster"
-            title="Lizard Wizard capstone gameplay"
-            triggerLabel="Play capstone gameplay"
+            title="Lizard Wizard gameplay trailer"
+            triggerLabel="Play trailer"
             className="aspect-video h-auto w-full object-cover"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="Playable alpha footage showing dune sliding and aerial tricks."
+        heroCaption="Dune surfing, a spider chase and the dragon fight in our Unity capstone."
         glance={glance}
       />
 

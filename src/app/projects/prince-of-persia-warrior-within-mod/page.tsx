@@ -24,7 +24,7 @@ export const metadata = projectMetadata(
 const glance = [
   { label: 'My role', value: 'Solo design, C# gameplay code, art integration and audio' },
   { label: 'Built with', value: 'Godot 4.5.1, .NET 9 and Harmony' },
-  { label: 'Captured on', value: 'Slay the Spire 2 v0.107.1' },
+  { label: 'Mod target', value: 'Slay the Spire 2' },
   { label: 'Build', value: 'Playable character with a separate escape encounter' },
 ] as const;
 
@@ -40,7 +40,7 @@ const imageBase = '/images/projects/prince-of-persia-warrior-within-mod';
 const currentGameplayVideo = {
   src: '/media/prince',
   poster: '/media/prince-before',
-  title: 'Two-turn combat rewind in Slay the Spire 2',
+  title: 'Prince of Persia gameplay trailer — combat, rewind and the Dahaka escape',
 };
 
 const evidencePages: DocPage[] = [
@@ -99,12 +99,12 @@ export default function PrinceOfPersiaModPage() {
             src={currentGameplayVideo.src}
             poster={currentGameplayVideo.poster}
             title={currentGameplayVideo.title}
-            triggerLabel="Play the rewind"
+            triggerLabel="Play trailer"
             className="aspect-video h-auto w-full object-contain"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="Rewinding two turns removes three summons and restores the Prince from 46 to 75 HP."
+        heroCaption="Watch the Prince rewind two turns, then escape the Dahaka. The chase footage comes from an earlier build."
         glance={glance}
       />
 

@@ -102,32 +102,67 @@
   display: none;
 }
 
-.viewAll {
+.viewAllSlot {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 2.75rem;
-  padding-left: 1rem;
+  padding-left: 0.85rem;
   border-block: 1px solid var(--border);
-  font-size: 0.95rem;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.2rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--brand-orange) 52%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand-orange) 11%, var(--surface));
+  font-size: 0.9rem;
+  font-weight: 550;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--foreground) 84%, transparent);
-  transition: color 0.2s ease;
+  color: var(--foreground);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-orange) 35%, transparent);
+  animation: seeAllBreathe 3.2s ease-in-out infinite;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .viewAll svg {
+  color: var(--brand-orange-text);
   transition: transform 0.2s ease;
 }
 
 .viewAll:hover,
 .viewAll:focus-visible {
-  color: var(--brand-orange-text);
+  animation: none;
+  border-color: var(--brand-orange);
+  background: color-mix(in srgb, var(--brand-orange) 18%, var(--surface));
+  color: var(--foreground);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--brand-orange) 26%, transparent);
+}
+
+.viewAll:focus-visible {
+  outline: 2px solid var(--ui-strong);
+  outline-offset: 2px;
 }
 
 .viewAll:hover svg,
 .viewAll:focus-visible svg {
   transform: translateX(0.2rem);
+}
+
+@keyframes seeAllBreathe {
+  0%,
+  100% {
+    border-color: color-mix(in srgb, var(--brand-orange) 46%, var(--border));
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-orange) 0%, transparent);
+  }
+
+  50% {
+    border-color: color-mix(in srgb, var(--brand-orange) 84%, var(--border));
+    box-shadow: 0 0 16px color-mix(in srgb, var(--brand-orange) 28%, transparent);
+  }
 }
 
 /* Project cards */
@@ -235,7 +270,7 @@
   }
 
   .viewAll {
-    padding-left: 0.5rem;
+    padding: 0.3rem 0.72rem;
     font-size: 0.84rem;
   }
 
@@ -275,7 +310,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid {
+  .grid,
+  .viewAll {
     animation: none;
   }
 
