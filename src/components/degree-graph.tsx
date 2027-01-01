@@ -2193,11 +2193,11 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
               ? "text-sky-300 hover:text-sky-200"
               : "text-[var(--muted)] hover:text-[var(--foreground)]"
           }`}
-          title={expandAllBranches ? "Switch to default view" : "Expand all branches"}
-          aria-label={expandAllBranches ? "Show default degree view" : "Show all degrees and skills"}
+          title={expandAllBranches ? "Show only the four degree circles" : "Show all degrees and skills"}
+          aria-label={expandAllBranches ? "Show only the four degree circles" : "Show all degrees and skills"}
           aria-pressed={expandAllBranches}
         >
-          {expandAllBranches ? "DEFAULT" : "SHOW ALL"}
+          {expandAllBranches ? "DEGREES ONLY" : "SHOW ALL"}
         </button>
         {layoutEditorAccessEnabled && (
           <button
@@ -2554,39 +2554,25 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
         })}
         </g>
       </svg>
-      <div
-        className="absolute inset-x-3 bottom-3 z-20 min-h-[148px] rounded-xl border border-[var(--border)] bg-[var(--background)]/96 p-4 shadow-[var(--shadow)] backdrop-blur sm:hidden"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {selectedNode ? (
-          <>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-              {selectedNode.group === "sub" ? "Selected skill" : "Selected degree"}
-            </p>
-            <h3 className="mt-1.5 text-lg font-semibold leading-tight text-[var(--foreground)]">
-              {selectedNode.label}
-            </h3>
-            {selectedNode.description && (
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                {selectedNode.description}
-              </p>
-            )}
-          </>
-        ) : (
-          <>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-              Education map
-            </p>
-            <h3 className="mt-1.5 text-lg font-semibold text-[var(--foreground)]">
-              Tap any circle to inspect it
-            </h3>
+      {selectedNode && (
+        <div
+          className="absolute inset-x-3 bottom-3 z-20 rounded-xl border border-[var(--border)] bg-[var(--background)]/96 p-4 shadow-[var(--shadow)] backdrop-blur sm:hidden"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
+            {selectedNode.group === "sub" ? "Selected skill" : "Selected degree"}
+          </p>
+          <h3 className="mt-1.5 text-lg font-semibold leading-tight text-[var(--foreground)]">
+            {selectedNode.label}
+          </h3>
+          {selectedNode.description && (
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-              Degree circles open their connected skills. Tap a skill circle to read what it represents.
+              {selectedNode.description}
             </p>
-          </>
-        )}
-      </div>
+          )}
+        </div>
+      )}
       {isDesktop && (
         <GraphTooltip
           x={mousePos.x}
@@ -2601,30 +2587,3 @@ export default function DegreeGraph({ variant = "card", className }: DegreeGraph
 }
 
 
-
-
-
-
-export function DegreeSkills() {
-  return (
-    <details className="mb-4">
-      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 underline underline-offset-4">
-        Skills by degree
-      </summary>
-      <dl className="grid gap-4 py-3 sm:grid-cols-2">
-        {nodesData.filter((degree) => degree.group !== "sub").map((degree) => (
-          <div key={degree.id}>
-            <dt className="font-semibold">{degree.label}</dt>
-            <dd>
-              <ul className="mt-1 list-disc pl-5 text-sm">
-                {nodesData.filter((skill) => skill.parentId === degree.id).map((skill) => (
-                  <li key={skill.id}>{skill.label}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </details>
-  );
-}

@@ -1,8 +1,9 @@
 import { ArrowRight, FileText } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import DegreeGraph, { DegreeSkills } from '@/components/degree-graph';
+import DegreeGraph from '@/components/degree-graph';
 import ui from '@/components/ui/ui.module.css';
+import { education } from '@/content/education';
 import { pageMetadata } from '@/content/project-helpers';
 import { writingPath, writingTitle } from '@/content/usg-writing';
 import styles from './about.module.css';
@@ -42,29 +43,6 @@ const experience = [
     period: 'Mar 2025 – Aug 2025',
     detail: 'Testing, balance and capture.',
     href: null,
-  },
-] as const;
-
-const education = [
-  {
-    school: 'University of Baltimore',
-    degree: "Bachelor's, Simulation and Game Design (design, coding and development track)",
-    period: '2025 – present',
-  },
-  {
-    school: 'University of Baltimore',
-    degree: 'M.S., Interaction Design and Information Architecture',
-    period: 'Accelerated program',
-  },
-  {
-    school: 'University of Maryland, College Park',
-    degree: "Bachelor's, Digital Media and Communication",
-    period: 'Completed in 2024',
-  },
-  {
-    school: 'Montgomery College',
-    degree: "Associate's, Digital Animation",
-    period: 'Completed in 2023',
   },
 ] as const;
 
@@ -131,33 +109,33 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className={styles.section} aria-labelledby="education-title">
-        <h2 id="education-title" className={styles.sectionTitle}>
-          Education
+      <section id="skills" className={styles.section} aria-labelledby="skills-title">
+        <h2 id="skills-title" className={styles.sectionTitle}>
+          Education &amp; skills
         </h2>
-        <ul className={styles.list}>
+        <p className={styles.sectionLede}>
+          Four degrees, and the skills each one covered.
+        </p>
+        <ul className={styles.degreeList}>
           {education.map((item) => (
-            <li key={item.degree} className={styles.row}>
-              <div>
+            <li key={item.degree} className={styles.degreeRow}>
+              <div className={styles.degreeHead}>
                 <h3 className={styles.rowTitle}>{item.degree}</h3>
                 <p className={styles.rowMeta}>
                   {item.school} · {item.period}
                 </p>
               </div>
+              <ul className={styles.skillList} aria-label={`Skills from ${item.short}`}>
+                {item.skills.map((skill) => (
+                  <li key={skill} className={styles.skillChip}>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className={styles.section} aria-labelledby="skills-title">
-        <h2 id="skills-title" className={styles.sectionTitle}>
-          Skills map
-        </h2>
-        <p className={styles.sectionLede}>
-          Select a degree to explore its skills, or open the text list.
-        </p>
-        <DegreeSkills />
-        <DegreeGraph className="mx-auto h-[560px] w-full max-w-3xl sm:h-[500px] lg:h-[540px]" />
+        <DegreeGraph className="mx-auto mt-8 h-[560px] w-full max-w-3xl sm:h-[500px] lg:h-[540px]" />
       </section>
       <section className={styles.section} aria-labelledby="writing-title">
         <h2 id="writing-title" className={styles.sectionTitle}>Writing</h2>
