@@ -17,6 +17,7 @@ const PAGES = [
   { name: "creative", path: "/creative", viewports: ["desktop", "mobile"] },
   { name: "animation", path: "/animation", viewports: ["desktop", "tablet", "mobile"] },
   { name: "cpse", path: "/cpse", viewports: ["desktop", "mobile"] },
+  { name: "verify", path: "/verify", viewports: ["desktop", "tablet", "mobile"] },
   { name: "writing", path: "/writing", viewports: ["desktop", "tablet", "mobile"] },
   { name: "writing-testudo", path: "/writing/testudo-joins-usg", viewports: ["desktop", "tablet", "mobile"] },
   { name: "writing-eclipse", path: "/writing/the-hidden-danger-of-taking-photos-during-a-solar-eclipse", viewports: ["desktop", "tablet", "mobile"] },
@@ -36,7 +37,7 @@ const PAGES = [
 ];
 
 const END_OF_PAGE = [
-  { name: "home", path: "/", viewports: ["mobile"] },
+  { name: "home", path: "/", viewports: ["desktop", "mobile"] },
   { name: "mumosa", path: "/projects/mumosa-crisis-response-vr", viewports: ["desktop", "mobile"] },
 ];
 

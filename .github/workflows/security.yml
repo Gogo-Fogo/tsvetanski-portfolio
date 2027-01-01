@@ -1,0 +1,52 @@
+name: Security
+
+# A failed run makes GitHub email the owner. To test that, run this workflow by hand with
+# "Send a test alert" ticked.
+on:
+  pull_request:
+  schedule:
+    - cron: "17 12 * * *" # every morning, US Eastern
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Send a test alert
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  repo:
+    name: Files and dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/check-public-files.mjs
+      - run: npm audit --audit-level=high
+        if: always()
+
+  live:
+    name: Live site and domain
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/security-watch.mjs
+      - name: Test alert
+        if: inputs.test_alert
+        run: |
+          echo "::error::This is only a test. Your security alerts are working."
+          exit 1

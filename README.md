@@ -70,6 +70,15 @@ browsers, plus `web-interaction-review`, written for this site. See
 [.agents/skills/README.md](.agents/skills/README.md) for what each skill does and why others
 were left out.
 
+## Security
+
+- `next.config.ts` sets the security headers for every page.
+- `scripts/check-public-files.mjs` blocks image metadata, secrets and hidden characters on every
+  pull request.
+- `scripts/security-watch.mjs` checks the live site, DNS and lookalike domains every morning. A
+  failed run makes GitHub email the owner.
+- To report a problem, see [security.txt](public/.well-known/security.txt).
+
 ## Verifying UI changes
 
 ```bash
