@@ -51,13 +51,13 @@ export default function LizardWizardPage() {
           <LightboxLocalVideo
             src="/media/lizard-wizard"
             poster="/media/lizard-wizard-poster"
-            title="Lizard Wizard gameplay and predator sensing AI overview"
-            triggerLabel="Play Lizard Wizard overview"
+            title="Lizard Wizard capstone gameplay"
+            triggerLabel="Play capstone gameplay"
             className="aspect-video h-auto w-full object-cover"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="Slide across the dunes to deliver water before your hat runs dry. The spider sequence shows an earlier sensing prototype."
+        heroCaption="Playable alpha footage showing dune sliding and aerial tricks."
         glance={glance}
       />
 

@@ -226,12 +226,12 @@ export const projects: Record<ProjectSlug, Project> = {
     href: '/projects/lizard-wizard',
     title: 'Lizard Wizard',
     summary: 'Surf down dunes and deliver water before your hat runs dry.',
-    tags: ['Unity 6', 'Puzzle-platformer'],
+    tags: ['Unity 6', 'Senior capstone'],
     categories: ['gameplay'],
     primaryCategory: 'gameplay',
     status: 'Playable',
     role: 'Startup flow, dragon encounter, movement polish and production setup',
-    card: card('lizard-wizard', 'The lizard wizard approaches a beetle in the desert'),
+    card: card('lizard-wizard', 'The lizard wizard slides across the sand near a desert creature'),
     searchTerms: ['lizard wizard', 'capstone', 'startup screens', 'main menu', 'desert', 'platformer', 'dragon', 'movement', 'camera', 'spider', 'enemy AI'],
   },
   'shonen-showdown': {
@@ -257,10 +257,9 @@ export const projects: Record<ProjectSlug, Project> = {
     primaryCategory: 'gameplay',
     status: 'Playable',
     role: 'Solo designer and gameplay engineer; also integration, assets, audio and presentation',
-    card: card('prince-of-persia-warrior-within-mod', 'Prince of Persia mod character select screen in Slay the Spire 2'),
+    card: card('prince-of-persia-warrior-within-mod', 'The Prince faces the Fabricator and three summons in Slay the Spire 2', '12% 50%'),
     home: {
-      still: homeStill('prince-of-persia-warrior-within-mod', 'The Prince facing the Dahaka in the Slay the Spire 2 mod', '0% 30%'),
-      clip: '/media/clip-prince',
+      still: homeStill('prince-of-persia-warrior-within-mod', 'The Prince with both blades drawn, facing right during combat', '50% 38%'),
     },
     searchTerms: ['prince of persia', 'warrior within', 'slay the spire 2', 'mod', 'godot', 'harmony', 'dahaka', 'rewind', 'combat', 'checkpoint', 'card game'],
   },
@@ -578,7 +577,7 @@ export const allOrder: readonly ProjectSlug[] = [
  */
 export const categoryLeads: Record<CategoryId, readonly ProjectSlug[]> = {
   xr: ['patapon-vr-the-first-beat', 'birdwatching', 'mumosa-crisis-response-vr'],
-  gameplay: ['shinobi-story', 'shinobi-story-2', 'prince-of-persia-warrior-within-mod'],
+  gameplay: ['lizard-wizard', 'shinobi-story-2', 'prince-of-persia-warrior-within-mod', 'shinobi-story'],
   tools: ['tur-workout-tracker', 'horror-vn-kit', 'ami-research-companion'],
   creative: ['cpse', 'figuresmith'],
 };
