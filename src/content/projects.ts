@@ -184,6 +184,7 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'In development',
     role: 'Solo designer, programmer and 3D pipeline lead',
     card: card('patapon-vr-the-first-beat', 'Masked Uberhero behind the four sacred drums on the Divine Chariot in the rain'),
+    home: { clip: '/media/clip-patapon' },
     searchTerms: ['patapon', 'rhythm', 'strategy', 'gdd', 'vr', 'rust', 'bevy', 'openxr', 'blender', 'fan game'],
   },
   'shinobi-story': {
@@ -533,11 +534,11 @@ export const projects: Record<ProjectSlug, Project> = {
 };
 
 /**
- * Order of the full list, strongest first. Shipped and delivered work leads; then how well a project
- * fits simulation, XR and gameplay jobs, how much of it Georgi made, and how much its page proves.
- * The first three are the homepage's "Selected work".
+ * The first three projects appear in Selected work on the homepage. Patapon VR is the featured
+ * project, followed by work ranked by release status, role, evidence and relevance.
  */
 export const allOrder: readonly ProjectSlug[] = [
+  'patapon-vr-the-first-beat',
   'mumosa-crisis-response-vr',
   'shinobi-story',
   'birdwatching',
@@ -568,7 +569,6 @@ export const allOrder: readonly ProjectSlug[] = [
   'gogos-ports',
   'legion-go-console-dock',
   'bg3-toolkit-modding',
-  'patapon-vr-the-first-beat',
   'the-last-paycheck',
 ];
 
@@ -577,7 +577,7 @@ export const allOrder: readonly ProjectSlug[] = [
  * of the category follows in `allOrder`.
  */
 export const categoryLeads: Record<CategoryId, readonly ProjectSlug[]> = {
-  xr: ['birdwatching', 'mumosa-crisis-response-vr', 'shift-culture-vr'],
+  xr: ['patapon-vr-the-first-beat', 'birdwatching', 'mumosa-crisis-response-vr'],
   gameplay: ['shinobi-story', 'shinobi-story-2', 'prince-of-persia-warrior-within-mod'],
   tools: ['tur-workout-tracker', 'horror-vn-kit', 'ami-research-companion'],
   creative: ['cpse', 'figuresmith'],
