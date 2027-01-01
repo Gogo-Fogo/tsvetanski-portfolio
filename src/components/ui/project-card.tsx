@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import HoverClip from './hover-clip';
 import styles from './ui.module.css';
 
 export interface ProjectCardData {
@@ -9,22 +10,25 @@ export interface ProjectCardData {
   summary: string;
   tags: readonly string[];
   card: { src: string; alt: string; position?: string };
+  home?: { still?: { src: string; alt: string; position?: string }; clip?: string };
 }
 
 interface ProjectCardProps {
   project: ProjectCardData;
   /**
-   * featured / compact: text over the image (homepage grid).
-   * grid: image on top, text below (lists of many projects).
+   * lead: large picture with the text below it (first homepage card).
+   * side: picture with the text beside it (the two smaller homepage cards).
+   * grid: picture on top, text below (lists of many projects).
+   * Text never covers the picture, so visitors see the work itself.
    */
-  variant?: 'featured' | 'compact' | 'grid';
+  variant?: 'lead' | 'side' | 'grid';
   headingLevel?: 'h2' | 'h3';
   priority?: boolean;
   compactRelated?: boolean;
   sizes?: string;
 }
 
-/** The whole card is one link: title, one sentence, at most two tags, an arrow cue. */
+/** The whole card is one link: title, one sentence, at most two tags. */
 export default function ProjectCard({
   project,
   variant = 'grid',
@@ -33,29 +37,33 @@ export default function ProjectCard({
   compactRelated = false,
   sizes,
 }: ProjectCardProps) {
-  const className = variant === 'featured' ? styles.cardFeatured : variant === 'compact' ? styles.cardCompact : styles.cardGrid;
+  const className = variant === 'lead' ? styles.cardLead : variant === 'side' ? styles.cardSide : styles.cardGrid;
+  const onHome = variant !== 'grid';
+  const still = (onHome && project.home?.still) || project.card;
+  const clip = onHome ? project.home?.clip : undefined;
   const external = project.href.startsWith('https://');
   const CardLink = external ? 'a' : Link;
   const defaultSizes =
-    variant === 'featured'
+    variant === 'lead'
       ? '(min-width: 900px) 62vw, 92vw'
-      : variant === 'compact'
-        ? '(min-width: 900px) 32vw, 92vw'
+      : variant === 'side'
+        ? '(min-width: 900px) 20vw, 40vw'
         : '(min-width: 1100px) 30vw, (min-width: 640px) 46vw, 92vw';
 
   return (
     <CardLink href={project.href} className={compactRelated ? `${className} ${styles.related}` : className}>
       <span className={styles.cardMedia}>
         <Image
-          src={project.card.src}
-          alt={project.card.alt}
+          src={still.src}
+          alt={still.alt}
           fill
           sizes={sizes ?? defaultSizes}
           className={styles.cardImage}
-          style={project.card.position ? { objectPosition: project.card.position } : undefined}
+          style={still.position ? { objectPosition: still.position } : undefined}
           preload={priority}
           unoptimized
         />
+        {clip && <HoverClip src={clip} position={still.position} />}
       </span>
       <span className={styles.cardCopy}>
         <Heading className={styles.cardTitle}>
@@ -76,7 +84,7 @@ export default function ProjectCard({
           ))}
         </span>
       </span>
-      {!external && (
+      {!external && !onHome && (
         <span className={styles.cardArrow} aria-hidden="true">
           <ArrowRight size={18} strokeWidth={1.8} />
         </span>

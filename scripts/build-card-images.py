@@ -1,6 +1,8 @@
 """Build web-sized project card images for the registry (src/content/projects.ts).
 
 Each card is a 16:10 JPEG, at most 1200 px wide, written to public/images/cards/<slug>.jpg.
+Homepage cards that need a wider or sharper picture also get public/images/cards/home/<slug>.jpg,
+which keeps the source's own shape (see HOME).
 Sources are real captures in public/ or art-source/, or the project's YouTube thumbnail.
 `focus` is the crop centre as fractions of width and height; tune it when a crop cuts
 off the subject.
@@ -24,13 +26,13 @@ MAX_WIDTH = 1200
 
 # slug: (source, (focus_x, focus_y))
 CARDS: dict[str, tuple[str, tuple[float, float]]] = {
-    "mumosa-crisis-response-vr": ("art-source/cards/mumosa-home-card.jpg", (0.5, 0.5)),
-    "birdwatching": ("art-source/cards/birdwatching-forest-hero.jpg", (0.5, 0.5)),
+    "mumosa-crisis-response-vr": ("art-source/cards/mumosa-evidence-panel.png", (1.0, 0.5)),
+    "birdwatching": ("art-source/cards/birdwatching-blue-jay-photo.png", (0.7, 0.5)),
     "shift-culture-vr": ("images/B360_bike_simulator.png", (0.5, 0.55)),
     "vr-drift-simulator": ("images/DriftImmersive_Banner.png", (0.5, 0.5)),
     "neighbours-from-hell-vr": ("images/projects/neighbours-from-hell-vr/side-by-side.jpg", (0.5, 0.5)),
     "patapon-vr-the-first-beat": ("images/projects/patapon-vr/chariot-lightning.webp", (0.5, 0.5)),
-    "shinobi-story": ("art-source/cards/ShinobiStoryHeroClean.png", (0.5, 0.45)),
+    "shinobi-story": ("art-source/cards/shinobi-story-snake-boss.jpg", (0.5, 0.5)),
     "shinobi-story-2": ("images/projects/shinobi-story-2/rust-shadow-clones.jpg", (0.5, 0.5)),
     "lizard-wizard": ("https://i.ytimg.com/vi/mwi88rrtq5g/maxresdefault.jpg", (0.5, 0.5)),
     "shonen-showdown": ("art-source/cards/duel-fp-01.png", (0.5, 0.5)),
@@ -54,12 +56,28 @@ CARDS: dict[str, tuple[str, tuple[float, float]]] = {
     # Placeholder: a pipeline diagram until a real capture of the chat page exists.
     "protocol-failsafe": ("art-source/cards/protocol-failsafe-pipeline-diagram.png", (0.5, 0.5)),
     "feh-barracks-manager": ("images/projects/feh-barracks/feh-hero-library.png", (0.5, 0.3)),
-    "tur-workout-tracker": ("art-source/cards/tur-banner.jpg", (0.5, 0.5)),
+    "tur-workout-tracker": ("art-source/cards/tur-set-logging-wide.png", (0.5, 0.5)),
     "comfyui-production-pipeline": ("images/projects/comfyui-production-pipeline/prince-birefnet-cutout.png", (0.5, 0.5)),
     "horror-vn-kit": ("images/projects/horror-vn-kit/branching-choices.png", (0.5, 0.5)),
     "legion-go-console-dock": ("images/projects/legion-go-console-dock/dock-exploded-render.jpg", (0.5, 0.5)),
     "figuresmith": ("https://img.youtube.com/vi/rR83laKg7MM/hqdefault.jpg", (0.5, 0.5)),
     "cpse": ("https://img.youtube.com/vi/YP9sqDBSWdo/maxresdefault.jpg", (0.5, 0.5)),
+}
+
+# Homepage pictures: whole frames, so a card's hover clip lines up with its still.
+HOME_WIDTH = 1600
+HOME_HEIGHT = 900
+HOME: dict[str, str] = {
+    "mumosa-crisis-response-vr": "art-source/cards/mumosa-evidence-panel.png",
+    "birdwatching": "art-source/cards/birdwatching-blue-jay-photo.png",
+    "shinobi-story-2": "images/projects/shinobi-story-2/rust-shadow-clones.jpg",
+    "shinobi-story": "art-source/cards/shinobi-story-snake-boss.jpg",
+    "prince-of-persia-warrior-within-mod": "art-source/cards/prince-dahaka-fight.jpg",
+    "tur-workout-tracker": "art-source/cards/tur-set-logging-wide.png",
+    "horror-vn-kit": "art-source/cards/horror-vn-choices.png",
+    "shinobi-trailer": "art-source/cards/shinobi-trailer-village.jpg",
+    "cpse": "art-source/cards/cpse-robot-workshop.jpg",
+    "figuresmith": "art-source/cards/figuresmith-painted-figure.jpg",
 }
 
 
@@ -90,9 +108,6 @@ def build_card(slug: str, source: str, focus: tuple[float, float]) -> Image.Imag
     if slug == "shinobi-story-2":
         # Close in on the runner, so the homepage text sits on the dark ground and not on the sky.
         image = image.crop((230, 150, 1430, 900))
-    if slug == "tur-workout-tracker":
-        # Isolate the aurochs mark so the banner's lettering stays out of the card.
-        image = image.crop((68, 270, 444, 505))
     card = crop_to_ratio(image, focus)
     if card.width > MAX_WIDTH:
         card = card.resize((MAX_WIDTH, round(MAX_WIDTH / RATIO)), Image.LANCZOS)
@@ -108,6 +123,15 @@ def main() -> None:
         path = directory / f"{slug}.jpg"
         card.save(path, "JPEG", quality=82, optimize=True, progressive=True)
         print(f"{slug}: {card.width}x{card.height}, {path.stat().st_size // 1024} KB")
+    (OUT / "home").mkdir(exist_ok=True)
+    for slug, source in HOME.items():
+        image = load(source)
+        # The shorter side decides, so an extra-wide backdrop doesn't cost sharpness.
+        scale = max(HOME_WIDTH / image.width, HOME_HEIGHT / image.height)
+        if scale < 1:
+            image = image.resize((round(image.width * scale), round(image.height * scale)), Image.LANCZOS)
+        image.save(OUT / "home" / f"{slug}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+        print(f"home/{slug}: {image.width}x{image.height}")
 
 
 if __name__ == "__main__":

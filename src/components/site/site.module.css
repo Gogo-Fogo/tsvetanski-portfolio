@@ -162,40 +162,6 @@
   gap: 0.5rem;
 }
 
-.searchButton {
-  display: none;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0 0.6rem 0 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: var(--text-sm);
-  color: color-mix(in srgb, var(--foreground) 74%, transparent);
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.searchButton kbd {
-  padding: 0.1rem 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-
-.searchButton:hover,
-.searchButton:focus-visible {
-  border-color: var(--ui-strong);
-  color: var(--foreground);
-}
-
-@media (min-width: 768px) {
-  .searchButton {
-    display: inline-flex;
-  }
-}
-
 .iconButton {
   display: inline-grid;
   place-items: center;
@@ -214,6 +180,13 @@
 
 .iconButton svg {
   grid-area: 1 / 1;
+}
+
+/* Phones reach search from the homepage list and the projects page. */
+@media (max-width: 767px) {
+  .searchButton {
+    display: none;
+  }
 }
 
 /* Show the icon for the theme the button switches to. */

@@ -2,41 +2,40 @@
 
 /* ---------- Project cards ---------- */
 
-.cardFeatured,
-.cardCompact,
 .cardGrid {
   position: relative;
   isolation: isolate;
   display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--ui-strong) 30%, var(--border));
   border-radius: var(--radius-md);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  background: var(--surface);
+  color: var(--foreground);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.cardFeatured:hover,
-.cardFeatured:focus-visible,
-.cardCompact:hover,
-.cardCompact:focus-visible,
 .cardGrid:hover,
 .cardGrid:focus-visible {
   border-color: var(--brand-orange);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-orange) 35%, transparent), 0 18px 50px rgba(0, 0, 0, 0.25);
 }
 
-.cardFeatured:focus-visible,
-.cardCompact:focus-visible,
-.cardGrid:focus-visible {
+.cardGrid:focus-visible,
+.cardLead:focus-visible,
+.cardSide:focus-visible {
   outline: 2px solid var(--ui-strong);
   outline-offset: 3px;
 }
 
 .cardMedia {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
+  position: relative;
   overflow: hidden;
-  background: #070c13;
+  background: var(--surface);
+}
+
+.cardGrid .cardMedia {
+  aspect-ratio: 16 / 10;
 }
 
 .cardImage {
@@ -44,84 +43,85 @@
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.cardFeatured:hover .cardImage,
-.cardFeatured:focus-visible .cardImage,
-.cardCompact:hover .cardImage,
-.cardCompact:focus-visible .cardImage,
 .cardGrid:hover .cardImage,
 .cardGrid:focus-visible .cardImage {
   transform: scale(1.045);
 }
 
-/* Overlay cards (homepage): text sits on a dark gradient in both themes. */
+/* Homepage cards: the picture stays clear, the text sits below or beside it. */
 
-.cardFeatured,
-.cardCompact {
-  align-items: flex-end;
-  min-height: 14rem;
-  background: #070c13;
-  color: #fff;
+.cardLead,
+.cardSide {
+  color: var(--foreground);
+  border-radius: var(--radius-sm);
 }
 
-.cardFeatured::after,
-.cardCompact::after {
+.cardLead {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardSide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.cardLead .cardMedia {
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: var(--radius-sm);
+}
+
+.cardSide .cardMedia {
+  height: 100%;
+  border-radius: var(--radius-sm);
+}
+
+/* The ring is drawn over the picture, so hovering never shifts the layout. */
+.cardLead .cardMedia::after,
+.cardSide .cardMedia::after {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: linear-gradient(to top, rgba(4, 8, 14, 0.94) 0%, rgba(4, 8, 14, 0.62) 40%, rgba(4, 8, 14, 0) 74%);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent);
+  transition: box-shadow 0.2s ease;
+  pointer-events: none;
   content: "";
 }
 
-.cardFeatured .cardCopy,
-.cardCompact .cardCopy {
-  padding: 1.15rem 4.5rem 1.15rem 1.25rem;
+.cardLead:hover .cardMedia::after,
+.cardLead:focus-visible .cardMedia::after,
+.cardSide:hover .cardMedia::after,
+.cardSide:focus-visible .cardMedia::after {
+  box-shadow: inset 0 0 0 2px var(--brand-orange);
 }
 
-.cardFeatured .cardCopy {
-  padding: 1.75rem 5.5rem 1.75rem 2rem;
+.cardLead .cardTitle,
+.cardSide .cardTitle {
+  transition: color 0.2s ease;
 }
 
-.cardFeatured .cardSummary,
-.cardCompact .cardSummary {
-  color: rgba(255, 255, 255, 0.85);
+.cardLead:hover .cardTitle,
+.cardSide:hover .cardTitle {
+  color: var(--brand-orange-text);
 }
 
-.cardFeatured .tag,
-.cardCompact .tag {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(4, 8, 14, 0.45);
-  color: rgba(255, 255, 255, 0.92);
+/* Silent preview over the still. It fades in once frames are ready and out when it ends. */
+.cardClip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
-.cardFeatured .cardArrow,
-.cardCompact .cardArrow {
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #fff;
-}
-
-/* Grid cards (Projects page, related projects): image on top, text below. */
-
-.cardGrid {
-  flex-direction: column;
-  background: var(--surface);
-  color: var(--foreground);
-}
-
-.cardGrid .cardMedia {
-  position: relative;
-  inset: auto;
-  z-index: 0;
-  aspect-ratio: 16 / 10;
-}
-
-.cardGrid .cardCopy {
-  flex: 1;
-  padding: 1rem 3.75rem 1.1rem 1.1rem;
-}
-
-.cardGrid .cardArrow {
-  border-color: var(--border);
-  color: var(--foreground);
+.cardClip[data-playing] {
+  opacity: 1;
 }
 
 /* Shared card text */
@@ -132,6 +132,11 @@
   gap: 0.4rem;
 }
 
+.cardGrid .cardCopy {
+  flex: 1;
+  padding: 1rem 3.75rem 1.1rem 1.1rem;
+}
+
 .cardTitle {
   font-size: clamp(1.15rem, 1.5vw, 1.4rem);
   font-weight: 600;
@@ -139,20 +144,10 @@
   letter-spacing: -0.02em;
 }
 
-.cardFeatured .cardTitle {
-  font-size: clamp(1.75rem, 3vw, 2.8rem);
-  letter-spacing: -0.035em;
-}
-
 .cardSummary {
   font-size: 0.92rem;
   line-height: 1.45;
   color: color-mix(in srgb, var(--foreground) 78%, transparent);
-}
-
-.cardFeatured .cardSummary {
-  max-width: 30rem;
-  font-size: 1.05rem;
 }
 
 .tags {
@@ -171,6 +166,70 @@
   color: color-mix(in srgb, var(--foreground) 82%, transparent);
 }
 
+/* Lead: title and tags share a line, the sentence runs under both. */
+.cardLead .cardCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.2rem 1.25rem;
+  padding-top: 0.75rem;
+}
+
+.cardLead .cardTitle {
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  letter-spacing: -0.03em;
+}
+
+.cardLead .cardSummary {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  font-size: 0.98rem;
+}
+
+.cardLead .tags {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.cardSide .cardCopy {
+  gap: 0.35rem;
+}
+
+.cardSide .cardTitle {
+  font-size: 1.12rem;
+}
+
+.cardSide .cardSummary {
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+/* Homepage tags are plain text. Every tag carries a dot on its left, and the row clips the dot of
+   whichever tag starts a line, so a wrapped tag never begins with a stray dot. */
+.cardLead .tags,
+.cardSide .tags {
+  gap: 0.1rem 0;
+  margin: 0 0 0 -1.1rem;
+  clip-path: inset(0 0 0 1.1rem);
+}
+
+.cardLead .tag,
+.cardSide .tag {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cardLead .tag::before,
+.cardSide .tag::before {
+  display: inline-block;
+  width: 1.1rem;
+  text-align: center;
+  content: "\00B7";
+}
+
 .cardArrow {
   position: absolute;
   right: 1.1rem;
@@ -179,22 +238,12 @@
   place-items: center;
   width: 2.4rem;
   height: 2.4rem;
-  border: 1px solid;
+  border: 1px solid var(--border);
   border-radius: 50%;
+  color: var(--foreground);
   transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
-.cardFeatured .cardArrow {
-  right: 1.75rem;
-  bottom: 1.75rem;
-  width: 2.9rem;
-  height: 2.9rem;
-}
-
-.cardFeatured:hover .cardArrow,
-.cardFeatured:focus-visible .cardArrow,
-.cardCompact:hover .cardArrow,
-.cardCompact:focus-visible .cardArrow,
 .cardGrid:hover .cardArrow,
 .cardGrid:focus-visible .cardArrow {
   border-color: var(--brand-orange);
@@ -202,99 +251,43 @@
   transform: translateX(0.25rem);
 }
 
-.cardFeatured:hover .cardArrow,
-.cardFeatured:focus-visible .cardArrow,
-.cardCompact:hover .cardArrow,
-.cardCompact:focus-visible .cardArrow {
-  color: var(--brand-orange);
+/* Portrait tablets and narrow windows: the smaller two sit side by side under the lead, so their
+   text goes below the picture too. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .cardSide {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .cardSide .cardMedia {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+  }
 }
 
+/* Phones: the lead keeps a full-width picture, the smaller two become rows. */
 @media (max-width: 760px) {
-  .cardFeatured .cardCopy {
-    padding: 1.25rem 4.5rem 1.25rem 1.25rem;
+  .cardLead .cardMedia {
+    flex: none;
+    aspect-ratio: 16 / 9;
   }
 
-  .cardFeatured .cardArrow {
-    right: 1.1rem;
-    bottom: 1.1rem;
-    width: 2.4rem;
-    height: 2.4rem;
-  }
-}
-
-/* Quieter overlay cards: a faint edge, tags as plain text, and the arrow without a ring
-   until the card is hovered or focused. Less to read, same information. */
-
-.cardFeatured,
-.cardCompact {
-  border-color: rgba(255, 255, 255, 0.07);
-}
-
-/* Every tag carries a dot on its left, and the row clips the dot of whichever tag starts a
-   line, so a wrapped tag never begins with a stray dot. */
-.cardFeatured .tags,
-.cardCompact .tags {
-  gap: 0.15rem 0;
-  margin-left: -1.35rem;
-  clip-path: inset(0 0 0 1.35rem);
-}
-
-.cardFeatured .tag,
-.cardCompact .tag {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.cardFeatured .tag::before,
-.cardCompact .tag::before {
-  display: inline-block;
-  width: 1.35rem;
-  text-align: center;
-  content: "\00B7";
-}
-
-.cardFeatured .cardArrow,
-.cardCompact .cardArrow {
-  border-color: transparent;
-}
-
-/* Small cards are short, so the title climbs past the usual gradient. Shade the text side too and
-   leave the right side, where the subject sits, clear. */
-.cardCompact::after {
-  background:
-    linear-gradient(to right, rgba(4, 8, 14, 0.72) 0%, rgba(4, 8, 14, 0.55) 35%, rgba(4, 8, 14, 0) 70%),
-    linear-gradient(to top, rgba(4, 8, 14, 0.94) 0%, rgba(4, 8, 14, 0.62) 40%, rgba(4, 8, 14, 0) 74%);
-}
-
-/* Small tablets: the text wraps to four or five lines across the whole card. */
-@media (min-width: 761px) and (max-width: 1100px) {
-  .cardCompact::after {
-    background: linear-gradient(to top, rgba(4, 8, 14, 0.94) 0%, rgba(4, 8, 14, 0.72) 78%, rgba(4, 8, 14, 0.45) 100%);
-  }
-}
-
-/* Buttons whose icon turns toward the pointer (homepage hero). */
-
-.buttonIconTurn svg {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.buttonIconTurn:hover svg,
-.buttonIconTurn:focus-visible svg {
-  transform: rotate(-12deg) scale(1.08);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .buttonIconTurn svg {
-    transition: none;
+  .cardLead .cardCopy {
+    display: flex;
+    align-items: stretch;
+    gap: 0.25rem;
   }
 
-  .buttonIconTurn:hover svg,
-  .buttonIconTurn:focus-visible svg {
-    transform: none;
+  .cardSide {
+    grid-template-columns: min(9.25rem, 42%) minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .cardSide .cardMedia {
+    min-height: 8rem;
   }
 }
 
@@ -446,86 +439,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cardFeatured,
-  .cardCompact,
   .cardGrid,
   .cardImage,
   .cardArrow,
+  .cardMedia::after,
+  .cardTitle,
   .tab,
   .buttonPrimary,
   .buttonSecondary {
     transition: none;
   }
 
-  .cardFeatured:hover .cardImage,
-  .cardFeatured:focus-visible .cardImage,
-  .cardCompact:hover .cardImage,
-  .cardCompact:focus-visible .cardImage,
   .cardGrid:hover .cardImage,
   .cardGrid:focus-visible .cardImage,
-  .cardFeatured:hover .cardArrow,
-  .cardCompact:hover .cardArrow,
   .cardGrid:hover .cardArrow {
     transform: none;
-  }
-}
-
-/* Phones: the two smaller homepage cards become slim rows (thumbnail, then text on the page
-   surface), so the three projects read as one list instead of three full screens. */
-
-@media (max-width: 760px) {
-  .cardCompact {
-    display: grid;
-    grid-template-columns: 6.75rem minmax(0, 1fr);
-    align-items: stretch;
-    min-height: 0;
-    border-color: var(--border);
-    background: var(--surface);
-    color: var(--foreground);
-  }
-
-  .cardCompact::after {
-    display: none;
-  }
-
-  .cardCompact .cardMedia {
-    position: relative;
-    inset: auto;
-    z-index: 0;
-  }
-
-  .cardCompact .cardCopy {
-    justify-content: center;
-    gap: 0.25rem;
-    padding: 0.8rem 2.75rem 0.8rem 0.95rem;
-  }
-
-  .cardCompact .cardTitle {
-    font-size: 1.02rem;
-  }
-
-  .cardCompact .cardSummary {
-    font-size: 0.85rem;
-    line-height: 1.35;
-    color: color-mix(in srgb, var(--foreground) 74%, transparent);
-  }
-
-  .cardCompact .tags {
-    margin-top: 0.15rem;
-  }
-
-  .cardCompact .tag {
-    font-size: 0.74rem;
-    color: var(--muted);
-  }
-
-  .cardCompact .cardArrow {
-    top: calc(50% - 1rem);
-    right: 0.55rem;
-    bottom: auto;
-    width: 2rem;
-    height: 2rem;
-    color: var(--muted);
   }
 }
 
