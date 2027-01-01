@@ -1,128 +1,78 @@
 import {
-  ActionLinks,
   CardGrid,
   CaseStudyHeader,
   CaseStudyShell,
   DeepDive,
   Figure,
-  MediaGrid,
   Prose,
   Section,
 } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
-import LightboxLocalVideo from '@/components/lightbox-local-video';
+import PataponModelViewer from '@/components/patapon-model-viewer';
 import { getProject, projectMetadata } from '@/content/project-helpers';
 
 const slug = 'patapon-vr-the-first-beat' as const;
 const IMG = '/images/projects/patapon-vr';
-const GDD_PDF = '/documents/projects/patapon-vr-the-first-beat/patapon-vr-the-first-beat-gdd-v2-4.pdf';
 
 export const metadata = projectMetadata(
   slug,
-  'Work-in-progress VR rhythm-strategy prequel to Patapon in Rust and Bevy: playable greybox vertical slice, medium-fidelity Blender pitch trailer, custom shaders and GDD v2.4.'
+  'I built a custom rhythm and combat engine in Rust on top of Bevy for a first-person Patapon fan game. See four in-engine scenes and inspect the animated models.'
 );
 
 const glance = [
-  { label: 'My role', value: 'Solo project: design, lore, Rust/Bevy architecture and 3D art pipeline' },
-  { label: 'Built with', value: 'Rust, Bevy, OpenXR, Firewheel audio and Blender' },
-  { label: 'Target', value: 'PCVR primary (90–144 Hz OpenXR) and Meta Quest 3, plus desktop fallback' },
-  { label: 'Status', value: 'In development — playable greybox vertical slice (not tried in a headset yet), pitch trailer and GDD v2.4' },
+  { label: 'My role', value: 'Solo developer across game design, programming and the 3D pipeline' },
+  { label: 'Engine', value: 'Custom Rust gameplay engine built on Bevy' },
+  { label: 'Tools', value: 'OpenXR, Firewheel audio and Blender' },
+  { label: 'Build status', value: 'Playable on desktop. Headset testing pending.' },
 ] as const;
 
 const toc = [
-  { id: 'build', label: 'Playable slice' },
-  { id: 'art', label: 'Trailer, cast & shaders' },
-  { id: 'design', label: 'Design & GDD v2.4' },
+  { id: 'sneak-peek', label: 'In-engine captures' },
+  { id: 'gameplay', label: 'Custom engine' },
+  { id: 'models', label: 'Interactive 3D models' },
 ];
 
-const currentBuild = [
+const captures = [
   {
-    title: 'Playable vertical slice',
-    body: 'Opening Ritual of the Pact, a three-wave march through the Whispering Woods, all five drum commands with Fever, the three-phase Valor boss fight (wolf host to exposed spirit) and the result screen.',
+    file: 'sneak-dodonga',
+    alt: 'From behind the chariot drums, Dodonga lunges at the front rank as spears fly toward its head',
+    caption: 'Dodonga lunges at the front rank.',
   },
   {
-    title: 'Audio-clock timing',
-    body: 'Song time comes from the Firewheel audio clock at 120 BPM rather than frame counts. Pure Rust beat and sim crates keep timing and battle rules deterministic under cargo test.',
+    file: 'sneak-hunt',
+    alt: 'A spear in hand and archers on either side, with two animals visible through the grass',
+    caption: 'On foot with the archers, waiting in the grass.',
   },
   {
-    title: 'VR comfort laws',
-    body: 'Squads hop on the beat while the chariot follows on a fixed-ramp constant-velocity glide. No camera bob, tilt, shake, full-screen flashes or hit-stop on the player rig; drum haptics stay under 100 ms.',
+    file: 'sneak-treant',
+    alt: 'Shield bearers and spear throwers advance down the jungle road toward the burning Deth Treant',
+    caption: 'The center rank pushes toward Deth Treant under the canopy.',
   },
   {
-    title: 'Not tried in a headset yet',
-    body: 'In-game models are procedural greybox stand-ins and the slice has only been tested on desktop and with automated simulated drummers so far. First Quest 3 / PCVR headset playtest is next.',
-  },
-];
-
-const sliceShots = [
-  {
-    file: 'slice-march',
-    alt: 'Playable greybox vertical slice in Bevy showing four waist-high drums on the chariot deck, command board on the left, and Patapon squads marching into the Whispering Woods',
-    caption: 'Whispering Woods march: four drums on the chariot deck, command board and Tatepon, Yaripon and Yumipon squads.',
-  },
-  {
-    file: 'slice-valor',
-    alt: 'Greybox boss encounter in Patapon VR facing Valor, the obsidian wolf host, at the end of the Whispering Woods',
-    caption: 'Valor (Archfiend of Wrath) boss encounter before cracking the wolf host.',
-  },
-  {
-    file: 'slice-spirit',
-    alt: 'Phase 2 of the Valor boss fight in the greybox slice with the exposed black spirit darting across the battlefield lanes',
-    caption: 'Phase 2 spirit exposure: aim the active lane and land three clean strikes to seal it.',
+    file: 'sneak-gigantus',
+    alt: 'Gigantus looms behind a stone pillar as his sword splits the road and a Patapon flies clear',
+    caption: 'Gigantus splits the road with his greatsword.',
   },
 ] as const;
 
-const trailerStills = [
+const engineSystems = [
   {
-    file: 'twin-titans',
-    alt: 'Blender render of the Twin Titans, two stone-and-gold war horses harnessed to the Divine Chariot in pouring rain',
-    caption: 'The Twin Titans harnessed to the Divine Chariot in the rain.',
+    title: 'Timing starts in the audio mixer',
+    body: 'Firewheel’s sample clock sets the tempo at 120 BPM. Combat advances in 32 fixed ticks per eighth note, so the same timed inputs produce the same fight at different frame rates.',
   },
   {
-    file: 'one-army',
-    alt: 'Blender render of flat ink-black round Patapon warriors and red square-helmed Zigoton allies lined up in formation',
-    caption: 'Patapon and allied Zigoton ranks in the Patapon 3 opening flat-ink look.',
+    title: 'Two Rust crates I can test without Bevy',
+    body: 'The beat crate judges strikes and recognizes drum commands. The sim crate applies those commands to the fight. I can test a full encounter without opening a game window.',
   },
   {
-    file: 'chariot-crossing',
-    alt: 'Side view of the winged Divine Chariot and Twin Titans crossing above camp watchtowers and marching ranks',
-    caption: 'The Divine Chariot crossing above the marching army.',
-  },
-] as const;
-
-const design = [
-  {
-    title: 'Drums, not buttons',
-    body: 'Four waist-high drums (PATA, PON, CHAKA, DON) track swept stick-tip velocity above 2.0 m/s so resting hands do nothing. Pointing the drumsticks aims left, centre or right; one-handed mode keeps all four drums.',
+    title: 'One event per drum hit',
+    body: 'Strike detection checks stick speed and waits for the player to lift the stick before the next hit. A single event drives the drum sound, controller pulse and visual feedback.',
   },
   {
-    title: 'Acoustic warfare',
-    body: 'Static crusts muffle individual drums and kill haptic feedback until you smash them hard (>3.5 m/s). When an Archfiend spirit emerges, the music warps while haptics and eye-pulses keep the beat truthful.',
+    title: 'A steady view from the chariot',
+    body: 'The troops move to the beat while the deck stays level. Hits leave the camera and hands live, with controller pulses under 100 ms.',
   },
-  {
-    title: 'Three-act roguelite',
-    body: 'Branching runs across the Whispering Woods, Sunken Dunes and The Shattered Choir. Prime Patapolis rebuilds between runs, while Silver, Gold and Black Hoshipon offer grab-and-crush Star-Boons.',
-  },
-  {
-    title: 'Seal, don’t kill',
-    body: 'Break each Titan host, expose the Vanta Black spirit and slam it into the Chariot’s Sealing Vessel. Every sealed Archfiend unlocks a Vessel Resonance bonus paired with a Sin tradeoff.',
-  },
-];
-
-const commands = [
-  ['March', 'Pata · Pata · Pata · Pon'],
-  ['Attack', 'Pon · Pon · Pata · Pon'],
-  ['Defend', 'Chaka · Chaka · Pata · Pon'],
-  ['Charge', 'Don · Don · Chaka · Chaka'],
-  ['Miracle (Fever)', 'Don · Don-Don · Don-Don'],
-];
-
-const roadmap = [
-  { title: '1. Rhythm core', body: 'OpenXR rig, Firewheel 120 BPM clock, swept four-drum input, comfort glide and desktop fallback (built; pending headset M1 gate).' },
-  { title: '2. Greybox slice', body: 'Opening, three-wave Ah-Ooh fight, five commands with Fever, three-phase Valor boss and deterministic tests (playable in greybox).' },
-  { title: '3. Headset & art', body: 'First Quest 3 / PCVR headset playtest, strike-force tuning, production Blender models and multi-stem call-and-response chants.' },
-  { title: '4. Full campaign', body: 'Prime Patapolis hub, Mater evolutions, Vessel Resonance and three anchor bosses (Valor, Earnestness and King Ighl).' },
 ];
 
 export default function PataponVrPage() {
@@ -132,160 +82,89 @@ export default function PataponVrPage() {
         slug={slug}
         lede={
           <p>
-            A VR prequel to Patapon in Rust and Bevy: ride the Divine Chariot and physically strike four drums at 120 BPM to lead your army.
+            I built a custom rhythm and combat engine in Rust on top of Bevy for a first-person <em>Patapon</em> fan game.
+            You use four drums to command the army, with the beat and the fight running on the same audio clock.
           </p>
         }
-        actions={
-          <ActionLinks
-            links={[
-              { href: GDD_PDF, label: 'Read GDD v2.4 (PDF)', primary: true },
-            ]}
-          />
-        }
         hero={
-          <LightboxLocalVideo
-            src="/media/patapon-trailer"
-            poster="/media/patapon-trailer-poster"
-            title="Patapon VR: The First Beat — medium-fidelity pitch trailer"
-            popupCaption="Work-in-progress 3D pitch trailer rendered in Blender (1:45). The playable Rust/Bevy slice below is currently greybox."
-            triggerLabel="Watch pitch trailer (1:45)"
-            className="aspect-[20/9]"
+          <LightboxImage
+            src={`${IMG}/chariot-lightning.webp`}
+            alt="The masked rider behind four drums on the Divine Chariot under a stormy sky"
+            width={1600}
+            height={720}
+            priority
+            className="h-auto w-full"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="Medium-fidelity 3D pitch trailer rendered in Blender (work in progress). The playable Bevy slice below is still greybox."
         glance={glance}
       />
 
       <CaseStudyBody toc={toc}>
         <Section
-          id="build"
-          title="Playable slice in Rust and Bevy"
-          intro={
-            <p>
-              I started the project with GDD 1.0 in December 2025, originally planning for Unity. When I moved into implementation I switched to Rust,
-              Bevy, OpenXR and Firewheel audio so rhythm timing and battle balance stay deterministic and testable on desktop ahead of the first
-              headset pass.
-            </p>
-          }
+          id="sneak-peek"
+          title="In-engine captures"
+          intro={<p>Four first-person scenes staged in the desktop build. Open any shot to see it at a larger size.</p>}
         >
-          <CardGrid items={currentBuild} columns={2} />
-          <MediaGrid columns={3}>
-            {sliceShots.map((shot) => (
-              <Figure key={shot.file} caption={shot.caption}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {captures.map((capture) => (
+              <Figure
+                key={capture.file}
+                caption={
+                  <>
+                    {capture.caption}
+                    <span className="block">Early prototype capture. The final visuals will differ.</span>
+                  </>
+                }
+              >
                 <LightboxImage
-                  src={`${IMG}/${shot.file}.webp`}
-                  alt={shot.alt}
-                  width={1600}
-                  height={900}
+                  src={`${IMG}/${capture.file}.webp`}
+                  alt={capture.alt}
+                  width={2560}
+                  height={1440}
+                  sizes="(min-width: 1136px) 536px, (min-width: 640px) 50vw, calc(100vw - 2.5rem)"
                   className="h-auto w-full"
                   roundedClassName="rounded-none"
                 />
               </Figure>
             ))}
-          </MediaGrid>
+          </div>
         </Section>
 
         <Section
-          id="art"
-          title="Pitch trailer, 3D cast and shaders"
-          intro={
-            <p>
-              The visual target is the Patapon 3 opening cinematic: flat ink-black silhouettes with a thin rim light and crisp bevelled
-              black-and-white gear standing inside a warm, textured 3D world. Models are proportioned from the original games’ sprite sheets in
-              Blender, paired with three diegetic Bevy shader finishes (Firelight, Miracle Glow and Scratchboard).
-            </p>
-          }
+          id="gameplay"
+          title="The custom engine"
+          intro={<p>Bevy handles rendering and the app loop. I wrote the timing, input and combat layers, with OpenXR for headset and controller input.</p>}
         >
-          <MediaGrid columns={3}>
-            {trailerStills.map((still) => (
-              <Figure key={still.file} caption={still.caption}>
-                <LightboxImage
-                  src={`${IMG}/${still.file}.webp`}
-                  alt={still.alt}
-                  width={1600}
-                  height={720}
-                  className="h-auto w-full"
-                  roundedClassName="rounded-none"
-                />
-              </Figure>
-            ))}
-          </MediaGrid>
-          <Figure caption="Real in-game Bevy shader renders (crates/look): First Mask progression (S0–S3) under Firelight and Miracle Glow, day and night.">
-            <LightboxImage
-              src={`${IMG}/mask-shaders.webp`}
-              alt="Four-stage First Mask progression (S0 to S3) rendered in Bevy under Firelight and Miracle Glow finishes in both night and day lighting"
-              width={1500}
-              height={1710}
-              className="h-auto w-full"
-              roundedClassName="rounded-none"
-            />
-          </Figure>
-          <DeepDive summary="3D cast turnarounds and 32-board storyboard">
-            <Figure caption="Blender cast review sheet: Front, three-quarter and 90° side views for First Masks (S0–S2), base mesh, Silver Hoshipon and the Twin Titans.">
+          <CardGrid items={engineSystems} columns={2} />
+        </Section>
+
+        <Section
+          id="models"
+          title="Interactive 3D models"
+          intro={<p>These GLB models run in the game. Select <strong>View in 3D</strong> to inspect the mesh and play its animation clips.</p>}
+        >
+          <PataponModelViewer />
+          <DeepDive summary="Shader tests">
+            <Figure caption="Three lighting tests on the same mask. I used the bevels to catch light while keeping the broad surfaces flat.">
               <LightboxImage
-                src={`${IMG}/cast-turnarounds.webp`}
-                alt="Three-view turnaround sheet showing S0, S1 and S2 masks, base body mesh, Silver Hoshipon and Twin Titans war horse"
-                width={1080}
-                height={2160}
-                className="h-auto w-full"
-                roundedClassName="rounded-none"
-              />
-            </Figure>
-            <Figure caption="Full 32-board sequence for the 1:45 medium-fidelity pitch trailer.">
-              <LightboxImage
-                src={`${IMG}/storyboard.webp`}
-                alt="Thirty-two frame storyboard sheet covering the entire 1:45 Patapon VR pitch trailer from cave paintings to title card"
-                width={2000}
-                height={2136}
+                src={`${IMG}/mask-shaders.webp`}
+                alt="The same mask rendered with three lighting finishes using the custom Bevy shader"
+                width={1800}
+                height={1012}
                 className="h-auto w-full"
                 roundedClassName="rounded-none"
               />
             </Figure>
           </DeepDive>
-        </Section>
 
-        <Section
-          id="design"
-          title="Design and GDD v2.4"
-          intro={
-            <p>
-              GDD v2.4 (<em>The Legend Who Forgot</em>, December 2026) locks the prequel story, VR comfort rules, acoustic warfare, Sealing Vessel
-              progression, Zigoton Exodus desertion arc and trilogy ties.
-            </p>
-          }
-        >
-          <ActionLinks
-            links={[
-              { href: GDD_PDF, label: 'Read full GDD v2.4 (PDF)', primary: true },
-            ]}
-          />
-          <CardGrid items={design} columns={2} />
-          <table className="w-full max-w-xl text-left text-sm">
-            <caption className="pb-3 text-left">Four beats of call, four beats of army answer at 120 BPM. Pointing the Bachi picks left, centre or right lane.</caption>
-            <thead>
-              <tr><th scope="col" className="pr-3">Command</th><th scope="col">Drum pattern</th></tr>
-            </thead>
-            <tbody>
-              {commands.map(([name, pattern]) => (
-                <tr key={name} className="border-b border-[var(--border)]">
-                  <th scope="row" className="py-2 pr-3">{name}</th>
-                  <td>{pattern}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <DeepDive summary="Build roadmap">
-            <CardGrid items={roadmap} columns={4} />
-          </DeepDive>
           <Prose>
             <p>
-              My <a href={getProject('gogos-ports').href}>New 3DS port of Patapon<span className="sr-only"> (external site)</span> ↗</a> is a separate project.
+              I also worked on a <a href={getProject('gogos-ports').href}>New 3DS port of Patapon</a>.
             </p>
             <p>
               <small>
-                Patapon is © Sony Interactive Entertainment and Japan Studio. This is a personal fan prequel in development for private play and study,
-                not affiliated with or endorsed by Sony.
+                Patapon is © Sony Interactive Entertainment and Japan Studio. This is an unofficial fan project for private play and study.
               </small>
             </p>
           </Prose>
