@@ -9,6 +9,7 @@ import {
 } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
+import LightboxVideo from '@/components/lightbox-video';
 import PataponModelViewer from '@/components/patapon-model-viewer';
 import { getProject, projectMetadata } from '@/content/project-helpers';
 
@@ -17,14 +18,14 @@ const IMG = '/images/projects/patapon-vr';
 
 export const metadata = projectMetadata(
   slug,
-  'I built a custom rhythm and combat engine in Rust on top of Bevy for a first-person Patapon fan game. See four in-engine scenes and inspect the animated models.'
+  'I built a custom rhythm and combat engine in Rust on top of Bevy for a first-person Patapon fan game. Watch the cinematic reveal, see four in-engine scenes and inspect the animated models.'
 );
 
 const glance = [
   { label: 'My role', value: 'Solo developer across game design, programming and the 3D pipeline' },
   { label: 'Engine', value: 'Custom Rust gameplay engine built on Bevy' },
-  { label: 'Tools', value: 'OpenXR, Firewheel audio and Blender' },
-  { label: 'Build status', value: 'Playable on desktop. Headset testing pending.' },
+  { label: 'Platforms', value: 'PC, PC VR and handhelds including SteamOS' },
+  { label: 'Build status', value: 'In development. Playable on desktop; headset testing pending.' },
 ] as const;
 
 const toc = [
@@ -63,7 +64,7 @@ const engineSystems = [
   },
   {
     title: 'Two Rust crates I can test without Bevy',
-    body: 'The beat crate judges strikes and recognizes drum commands. The sim crate applies those commands to the fight. I can test a full encounter without opening a game window.',
+    body: 'The beat crate judges strikes and recognizes drum commands. The sim crate applies those commands to the fight. Neither has any VR code, so the same rules can run on a PC, a Steam Deck or a headset, and a full encounter can be tested without opening a game window.',
   },
   {
     title: 'One event per drum hit',
@@ -82,21 +83,23 @@ export default function PataponVrPage() {
         slug={slug}
         lede={
           <p>
-            I built a custom rhythm and combat engine in Rust on top of Bevy for a first-person <em>Patapon</em> fan game.
-            You use four drums to command the army, with the beat and the fight running on the same audio clock.
+            I built a custom rhythm and combat engine in Rust on top of Bevy for a first-person <em>Patapon</em> fan
+            game, in development for PC, PC VR and handhelds including SteamOS. You command the army from the Divine
+            Chariot with four drums, with the beat and the fight running on the same audio clock.
           </p>
         }
         hero={
-          <LightboxImage
-            src={`${IMG}/chariot-lightning.webp`}
-            alt="The masked rider behind four drums on the Divine Chariot under a stormy sky"
-            width={1600}
-            height={720}
-            priority
-            className="h-auto w-full"
-            roundedClassName="rounded-none"
-          />
+          <div className="aspect-video">
+            <LightboxVideo
+              embedUrl="https://www.youtube.com/embed/XQo2AWZLcB8"
+              thumbnailUrl={`${IMG}/cinematic-reveal.webp`}
+              title="PATAPON VR — Cinematic Reveal"
+              className="h-full w-full object-cover"
+              roundedClassName="rounded-none"
+            />
+          </div>
         }
+        heroCaption="PATAPON VR — Cinematic Reveal."
         glance={glance}
       />
 
@@ -134,7 +137,7 @@ export default function PataponVrPage() {
         <Section
           id="gameplay"
           title="The custom engine"
-          intro={<p>Bevy handles rendering and the app loop. I wrote the timing, input and combat layers, with OpenXR for headset and controller input.</p>}
+          intro={<p>Bevy handles rendering and the app loop. I wrote the timing, input and combat layers, with OpenXR for headset and controller input. The rhythm and battle rules live in plain Rust libraries with no VR code, so the handheld version follows the same rules rather than being a stripped-down spin-off.</p>}
         >
           <CardGrid items={engineSystems} columns={2} />
         </Section>
