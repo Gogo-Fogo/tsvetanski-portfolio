@@ -8,14 +8,14 @@ const slug = 'tur-workout-tracker' as const;
 
 export const metadata = projectMetadata(
   slug,
-  'A local-first iPhone workout log in invitation-only TestFlight beta, with a Garmin Connect IQ companion. Solo product: design, engineering, catalog and website.'
+  'A local-first iPhone workout log, live on the App Store, with a Garmin Connect IQ companion. Solo product: design, engineering, catalog and website.'
 );
 
 const glance = [
   { label: 'My role', value: 'Solo: product, iOS app, watch app, data, brand and website' },
   { label: 'Built with', value: 'Swift, SwiftUI, SwiftData, HealthKit, Garmin Connect IQ (Monkey C), Cloudflare Workers' },
-  { label: 'Scale', value: '806 bundled exercises' },
-  { label: 'Status', value: 'Invitation-only iPhone TestFlight beta; Garmin companion listed on Connect IQ' },
+  { label: 'Scale', value: '800+ bundled exercises' },
+  { label: 'Status', value: 'Live on the iPhone App Store (1.0.1, December 2026); Garmin companion listed on Connect IQ' },
 ] as const;
 
 const features = [
@@ -36,7 +36,7 @@ const features = [
 const engineering = [
   {
     title: 'Local-first records',
-    body: 'Workout records live in SwiftData on the phone, with atomic commits and migration recovery copies. The beta also includes accounts and online backups.',
+    body: 'Workout records live in SwiftData on the phone, with atomic commits and migration recovery copies. The app also includes accounts and online backups.',
   },
   {
     title: 'One set of training rules',
@@ -72,7 +72,7 @@ export default function TurWorkoutTrackerPage() {
             <LightboxImage src="/media/tur-garmin" alt="Garmin watch showing bench press weight and reps in the TUR product reel" width={1080} height={1920} className="h-auto w-full" roundedClassName="rounded-none" />
           </div>
         }
-        heroCaption="The set logger and Garmin companion as shown in my product reel. The iPhone beta is available by invitation."
+        heroCaption="The set logger and Garmin companion as shown in my product reel. TUR is live on the iPhone App Store."
         glance={glance}
       />
 
@@ -102,11 +102,11 @@ export default function TurWorkoutTrackerPage() {
         <Section id="status" title="Where it stands">
           <Prose>
             <p>
-              The Garmin companion is listed on the{' '}
+              TUR 1.0 went live on the <a href="https://apps.apple.com/app/id6824576348" target="_blank" rel="noreferrer">App Store</a> on December 30, 2026, with 1.0.1 following the next day. The Garmin companion is listed on the{' '}
               <a href="https://apps.garmin.com/apps/0d792d60-3471-4eab-bb92-4a1aa06f0a7a" target="_blank" rel="noreferrer">
                 Connect IQ Store
               </a>
-              . I’m still testing device sync ahead of an iPhone App Store release. The <a href="https://tur-app.tur-gym-georgi.workers.dev/">TUR product site</a> includes interactive demos with example data.
+              . I’m still testing device sync on real watches. The <a href="https://tur-app.tur-gym-georgi.workers.dev/">TUR product site</a> includes interactive demos with example data.
             </p>
           </Prose>
         </Section>

@@ -28,9 +28,12 @@ export default function SiteHeader() {
       <div className={styles.headerInner}>
         <Link href="/" className={styles.brand} aria-label="Georgi Tsvetanski, home">
           <LogoMark className={styles.brandMark} />
-          <span className={styles.brandName} aria-hidden="true">
-            Georgi Tsvetanski
-          </span>
+          {/* The homepage headline is the name, so the header doesn't repeat it there. */}
+          {pathname !== '/' && (
+            <span className={styles.brandName} aria-hidden="true">
+              Georgi Tsvetanski
+            </span>
+          )}
         </Link>
 
         <nav className={styles.nav} aria-label="Primary">
@@ -50,15 +53,14 @@ export default function SiteHeader() {
         <div className={styles.headerTools}>
           <button
             type="button"
-            className={styles.searchButton}
+            className={`${styles.iconButton} ${styles.searchButton}`}
             onClick={openPalette}
             onPointerEnter={preloadPalette}
             onFocus={preloadPalette}
             aria-label="Search projects and pages"
+            title={`Search (${shortcut})`}
           >
-            <Search aria-hidden="true" size={16} strokeWidth={1.8} />
-            <span>Search</span>
-            <kbd aria-hidden="true">{shortcut}</kbd>
+            <Search aria-hidden="true" size={18} strokeWidth={1.8} />
           </button>
           <ThemeButton />
         </div>

@@ -1,3 +1,6 @@
+/* The work gets the screen. From 761px up a slim intro strip sits on top and the project cards
+   take whatever height is left, so header, intro, tabs and all three cards fit without scrolling. */
+
 .page {
   min-height: 100vh;
   overflow-x: clip;
@@ -5,39 +8,30 @@
   color: var(--foreground);
 }
 
-/* Hero */
-
-.hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 2rem;
+.hero,
+.tabBar,
+.panel {
+  width: 100%;
   max-width: var(--shell-max);
-  min-height: 14.5rem;
   margin: 0 auto;
-  padding: 1.75rem var(--gutter) 0;
+  padding-inline: var(--gutter);
 }
 
-.hero::before {
-  position: absolute;
-  inset: -4.5rem 0 0;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 30rem 14rem at 88% 100%, color-mix(in srgb, var(--brand-orange) 8%, transparent), transparent 70%);
-  pointer-events: none;
-  content: "";
+/* Intro */
+
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.6rem;
 }
 
 .heroCopy {
-  position: relative;
-  z-index: 1;
-  align-self: center;
-  padding-bottom: 1.25rem;
+  grid-area: 1 / 2;
 }
 
 .heroName {
-  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
   font-weight: 650;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -52,90 +46,99 @@
 }
 
 .heroRole {
-  margin-top: 1rem;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
 .heroLine {
-  max-width: 36rem;
-  margin-top: 0.9rem;
-  text-wrap: balance;
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  line-height: 1.45;
-  color: color-mix(in srgb, var(--foreground) 82%, transparent);
+  margin-top: 0.5rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: color-mix(in srgb, var(--foreground) 86%, transparent);
 }
 
 .heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.6rem;
+  display: grid;
+  grid-area: 1 / 3;
+  grid-template-columns: auto auto;
+  gap: 0.55rem 0.65rem;
 }
 
+/* The portrait stands on the line above the tabs. */
 .heroPortrait {
   position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: clamp(13rem, 24vw, 19rem);
-  height: 14.5rem;
+  grid-area: 1 / 1;
+  align-self: end;
+  height: 8.4rem;
+  /* The source is transparent to the right of the shoulders. */
+  margin-right: -1.5rem;
 }
 
 .heroPortraitImage {
-  position: relative;
-  z-index: 1;
   width: auto;
   height: 100%;
   object-fit: contain;
   object-position: bottom;
 }
 
-.heroSlashOrange {
-  position: absolute;
-  bottom: 0;
-  width: 1.6rem;
-  border-radius: 0.2rem;
-  transform: skewX(-24deg);
-  right: 18%;
-  height: 82%;
-  background: linear-gradient(to top, color-mix(in srgb, var(--brand-orange) 55%, transparent), transparent);
-}
-
-/* Category tabs */
+/* Category tabs, with the way to everything else at the end of the same row */
 
 .tabBar {
-  max-width: var(--shell-max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  display: flex;
+  align-items: stretch;
+}
+
+.tabBar > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
   /* The floor the portrait stands on. */
   border-top: 1px solid var(--border);
 }
 
 /* Text-only tabs: the labels already say what each one is. */
-.tabBar svg {
+.tabBar > :first-child svg {
   display: none;
+}
+
+.viewAll {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding-left: 1rem;
+  border-block: 1px solid var(--border);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--foreground) 84%, transparent);
+  transition: color 0.2s ease;
+}
+
+.viewAll svg {
+  transition: transform 0.2s ease;
+}
+
+.viewAll:hover,
+.viewAll:focus-visible {
+  color: var(--brand-orange-text);
+}
+
+.viewAll:hover svg,
+.viewAll:focus-visible svg {
+  transform: translateX(0.2rem);
 }
 
 /* Project cards */
 
 .panel {
-  max-width: var(--shell-max);
-  margin: 0 auto;
-  padding: 1.4rem var(--gutter) 0;
+  padding-top: 1.2rem;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  /* A row never gets shorter than its card's text, so narrow short windows grow the grid
-     instead of clipping titles. */
-  grid-template-rows: repeat(2, minmax(min-content, 1fr));
-  gap: 1.25rem;
+  gap: 1.25rem 1.6rem;
   animation: gridIn 0.35s ease both;
 }
 
@@ -145,47 +148,158 @@
   }
 }
 
-/* The first card is featured and spans both rows on wide screens. */
-.grid > :first-child {
-  grid-row: span 2;
+@media (min-width: 761px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header-height) - 1px);
+  }
+
+  .hero {
+    padding-top: 0.6rem;
+  }
+
+  .panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding-bottom: 1.4rem;
+  }
+
+  .grid {
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    /* A row never gets shorter than its card's text, so narrow short windows grow the grid
+       instead of clipping it. */
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+    min-height: 19rem;
+    max-height: 42rem;
+  }
+
+  .grid > :first-child {
+    grid-row: span 2;
+  }
+
+  .grid > * {
+    min-height: 0;
+  }
 }
 
-/* Cards take the grid's height instead of their own 14rem minimum. */
-.grid > * {
-  min-height: 0;
+/* Short laptop screens: the intro gives its height to the work. */
+@media (min-width: 761px) and (max-height: 720px) {
+  .hero {
+    padding-top: 0.25rem;
+  }
+
+  .heroPortrait {
+    height: 6.4rem;
+  }
+
+  .heroName {
+    font-size: 1.9rem;
+  }
+
+  .heroLine {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .heroRole {
+    margin-top: 0.25rem;
+    font-size: 0.84rem;
+  }
+
+  .panel {
+    padding-top: 0.9rem;
+    padding-bottom: 1rem;
+  }
+
+  .grid {
+    row-gap: 0.9rem;
+  }
 }
 
-.viewAll {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.45rem;
-  min-height: 2.75rem;
-  margin-top: 0.6rem;
-  font-size: 0.95rem;
-  color: color-mix(in srgb, var(--foreground) 72%, transparent);
-  transition: color 0.2s ease, gap 0.2s ease;
+/* Small tablets and narrow windows: the full tab row needs the room. */
+@media (min-width: 761px) and (max-width: 1020px) {
+  .hero {
+    column-gap: 1.1rem;
+  }
+
+  .heroPortrait {
+    height: 7rem;
+  }
+
+  .tabBar button {
+    padding-inline: 0.55rem;
+    font-size: 0.84rem;
+  }
+
+  .viewAll {
+    padding-left: 0.5rem;
+    font-size: 0.84rem;
+  }
+
+  .grid {
+    column-gap: 1.1rem;
+  }
 }
 
-.viewAll:hover,
-.viewAll:focus-visible {
-  gap: 0.7rem;
-  color: var(--foreground);
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0.8rem;
+  }
+
+  .heroPortrait {
+    grid-row: 1 / 3;
+    height: 10rem;
+  }
+
+  .heroActions {
+    grid-area: 2 / 2;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    padding-bottom: 0.9rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(18rem, 1.7fr) minmax(13rem, 1fr);
+    min-height: 32.5rem;
+  }
+
+  .grid > :first-child {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
 }
 
-/* Phones and narrow tablets */
+@media (prefers-reduced-motion: reduce) {
+  .grid {
+    animation: none;
+  }
+
+  .viewAll,
+  .viewAll svg {
+    transition: none;
+  }
+}
+
+/* Phones: name beside the portrait, then the work, then direct links to every category. */
+
+.phoneHeading,
+.browse {
+  display: none;
+}
 
 @media (max-width: 760px) {
-  /* Keep the name and role beside the uncropped portrait. The rule anchors the arms. */
   .hero {
-    grid-template-columns: minmax(0, 1fr) 43%;
-    min-height: 0;
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr) 41%;
+    column-gap: 0;
+    align-items: start;
     padding-top: 0.85rem;
   }
 
-  .hero::before,
-  .heroSlashOrange,
   .heroRole .roleDivider {
     display: none;
   }
@@ -207,21 +321,22 @@
 
   .heroRole {
     grid-area: 2 / 1;
-    margin: 0.55rem 0 0.6rem;
-    align-self: start;
-    font-size: clamp(0.66rem, 3.2vw, 0.77rem);
-    line-height: 1.65;
-    letter-spacing: 0.12em;
+    margin: 0.5rem 0 0.6rem;
+    font-size: clamp(0.8rem, 3.8vw, 0.92rem);
+    line-height: 1.45;
   }
 
   .heroPortrait {
     grid-area: 1 / 2 / 3;
+    align-self: end;
     width: 100%;
-    height: clamp(7.25rem, 38vw, 10.5rem);
+    margin-right: 0;
+    height: clamp(7.25rem, 37vw, 10.5rem);
     overflow: hidden;
   }
 
   .heroPortraitImage {
+    position: relative;
     /* The transparent source has more space to the right of the shoulders. */
     left: 4%;
     max-width: none;
@@ -229,156 +344,48 @@
 
   .heroLine,
   .heroActions {
+    grid-row: auto;
     grid-column: 1 / -1;
   }
 
   .heroLine {
-    max-width: none;
     margin-top: 0;
-    padding-top: 0.9rem;
+    padding-top: 0.85rem;
     border-top: 1px solid var(--border);
+    font-size: 1.05rem;
     text-wrap: pretty;
   }
 
   .heroActions {
-    margin-block: 1.15rem 1.35rem;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1rem;
   }
 
   .heroActions > :is(a, button) {
-    flex: 1 1 0;
-    justify-content: center;
     padding: 0 clamp(0.35rem, 2vw, 0.75rem);
     font-size: clamp(0.8rem, 4.2vw, 1rem);
   }
 
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    min-height: 0;
-  }
-
-  /* Phones keep the cards' 4:3.4 and 16:10.5 shapes as a minimum height (from the card
-     width), so a card grows instead of clipping when its text needs more room. */
-  .grid > :first-child {
-    grid-row: auto;
-    min-height: calc((100vw - 2 * var(--gutter)) * 3.4 / 4);
-  }
-
-  .grid > :not(:first-child) {
-    min-height: calc((100vw - 2 * var(--gutter)) * 10.5 / 16);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .grid {
-    animation: none;
-  }
-}
-
-/* Short desktop screens (laptops): a more compact hero so the cards still fit above the fold. */
-@media (min-width: 761px) and (max-height: 820px) {
-  .hero {
-    min-height: 10rem;
-    padding-top: 0.75rem;
-  }
-
-  .heroPortrait {
-    height: 10rem;
-  }
-
-  .panel {
-    padding-top: 1.1rem;
-  }
-
-  .heroCopy {
-    padding-bottom: 0.6rem;
-  }
-
-  .heroName {
-    font-size: clamp(2.1rem, 3.8vw, 3rem);
-  }
-
-  .heroRole,
-  .heroLine {
-    margin-top: 0.55rem;
-  }
-
-  .heroActions {
-    margin-top: 1rem;
-  }
-}
-
-/* Desktop: the homepage is exactly one screen below the sticky header. The card grid takes
-   whatever height is left, so header, intro, tabs, all three cards and "See all" always fit. */
-@media (min-width: 761px) {
-  .page {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100svh - var(--header-height) - 1px);
-  }
-
-  .hero,
-  .tabBar,
-  .panel {
-    width: 100%;
-  }
-
-  .panel {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    padding-bottom: 0.5rem;
-  }
-
-  .grid {
-    flex: 1 1 0;
-    min-height: 17rem;
-    max-height: 36rem;
-  }
-}
-
-
-/* Phones link directly to categories below the three selected projects. */
-
-.phoneHeading,
-.browse {
-  display: none;
-}
-
-@media (max-width: 760px) {
   .phoneHeading {
     display: block;
     max-width: var(--shell-max);
     margin: 0 auto;
-    padding: 1.25rem var(--gutter) 0;
-    border-top: 1px solid var(--border);
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
+    padding: 1.7rem var(--gutter) 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
-  .tabBar,
-  .viewAll {
+  .tabBar {
     display: none;
   }
 
   .panel {
-    padding-top: 0.85rem;
+    padding-top: 0.7rem;
   }
 
   .grid {
-    gap: 0.75rem;
-  }
-
-  .grid > :first-child {
-    min-height: calc((100vw - 2 * var(--gutter)) * 11 / 16);
-  }
-
-  .grid > :not(:first-child) {
-    min-height: 6.75rem;
+    gap: 1.35rem;
   }
 
   .browse {
@@ -486,5 +493,85 @@
   .browseRow:hover .browseChevron,
   .browseRow:focus-visible .browseChevron {
     transform: none;
+  }
+}
+
+/* Quiet pointer from the projects to the education and skills section on About. */
+
+.eduStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  width: 100%;
+  max-width: var(--shell-max);
+  min-height: 2.75rem;
+  margin: 0 auto;
+  padding: 0.75rem var(--gutter);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.eduLabel {
+  flex: none;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--foreground) 72%, transparent);
+}
+
+.eduDegrees {
+  flex: 1 1 20rem;
+  color: var(--foreground);
+}
+
+.eduCue {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 550;
+  color: var(--brand-orange-text);
+  transition: gap 0.2s ease, filter 0.2s ease;
+}
+
+.eduStrip:hover .eduCue,
+.eduStrip:focus-visible .eduCue {
+  gap: 0.6rem;
+  filter: brightness(1.12);
+}
+
+.eduStrip:hover,
+.eduStrip:focus-visible {
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+
+.eduStrip:focus-visible {
+  outline: 2px solid var(--ui-strong);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eduCue {
+    transition: none;
+  }
+
+  .eduStrip:hover .eduCue,
+  .eduStrip:focus-visible .eduCue {
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .eduStrip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .eduDegrees {
+    flex-basis: auto;
   }
 }

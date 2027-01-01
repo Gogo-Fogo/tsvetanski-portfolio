@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { categories, type CategoryId } from './categories';
-import { allOrder, projects, type Project, type ProjectSlug } from './projects';
+import { allOrder, categoryLeads, projects, type Project, type ProjectSlug } from './projects';
 
 export const SITE_URL = 'https://www.tsvetanski.com';
 export const SITE_NAME = 'Georgi Tsvetanski';
@@ -15,9 +15,10 @@ export function allProjects(): Project[] {
   return allOrder.map((slug) => projects[slug]);
 }
 
-/** Projects in a category, keeping the site-wide order. */
+/** Projects in a category: its lead projects, then the rest in the site-wide order. */
 export function projectsIn(category: CategoryId): Project[] {
-  return allProjects().filter((project) => project.categories.includes(category));
+  const slugs = new Set([...categoryLeads[category], ...allOrder]);
+  return Array.from(slugs, getProject).filter((project) => project.categories.includes(category));
 }
 
 // Follow the skill demonstrated on the page. Unlisted projects use the category order.

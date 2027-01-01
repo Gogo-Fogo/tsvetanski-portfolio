@@ -69,8 +69,16 @@ export interface Project {
   /** What Georgi did, in one line. */
   role: string;
   card: { src: string; alt: string; position?: string };
+  /** Homepage only: a wider still, and a silent clip of under five seconds that plays on hover. */
+  home?: { still?: { src: string; alt: string; position?: string }; clip?: string };
   searchTerms?: readonly string[];
 }
+
+const homeStill = (slug: string, alt: string, position?: string) => ({
+  src: `/images/cards/home/${slug}.jpg`,
+  alt,
+  position,
+});
 
 const card = (slug: string, alt: string, position?: string) => ({
   src: `/images/cards/${slug}.jpg`,
@@ -83,13 +91,17 @@ export const projects: Record<ProjectSlug, Project> = {
     slug: 'mumosa-crisis-response-vr',
     href: '/projects/mumosa-crisis-response-vr',
     title: 'MUMOSA Crisis Response',
-    summary: 'Spatial evidence review for an Army Research Laboratory dashboard.',
+    summary: 'Inspect evidence inside a 3D crisis scene, for an Army Research Laboratory project.',
     tags: ['Unreal Engine', 'Client research'],
     categories: ['xr', 'tools'],
     primaryCategory: 'xr',
     status: 'Delivered',
     role: 'Led research and spatial prototyping; contributed to the dashboard information architecture',
-    card: card('mumosa-crisis-response-vr', 'Evidence marker selected inside the MUMOSA Unreal crisis-response scene'),
+    card: card('mumosa-crisis-response-vr', 'A floor area selected in the MUMOSA Unreal scene, with a panel of AI notes marked unverified'),
+    home: {
+      still: homeStill('mumosa-crisis-response-vr', 'A floor area selected in the MUMOSA Unreal scene, with a panel of AI notes marked unverified', '100% 50%'),
+      clip: '/media/clip-mumosa',
+    },
     searchTerms: ['mumosa', 'army research laboratory', 'arl', 'crisis response', 'situational awareness', 'dashboard', 'unreal', 'evidence review', 'vr', 'C++', 'UE5', 'OpenXR', 'interaction design', 'spatial prototyping'],
   },
   birdwatching: {
@@ -102,7 +114,11 @@ export const projects: Record<ProjectSlug, Project> = {
     primaryCategory: 'xr',
     status: 'Prototype',
     role: 'Camera capture, bird scoring, field-guide progress, backpack tools, comfort settings and builds',
-    card: card('birdwatching', 'Stylised forest environment from Birdwatching VR'),
+    card: card('birdwatching', 'A blue bird framed in the handheld camera in Birdwatching VR'),
+    home: {
+      still: homeStill('birdwatching', 'A blue bird framed in the handheld camera in Birdwatching VR', '72% 60%'),
+      clip: '/media/clip-birdwatching',
+    },
     searchTerms: ['birdwatching', 'vr', 'unity', 'xr', 'bird photography', 'bingo book', 'camera', 'quest', 'openxr', 'comfort', 'C#', 'PCVR'],
   },
   'shift-culture-vr': {
@@ -168,7 +184,8 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'In development',
     role: 'Solo designer, programmer and 3D pipeline lead',
     card: card('patapon-vr-the-first-beat', 'Masked Uberhero behind the four sacred drums on the Divine Chariot in the rain'),
-    searchTerms: ['patapon', 'rhythm', 'strategy', '3d models', 'custom engine', 'vr', 'rust', 'bevy', 'openxr', 'blender', 'fan game'],
+    home: { clip: '/media/clip-patapon' },
+    searchTerms: ['patapon', 'rhythm', 'strategy', '3d models', 'custom engine', 'gdd', 'vr', 'rust', 'bevy', 'openxr', 'blender', 'fan game'],
   },
   'shinobi-story': {
     slug: 'shinobi-story',
@@ -180,8 +197,12 @@ export const projects: Record<ProjectSlug, Project> = {
     primaryCategory: 'gameplay',
     status: 'Released',
     role: 'Live operations, content planning, animation, player support, marketing and developer mentoring',
-    card: card('shinobi-story', 'Shinobi Story character charging through a forest'),
-    searchTerms: ['shinobi', 'naruto', 'mmorpg', 'live ops', 'community', 'pixel bulb', 'WoW', 'World of Warcraft', 'technical animation', 'liveops'],
+    card: card('shinobi-story', 'Players fighting a giant snake boss in a bamboo forest in Shinobi Story'),
+    home: {
+      still: homeStill('shinobi-story', 'Players fighting a giant snake boss in a bamboo forest in Shinobi Story', '50% 40%'),
+      clip: '/media/clip-shinobi-story',
+    },
+    searchTerms: ['shinobi', 'naruto', 'mmorpg', 'live ops', 'community', 'pixel bulb', 'WoW', 'World of Warcraft', 'technical animation', 'liveops', 'quests', 'boss fight', 'NPC', 'database'],
   },
   'shinobi-story-2': {
     slug: 'shinobi-story-2',
@@ -194,6 +215,10 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'In development',
     role: 'Co-owner. Characters, jutsu and duels, and movement with Christopher',
     card: card('shinobi-story-2', 'A Shinobi Story 2 ninja sprinting at the camera with shadow clones behind'),
+    home: {
+      still: homeStill('shinobi-story-2', 'A Shinobi Story 2 ninja sprinting at the camera with shadow clones behind', '62% 45%'),
+      clip: '/media/clip-shinobi-story-2',
+    },
     searchTerms: ['shinobi story 2', 'ss2', 'rust', 'bevy', 'engine', 'multiplayer', 'team', 'unreal', 'ue5', 'c++', 'character creator', 'ui', 'traversal', 'wall run', 'jutsu', 'shader'],
   },
   'lizard-wizard': {
@@ -233,6 +258,10 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'Playable',
     role: 'Solo designer and gameplay engineer; also integration, assets, audio and presentation',
     card: card('prince-of-persia-warrior-within-mod', 'Prince of Persia mod character select screen in Slay the Spire 2'),
+    home: {
+      still: homeStill('prince-of-persia-warrior-within-mod', 'The Prince facing the Dahaka in the Slay the Spire 2 mod', '0% 30%'),
+      clip: '/media/clip-prince',
+    },
     searchTerms: ['prince of persia', 'warrior within', 'slay the spire 2', 'mod', 'godot', 'harmony', 'dahaka', 'rewind', 'combat', 'checkpoint', 'card game'],
   },
   'guilty-as-arrr': {
@@ -421,14 +450,18 @@ export const projects: Record<ProjectSlug, Project> = {
     slug: 'tur-workout-tracker',
     href: '/projects/tur-workout-tracker',
     title: 'TUR Workout Tracker',
-    summary: 'Offline-first iPhone workout log with a Garmin watch companion.',
+    summary: 'Offline-first iPhone workout log with a Garmin watch companion, live on the App Store.',
     tags: ['SwiftUI', 'Garmin Connect IQ'],
     categories: ['tools'],
     primaryCategory: 'tools',
-    status: 'In development',
+    status: 'Released',
     role: 'Solo developer and designer: product, iOS app, watch app, data, brand and website',
-    card: card('tur-workout-tracker', 'Red aurochs-horn mark for TUR', '64% top'),
-    searchTerms: ['tur', 'gym', 'workout', 'fitness', 'iphone', 'ios', 'swift', 'garmin', 'watch', 'hyrox', 'SwiftData', 'sync'],
+    card: card('tur-workout-tracker', 'Logging a bench press set in TUR on an iPhone'),
+    home: {
+      still: homeStill('tur-workout-tracker', 'Logging a bench press set in TUR on an iPhone'),
+      clip: '/media/clip-tur-workout-tracker',
+    },
+    searchTerms: ['tur', 'gym', 'workout', 'fitness', 'iphone', 'ios', 'swift', 'garmin', 'watch', 'hyrox', 'SwiftData', 'sync', 'app store'],
   },
   'comfyui-production-pipeline': {
     slug: 'comfyui-production-pipeline',
@@ -454,6 +487,7 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'Delivered',
     role: 'Toolkit programmer and tools designer',
     card: card('horror-vn-kit', 'Horror VN Kit scene with a character and two branching choices'),
+    home: { still: homeStill('horror-vn-kit', 'Horror VN Kit scene with a character and two branching choices') },
     searchTerms: ['horror', 'visual novel', 'vn', 'dialogue', 'branching', 'editor tool', 'eden', 'C#', 'authoring', 'writer'],
   },
   'legion-go-console-dock': {
@@ -480,6 +514,7 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'Completed',
     role: 'Founder, owner and independent maker',
     card: card('figuresmith', 'Painted figurine from a Figuresmith process video'),
+    home: { still: homeStill('figuresmith', 'Painted figurine from a Figuresmith process video', '50% 8%') },
     searchTerms: ['figuresmith', 'v4n', 'figurine', 'statue', 'resin', 'painting', 'leds', 'llc'],
   },
   cpse: {
@@ -493,42 +528,57 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'Delivered',
     role: 'Digital & visual media specialist; social media and marketing content creator',
     card: card('cpse', 'UMD CPSE Summer Program 2024 video still'),
+    home: { still: homeStill('cpse', 'A student and a professor building a robot car, from a UMD CPSE video', '50% 40%') },
     searchTerms: ['cpse', 'umd', 'university of maryland', 'video', 'social media', 'recruitment', 'Testudo', 'interviews', 'filming', '3D printing'],
   },
 };
 
-/** Order of the full list and of each category view (most relevant first). */
+/**
+ * The first three projects appear in Selected work on the homepage. Patapon VR is the featured
+ * project, followed by work ranked by release status, role, evidence and relevance.
+ */
 export const allOrder: readonly ProjectSlug[] = [
+  'patapon-vr-the-first-beat',
   'mumosa-crisis-response-vr',
   'shinobi-story',
-  'shinobi-story-2',
-  'black-dice-engine',
-  'gogos-ports',
   'birdwatching',
+  'shinobi-story-2',
   'neighbours-from-hell-vr',
-  'shonen-showdown',
-  'ami-research-companion',
-  'protocol-failsafe',
-  'tur-workout-tracker',
   'prince-of-persia-warrior-within-mod',
   'shift-culture-vr',
+  'tur-workout-tracker',
   'lizard-wizard',
-  'feh-barracks-manager',
-  'comfyui-production-pipeline',
+  'shonen-showdown',
   'vr-drift-simulator',
   'guilty-as-arrr',
   'horror-vn-kit',
+  'ami-research-companion',
+  'feh-barracks-manager',
   'shogun-flowers-fall-in-blood',
-  'bg3-toolkit-modding',
-  'fallout-level-design',
-  'legion-go-console-dock',
-  'cpse',
-  'figuresmith',
   'totally-bugged-out',
   'cranky-squirrel-annihilator',
+  'cpse',
+  'black-dice-engine',
+  'fallout-level-design',
+  'figuresmith',
+  'comfyui-production-pipeline',
+  'the-signal',
   'cranky-game-jam',
   'trash-been',
-  'the-signal',
-  'patapon-vr-the-first-beat',
+  'protocol-failsafe',
+  'gogos-ports',
+  'legion-go-console-dock',
+  'bg3-toolkit-modding',
   'the-last-paycheck',
 ];
+
+/**
+ * Who opens each category, here and on the homepage tabs: the first one gets the large card. The rest
+ * of the category follows in `allOrder`.
+ */
+export const categoryLeads: Record<CategoryId, readonly ProjectSlug[]> = {
+  xr: ['patapon-vr-the-first-beat', 'birdwatching', 'mumosa-crisis-response-vr'],
+  gameplay: ['shinobi-story', 'shinobi-story-2', 'prince-of-persia-warrior-within-mod'],
+  tools: ['tur-workout-tracker', 'horror-vn-kit', 'ami-research-companion'],
+  creative: ['cpse', 'figuresmith'],
+};
