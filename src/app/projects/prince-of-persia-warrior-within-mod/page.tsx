@@ -1,4 +1,3 @@
-import ArtGallery from '@/app/creative/art-gallery';
 import {
   CaseStudyHeader,
   CaseStudyShell,
@@ -25,14 +24,13 @@ export const metadata = projectMetadata(
 const glance = [
   { label: 'My role', value: 'Solo design, C# gameplay code, art integration and audio' },
   { label: 'Built with', value: 'Godot 4.5.1, .NET 9 and Harmony' },
-  { label: 'Mod target', value: 'Slay the Spire 2 v0.103.2 with BaseLib v3.1.0' },
+  { label: 'Mod target', value: 'Slay the Spire 2' },
   { label: 'Build', value: 'Playable character with a separate escape encounter' },
 ] as const;
 
 const toc = [
   { id: 'rewind', label: 'Restoring a turn' },
   { id: 'dahaka', label: 'The cost of rewinding' },
-  { id: 'cards', label: 'Pre-release cards' },
   { id: 'art', label: 'Art and sound' },
   { id: 'scope', label: 'Build notes' },
 ];
@@ -41,17 +39,9 @@ const imageBase = '/images/projects/prince-of-persia-warrior-within-mod';
 
 const currentGameplayVideo = {
   src: '/media/prince',
-  poster: '/media/prince-poster',
-  title: 'Wind Back and the Dahaka pursuit in Slay the Spire 2',
+  poster: '/media/prince-before',
+  title: 'Prince of Persia gameplay trailer — combat, rewind and the Dahaka escape',
 };
-
-const cardDesigns = [
-  { file: 'hook-kick', title: 'Hook Kick', note: 'Apply Weak. If the target was already Weak, gain Block too.' },
-  { file: 'borrowed-breath', title: 'Borrowed Breath', note: 'Gain Sand and draw a card. Draw another if you rewound during this fight.' },
-  { file: 'blade-catch', title: 'Blade Catch', note: 'Gain Block and draw two cards if you attacked this turn.' },
-  { file: 'dead-angle', title: 'Dead Angle', note: 'Deal extra damage to a Weak or Vulnerable enemy.' },
-  { file: 'wind-of-fate', title: 'Wind of Fate', note: 'Apply Weak to all living enemies and gain Sand.' },
-].map(({ file, title, note }) => ({ src: `${imageBase}/${file}.png`, title, note, width: 1000, height: 760 }));
 
 const evidencePages: DocPage[] = [
   {
@@ -109,23 +99,23 @@ export default function PrinceOfPersiaModPage() {
             src={currentGameplayVideo.src}
             poster={currentGameplayVideo.poster}
             title={currentGameplayVideo.title}
-            triggerLabel="Play gameplay capture"
+            triggerLabel="Play trailer"
             className="aspect-video h-auto w-full object-contain"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="Wind Back in the May 5, 2026 build. Watch the enemies and the chase meter after the rewind."
+        heroCaption="Watch the Prince rewind two turns, then escape the Dahaka. The chase footage comes from an earlier build."
         glance={glance}
       />
 
       <CaseStudyBody toc={toc}>
         <Section id="rewind" title="Restoring a turn">
           <MediaGrid>
-            <Figure caption="Before Wind Back, one slime remains and the Dahaka is dormant.">
-              <LightboxImage src="/media/prince-before" alt="Wind Back selected with one slime at 27 HP" width={1600} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+            <Figure caption="Before the rewind. The Fabricator has three summons and the Prince has 46 HP.">
+              <LightboxImage src="/media/prince-before" alt="Prince at 46 HP facing the Fabricator and its three summoned enemies" width={1600} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
             </Figure>
-            <Figure caption="After the rewind, all three slimes are back. The first chase marker is lit.">
-              <LightboxImage src="/media/prince-after" alt="Three slimes at 8, 27 and 13 HP as the enemy turn starts" width={1600} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+            <Figure caption="Two turns back. The summons are gone and the Prince is back at 75 HP.">
+              <LightboxImage src="/media/prince-after" alt="Prince at 75 HP facing the Fabricator alone after the rewind" width={1600} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
             </Figure>
           </MediaGrid>
           <Prose>
@@ -143,6 +133,9 @@ export default function PrinceOfPersiaModPage() {
         </Section>
 
         <Section id="dahaka" title="The cost of rewinding">
+          <Figure caption="In the escape encounter, the Dahaka pursues the Prince from the left.">
+            <LightboxImage src="/media/prince-escape" alt="The Dahaka behind the Prince in the escape encounter, with the Prince looking back toward it" width={1600} height={900} className="h-auto w-full" roundedClassName="rounded-none" />
+          </Figure>
           <Prose>
             <p>
               Kills and cards earn Sand that carries between rooms. Wind Back spends it to rewind one, two or three turns.
@@ -150,17 +143,6 @@ export default function PrinceOfPersiaModPage() {
               Escape cards open up the distance while the Dahaka closes in.
             </p>
           </Prose>
-        </Section>
-
-        <Section id="cards" title="Pre-release cards">
-          <Prose>
-            <p>
-              I wanted a reason to play a hand differently the second time. Borrowed Breath draws an extra card
-              if you’ve already rewound in that fight. These five designs use ComfyUI-assisted art.
-              The playable rewind card in the clip is Wind Back.
-            </p>
-          </Prose>
-          <ArtGallery pieces={cardDesigns} label="card designs" visible={2} curated />
         </Section>
 
         <Section id="art" title="Art and sound">
@@ -171,25 +153,13 @@ export default function PrinceOfPersiaModPage() {
               and switched music and voice cues when the chase began.
             </p>
           </Prose>
-          <DeepDive summary="Sprites, puppet layers and UI art">
+          <DeepDive summary="Puppet layers and ComfyUI-assisted source art">
             <MediaGrid>
-              <Figure caption="The Prince in combat.">
-                <LightboxImage src={`${imageBase}/prince-actual-combat-sprite.png`} alt="Prince combat sprite" width={1313} height={1563} className="h-auto w-full" roundedClassName="rounded-none" />
-              </Figure>
               <Figure caption="Body, hair, weapon arms and sash layers in version 15.">
                 <LightboxImage src={`${imageBase}/prince-puppet-v15-layer-contact-sheet.png`} alt="Prince puppet layer contact sheet" width={1500} height={1100} className="h-auto w-full" roundedClassName="rounded-none" />
               </Figure>
-              <Figure caption="The Dahaka sprite used in the chase and escape.">
-                <LightboxImage src={`${imageBase}/dahaka-current-sprite.png`} alt="Dahaka sprite" width={1093} height={1223} className="h-auto w-full" roundedClassName="rounded-none" />
-              </Figure>
-              <Figure caption="Dahaka puppet parts: separated underpaint and tentacle layers.">
-                <LightboxImage src={`${imageBase}/dahaka-puppet-contact-sheet-current.png`} alt="Dahaka puppet contact sheet" width={1140} height={1028} className="h-auto w-full" roundedClassName="rounded-none" />
-              </Figure>
               <Figure caption="Matte cleanup in Silhouette (Mask ML / Matte Assist) after ComfyUI-assisted source generation.">
                 <LightboxImage src={`${imageBase}/dahaka-silhouette-mask-pipeline-20260505.png`} alt="Silhouette matte setup for Dahaka art" width={1713} height={1374} className="h-auto w-full" roundedClassName="rounded-none" />
-              </Figure>
-              <Figure caption="The medallion fills one pip for each Sand charge.">
-                <LightboxImage src={`${imageBase}/sand-medallion.png`} alt="Sand medallion UI art" width={1024} height={1024} className="h-auto w-full" roundedClassName="rounded-none" />
               </Figure>
             </MediaGrid>
           </DeepDive>

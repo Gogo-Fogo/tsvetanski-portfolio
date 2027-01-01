@@ -34,9 +34,10 @@ Before pushing, `npm run lint` and `npm run build` must both pass.
 ## Embedded media
 
 The videos and stills behind `/media/[asset]` stay out of this repo. They live in a private
-Vercel Blob store, and `scripts/fetch-showcase-media.mjs` copies them into the git-ignored
-`showcase-media/` folder before each build. Without access to the store the site still builds,
-but those videos and stills won't load.
+Vercel Blob store. The route streams them at request time with the server-only
+`BLOB_READ_WRITE_TOKEN`, including byte ranges for seeking. Builds never download or bundle them.
+For offline development and byte-for-byte checks, run `node scripts/fetch-showcase-media.mjs`
+with Blob credentials to populate the git-ignored `showcase-media/` folder.
 
 To add a file, upload it, give it a short ID in `src/app/media/files.json` and reference
 `/media/<id>` from the page:

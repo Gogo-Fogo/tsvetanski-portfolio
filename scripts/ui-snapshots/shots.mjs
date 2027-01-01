@@ -10,6 +10,7 @@ const VIEWPORTS = {
 };
 
 const PAGES = [
+  { name: "the-signal", path: "/projects/the-signal", viewports: ["desktop", "tablet", "mobile"] },
   { name: "home", path: "/", viewports: ["desktop", "tablet", "mobile", "narrow"] },
   { name: "projects", path: "/projects", viewports: ["desktop", "tablet", "mobile"] },
   { name: "ports", path: "/projects?q=porting", viewports: ["mobile"] },

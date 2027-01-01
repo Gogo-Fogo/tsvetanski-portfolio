@@ -22,30 +22,18 @@ import ui from '@/components/ui/ui.module.css';
 import { categories, categoryIds, type Category } from '@/content/categories';
 import { education } from '@/content/education';
 import { allProjects, projectsIn } from '@/content/project-helpers';
-import { shinobiFilms } from '@/content/portfolio-videos';
-import { projects } from '@/content/projects';
 import styles from './portfolio-home.module.css';
-
-/** Trailer highlight that shares the Shinobi Story case study. */
-const shinobiTrailer: ProjectCardData = {
-  title: shinobiFilms[0].title,
-  href: projects['shinobi-story'].href,
-  summary: 'A trailer cut from five years of live-game footage.',
-  tags: ['Trailer', 'Editing'],
-  card: { src: '/images/cards/home/shinobi-trailer.jpg', alt: 'A walled village seen from above in the Shinobi Story trailer' },
-};
 
 /**
  * One lead card plus two smaller ones per tab: the top three of the matching /projects list, so both
- * pages agree (see `allOrder` and `categoryLeads`). The trailer is the only card without its own project.
+ * pages agree (see `allOrder` and `categoryLeads`).
  */
-const [creativeLead, creativeSecond] = projectsIn('creative');
 const lenses: Record<TabValue, readonly ProjectCardData[]> = {
   all: allProjects().slice(0, 3),
   xr: projectsIn('xr').slice(0, 3),
   gameplay: projectsIn('gameplay').slice(0, 3),
   tools: projectsIn('tools').slice(0, 3),
-  creative: [creativeLead, shinobiTrailer, creativeSecond],
+  creative: projectsIn('creative').slice(0, 3),
 };
 
 /** Phones: every category is a direct way into the full list, with its size up front. */
@@ -73,19 +61,11 @@ function viewAll(tab: TabValue) {
   return { href: `/projects?category=${tab}`, count: projectsIn(tab).length, subject: `${categories[tab].label} projects` };
 }
 
-interface PortfolioHomeProps {
-  shinobiVideoStatsText?: string | null;
-}
-
-export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomeProps) {
+export default function PortfolioHome() {
   const [activeLens, setActiveLens] = useState<TabValue>('all');
   const { openPalette, preloadPalette } = useCommandPalette();
 
-  // Live view counts replace the generic second tag on the Shinobi trailer card.
-  const views = shinobiVideoStatsText?.split(' · ')[0];
-  const lensProjects = lenses[activeLens].map((project) =>
-    project === shinobiTrailer && views ? { ...project, tags: [project.tags[0], views] } : project
-  );
+  const lensProjects = lenses[activeLens];
   const label = activeLens === 'all' ? 'Selected' : categories[activeLens].label;
   const more = viewAll(activeLens);
 
@@ -124,13 +104,15 @@ export default function PortfolioHome({ shinobiVideoStatsText }: PortfolioHomePr
 
       <div className={styles.tabBar}>
         <CategoryTabs value={activeLens} onChange={setActiveLens} controls="project-panel" />
-        <Link href={more.href} className={styles.viewAll}>
-          <span>
-            See all {more.count}
-            <span className="sr-only"> {more.subject}</span>
-          </span>
-          <ArrowRight aria-hidden="true" size={18} strokeWidth={1.6} />
-        </Link>
+        <div className={styles.viewAllSlot}>
+          <Link href={more.href} className={styles.viewAll}>
+            <span>
+              See all {more.count}
+              <span className="sr-only"> {more.subject}</span>
+            </span>
+            <ArrowRight aria-hidden="true" size={17} strokeWidth={1.8} />
+          </Link>
+        </div>
       </div>
 
       <section id="project-panel" className={styles.panel} aria-label={`${label} projects`}>

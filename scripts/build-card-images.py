@@ -34,10 +34,10 @@ CARDS: dict[str, tuple[str, tuple[float, float]]] = {
     "patapon-vr-the-first-beat": ("images/projects/patapon-vr/chariot-lightning.webp", (0.5, 0.5)),
     "shinobi-story": ("art-source/cards/shinobi-story-snake-boss.jpg", (0.5, 0.5)),
     "shinobi-story-2": ("images/projects/shinobi-story-2/rust-shadow-clones.jpg", (0.5, 0.5)),
-    "lizard-wizard": ("https://i.ytimg.com/vi/mwi88rrtq5g/maxresdefault.jpg", (0.5, 0.5)),
+    "lizard-wizard": ("art-source/cards/lizard-wizard-oasis.jpg", (0.5, 0.5)),
     "shonen-showdown": ("art-source/cards/duel-fp-01.png", (0.5, 0.5)),
     "prince-of-persia-warrior-within-mod": (
-        "art-source/cards/prince-character-select-current-20260505.png",
+        "art-source/cards/prince-fabricator-encounter.jpg",
         (0.5, 0.5),
     ),
     "guilty-as-arrr": ("images/GuiltyAsArr_Playtest.png", (0.5, 0.5)),
@@ -72,7 +72,7 @@ HOME: dict[str, str] = {
     "birdwatching": "art-source/cards/birdwatching-blue-jay-photo.png",
     "shinobi-story-2": "images/projects/shinobi-story-2/rust-shadow-clones.jpg",
     "shinobi-story": "art-source/cards/shinobi-story-snake-boss.jpg",
-    "prince-of-persia-warrior-within-mod": "art-source/cards/prince-dahaka-fight.jpg",
+    "prince-of-persia-warrior-within-mod": "art-source/cards/prince-combat-stance.jpg",
     "tur-workout-tracker": "art-source/cards/tur-set-logging-wide.png",
     "horror-vn-kit": "art-source/cards/horror-vn-choices.png",
     "shinobi-trailer": "art-source/cards/shinobi-trailer-village.jpg",
@@ -102,12 +102,12 @@ def crop_to_ratio(image: Image.Image, focus: tuple[float, float]) -> Image.Image
 
 def build_card(slug: str, source: str, focus: tuple[float, float]) -> Image.Image:
     image = load(source)
-    if slug == "lizard-wizard":
-        # Isolate the lizard and beetle in the gameplay viewport.
-        image = image.crop((565, 248, 1061, 558))
     if slug == "shinobi-story-2":
         # Close in on the runner, so the homepage text sits on the dark ground and not on the sky.
         image = image.crop((230, 150, 1430, 900))
+    elif slug == "shift-culture-vr":
+        # Trim the Unity Scene View edge bars (top 10 px, bottom 32 px) so no editor chrome shows.
+        image = image.crop((0, 10, image.width, image.height - 32))
     card = crop_to_ratio(image, focus)
     if card.width > MAX_WIDTH:
         card = card.resize((MAX_WIDTH, round(MAX_WIDTH / RATIO)), Image.LANCZOS)

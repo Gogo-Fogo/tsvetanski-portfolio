@@ -11,7 +11,7 @@ import {
 } from '@/components/case-study/case-study';
 import { CaseStudyBody, CaseStudyFooter } from '@/components/case-study/case-study-layout';
 import LightboxImage from '@/components/lightbox-image';
-import LightboxVideo from '@/components/lightbox-video';
+import LightboxLocalVideo from '@/components/lightbox-local-video';
 import { projectMetadata } from '@/content/project-helpers';
 
 const slug = 'the-signal' as const;
@@ -57,34 +57,23 @@ export default function TheSignalPage() {
           </p>
         }
         hero={
-          <LightboxImage
-            src="/images/TheSignal_BoardGame_Done_Showcase.png"
-            alt="The finished Signal board game laid out for play"
-            width={1400}
-            height={900}
-            priority
-            className="h-auto w-full"
+          <LightboxLocalVideo
+            src="/media/the-signal"
+            poster="/media/the-signal-poster"
+            title="The Signal team walkthrough"
+            triggerLabel="Watch walkthrough · 2:48"
+            captions="/captions/the-signal.vtt"
+            className="aspect-video h-auto w-full object-cover"
             roundedClassName="rounded-none"
           />
         }
-        heroCaption="The finished game."
         glance={glance}
       />
 
       <CaseStudyBody>
         <Section id="design" title="Who gets the log?">
           <CardGrid items={pillars} />
-          <Figure caption="Team walkthrough of the game.">
-            <div className="aspect-video">
-              <LightboxVideo
-                embedUrl="https://www.youtube.com/embed/vf-XuVHubbk"
-                thumbnailUrl="https://img.youtube.com/vi/vf-XuVHubbk/maxresdefault.jpg"
-                title="The Signal team walkthrough"
-                className="h-full w-full object-cover"
-                roundedClassName="rounded-none"
-              />
-            </div>
-          </Figure>
+          <ActionLinks links={[{ href: 'https://www.youtube.com/watch?v=vf-XuVHubbk', label: 'Full walkthrough on YouTube (24:54)' }]} />
         </Section>
 
         <Section

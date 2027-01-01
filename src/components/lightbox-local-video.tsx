@@ -8,6 +8,7 @@ type LightboxLocalVideoProps = {
   portrait?: boolean;
   title: string;
   poster: string;
+  captions?: string;
   popupCaption?: string;
   popupCtaHref?: string;
   popupCtaLabel?: string;
@@ -21,6 +22,7 @@ export default function LightboxLocalVideo({
   portrait = false,
   title,
   poster,
+  captions,
   popupCaption,
   popupCtaHref,
   popupCtaLabel,
@@ -104,7 +106,9 @@ export default function LightboxLocalVideo({
                     onError={() => setFailed(true)}
                     playsInline
                     autoPlay
-                  />
+                  >
+                    {captions && <track kind="captions" src={captions} srcLang="en" label="English" />}
+                  </video>
                 )}
               </div>
               {hasCaption ? (

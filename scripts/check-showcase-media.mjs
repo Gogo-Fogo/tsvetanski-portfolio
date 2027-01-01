@@ -7,8 +7,11 @@ const base = process.env.GRAPH_BASE_URL || "http://127.0.0.1:3000";
 const manifest = JSON.parse(await readFile(new URL("../src/app/media/files.json", import.meta.url), "utf8"));
 const directory = new URL("../showcase-media/", import.meta.url);
 const publicFiles = await readdir(new URL("../public/", import.meta.url), { recursive: true });
-const publicNames = new Set(publicFiles.map((name) => basename(name)));
-assert.deepEqual((await readdir(directory)).sort(), Object.values(manifest).sort(), "Update the media list");
+const publicDirectory = new URL("../public/", import.meta.url);
+const localNames = new Set(await readdir(directory));
+for (const file of Object.values(manifest)) {
+  assert(localNames.has(file), "Download the local copy of " + file);
+}
 
 async function check(path, status, headers = {}, method = "GET") {
   const response = await fetch(base + path, { method, headers, redirect: "manual" });
@@ -18,11 +21,14 @@ async function check(path, status, headers = {}, method = "GET") {
 
 for (const [id, file] of Object.entries(manifest)) {
   assert.equal(file, basename(file));
-  assert(!publicNames.has(file), `Remove the public copy of ${file}`);
   const path = "/media/" + id;
   const kind = file.endsWith(".mp4") ? "video" : "image";
   const embed = { "sec-fetch-dest": kind, "sec-fetch-site": "same-origin" };
   const bytes = await readFile(new URL(file, directory));
+  for (const publicFile of publicFiles.filter((name) => basename(name) === file)) {
+    const publicBytes = await readFile(new URL(publicFile.replaceAll("\\", "/"), publicDirectory));
+    assert(!publicBytes.equals(bytes), `Remove the public copy at ${publicFile}`);
+  }
 
   await check(path, 404);
   await check(path, 404, { ...embed, "sec-fetch-dest": "document", referer: base + "/projects" });

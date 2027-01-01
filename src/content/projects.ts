@@ -41,6 +41,7 @@ export const projectSlugs = [
   'legion-go-console-dock',
   'figuresmith',
   'cpse',
+  'animation',
 ] as const;
 
 export type ProjectSlug = (typeof projectSlugs)[number];
@@ -131,7 +132,11 @@ export const projects: Record<ProjectSlug, Project> = {
     primaryCategory: 'xr',
     status: 'Prototype',
     role: 'Technical implementation, VR interaction flow, gameplay feel and comfort testing',
-    card: card('shift-culture-vr', 'B-360 dirt-bike safety simulator on a tree-lined road'),
+    card: card('shift-culture-vr', 'First-person dirt-bike view in Shift Culture VR approaching a red car on a curved road'),
+    home: {
+      still: homeStill('shift-culture-vr', 'First-person dirt-bike view in Shift Culture VR approaching a red car on a curved road'),
+      clip: '/media/clip-shift-culture-vr',
+    },
     searchTerms: ['shift culture', 'b-360', 'b360', 'dirt bike', 'safety training', 'mobile vr', 'riding'],
   },
   'vr-drift-simulator': {
@@ -145,6 +150,10 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'Prototype',
     role: 'Vehicle handling, XR interaction, cockpit feedback, technical structure and UX evaluation',
     card: card('vr-drift-simulator', 'Chase-camera drift shot on a lit city expressway'),
+    home: {
+      still: homeStill('vr-drift-simulator', 'First-person VR cockpit hands gripping the steering wheel with live gauges at night', '74% 55%'),
+      clip: '/media/clip-vr-drift-simulator',
+    },
     searchTerms: ['drift', 'car', 'driving', 'vehicle dynamics', 'simulator', 'drift immersive', 'C#', 'physics', 'steering'],
   },
   'gogos-ports': {
@@ -158,6 +167,10 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'In development',
     role: 'Port development, handheld testing and the public showcase',
     card: { src: '/media/gogos-ports', alt: 'Patapon gameplay in the showcase’s New 3DS XL frame' },
+    home: {
+      still: homeStill('gogos-ports', 'Patapon gameplay running inside the New 3DS XL dual screens'),
+      clip: '/media/clip-gogos-ports',
+    },
     searchTerms: ['3ds', 'porting', 'homebrew', 'patapon', 'spore', 'neighbours from hell', 'na2 evolution', 'ai'],
   },
   'neighbours-from-hell-vr': {
@@ -226,12 +239,16 @@ export const projects: Record<ProjectSlug, Project> = {
     href: '/projects/lizard-wizard',
     title: 'Lizard Wizard',
     summary: 'Surf down dunes and deliver water before your hat runs dry.',
-    tags: ['Unity 6', 'Puzzle-platformer'],
+    tags: ['Unity 6', 'Senior capstone'],
     categories: ['gameplay'],
     primaryCategory: 'gameplay',
     status: 'Playable',
     role: 'Startup flow, dragon encounter, movement polish and production setup',
-    card: card('lizard-wizard', 'The lizard wizard approaches a beetle in the desert'),
+    card: card('lizard-wizard', 'The lizard wizard jumps over an oasis between two palm trees'),
+    home: {
+      still: homeStill('lizard-wizard', 'The lizard wizard jumps over an oasis between two palm trees'),
+      clip: '/media/clip-lizard-wizard',
+    },
     searchTerms: ['lizard wizard', 'capstone', 'startup screens', 'main menu', 'desert', 'platformer', 'dragon', 'movement', 'camera', 'spider', 'enemy AI'],
   },
   'shonen-showdown': {
@@ -257,10 +274,10 @@ export const projects: Record<ProjectSlug, Project> = {
     primaryCategory: 'gameplay',
     status: 'Playable',
     role: 'Solo designer and gameplay engineer; also integration, assets, audio and presentation',
-    card: card('prince-of-persia-warrior-within-mod', 'Prince of Persia mod character select screen in Slay the Spire 2'),
+    card: card('prince-of-persia-warrior-within-mod', 'The Prince faces the Fabricator and three summons in Slay the Spire 2', '12% 50%'),
     home: {
-      still: homeStill('prince-of-persia-warrior-within-mod', 'The Prince facing the Dahaka in the Slay the Spire 2 mod', '0% 30%'),
-      clip: '/media/clip-prince',
+      still: homeStill('prince-of-persia-warrior-within-mod', 'The Prince facing the Dahaka during combat in Slay the Spire 2', '18% 52%'),
+      clip: '/media/clip-prince-dahaka',
     },
     searchTerms: ['prince of persia', 'warrior within', 'slay the spire 2', 'mod', 'godot', 'harmony', 'dahaka', 'rewind', 'combat', 'checkpoint', 'card game'],
   },
@@ -418,6 +435,10 @@ export const projects: Record<ProjectSlug, Project> = {
     status: 'Delivered',
     role: 'Solo product designer and developer',
     card: card('ami-research-companion', 'Ami answering a question with illustrated evidence'),
+    home: {
+      still: homeStill('ami-research-companion', 'Ami answering a question with illustrated evidence'),
+      clip: '/media/clip-ami',
+    },
     searchTerms: ['ami', 'research companion', 'medical research', 'mac app', 'local-first', 'retrieval', 'PDF', 'Codex', 'citations', 'macOS'],
   },
   'protocol-failsafe': {
@@ -482,8 +503,8 @@ export const projects: Record<ProjectSlug, Project> = {
     title: 'Horror VN Kit',
     summary: 'No-code Unity toolkit for branching horror visual novels.',
     tags: ['Unity', 'Tools programming'],
-    categories: ['tools', 'creative'],
-    primaryCategory: 'tools',
+    categories: ['gameplay', 'creative'],
+    primaryCategory: 'gameplay',
     status: 'Delivered',
     role: 'Toolkit programmer and tools designer',
     card: card('horror-vn-kit', 'Horror VN Kit scene with a character and two branching choices'),
@@ -513,8 +534,11 @@ export const projects: Record<ProjectSlug, Project> = {
     primaryCategory: 'creative',
     status: 'Completed',
     role: 'Founder, owner and independent maker',
-    card: card('figuresmith', 'Painted figurine from a Figuresmith process video'),
-    home: { still: homeStill('figuresmith', 'Painted figurine from a Figuresmith process video', '50% 8%') },
+    card: card('figuresmith', 'Hand-painted Kratos figurine lit against a dark backdrop'),
+    home: {
+      still: homeStill('figuresmith', 'Hand-painted Kratos figurine lit against a dark backdrop', '50% 25%'),
+      clip: '/media/clip-figuresmith',
+    },
     searchTerms: ['figuresmith', 'v4n', 'figurine', 'statue', 'resin', 'painting', 'leds', 'llc'],
   },
   cpse: {
@@ -527,9 +551,29 @@ export const projects: Record<ProjectSlug, Project> = {
     primaryCategory: 'creative',
     status: 'Delivered',
     role: 'Digital & visual media specialist; social media and marketing content creator',
-    card: card('cpse', 'UMD CPSE Summer Program 2024 video still'),
-    home: { still: homeStill('cpse', 'A student and a professor building a robot car, from a UMD CPSE video', '50% 40%') },
+    card: card('cpse', 'Two UMD Cyber-Physical Systems Engineering students working at a lab desk'),
+    home: {
+      still: homeStill('cpse', 'Two UMD Cyber-Physical Systems Engineering students working at a lab desk', '50% 45%'),
+      clip: '/media/clip-cpse',
+    },
     searchTerms: ['cpse', 'umd', 'university of maryland', 'video', 'social media', 'recruitment', 'Testudo', 'interviews', 'filming', '3D printing'],
+  },
+  animation: {
+    slug: 'animation',
+    href: '/animation',
+    title: 'Digital Animation',
+    summary: 'Animated shorts, 3D character rigs and coursework from my degree.',
+    tags: ['Maya + Blender', '3D animation'],
+    categories: ['creative'],
+    primaryCategory: 'creative',
+    status: 'Completed',
+    role: 'Character modelling, rigging, 2D/3D animation, lighting and traditional studies',
+    card: card('animation', 'Yellow 3D robot character from Georgi Tsvetanski’s Digital Animation coursework'),
+    home: {
+      still: homeStill('animation', 'Yellow 3D robot character from Georgi Tsvetanski’s Digital Animation coursework', '50% 35%'),
+      clip: '/media/clip-animation',
+    },
+    searchTerms: ['animation', 'digital animation', 'montgomery college', 'maya', 'blender', 'rigging', '3d modeling', 'shorts', 'illustration', 'traditional art'],
   },
 };
 
@@ -561,6 +605,7 @@ export const allOrder: readonly ProjectSlug[] = [
   'black-dice-engine',
   'fallout-level-design',
   'figuresmith',
+  'animation',
   'comfyui-production-pipeline',
   'the-signal',
   'cranky-game-jam',
@@ -577,8 +622,8 @@ export const allOrder: readonly ProjectSlug[] = [
  * of the category follows in `allOrder`.
  */
 export const categoryLeads: Record<CategoryId, readonly ProjectSlug[]> = {
-  xr: ['patapon-vr-the-first-beat', 'birdwatching', 'mumosa-crisis-response-vr'],
-  gameplay: ['shinobi-story', 'shinobi-story-2', 'prince-of-persia-warrior-within-mod'],
-  tools: ['tur-workout-tracker', 'horror-vn-kit', 'ami-research-companion'],
-  creative: ['cpse', 'figuresmith'],
+  xr: ['shift-culture-vr', 'birdwatching', 'vr-drift-simulator', 'mumosa-crisis-response-vr'],
+  gameplay: ['lizard-wizard', 'shinobi-story-2', 'prince-of-persia-warrior-within-mod', 'shinobi-story'],
+  tools: ['tur-workout-tracker', 'ami-research-companion', 'gogos-ports'],
+  creative: ['cpse', 'figuresmith', 'animation'],
 };
