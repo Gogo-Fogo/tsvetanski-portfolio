@@ -46,8 +46,8 @@ const nextConfig: NextConfig = {
     // Breda was a duplicate of the Trash Been case study.
     { source: "/projects/breda", destination: "/projects/trash-been", permanent: true },
   ],
-  outputFileTracingIncludes: {
-    "/media/*": ["./showcase-media/*"],
+  outputFileTracingExcludes: {
+    "/media/*": ["./showcase-media/**"],
   },
   images: {
     // The public optimizer must never cache a second, unguarded copy of /media assets.

@@ -1,3 +1,4 @@
+import { BlobNotFoundError, get, head } from '@vercel/blob';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -56,32 +57,75 @@ export async function GET(request: Request, { params }: RouteContext<'/media/[as
     return new Response(null, { status: 404, headers: policy });
   }
 
-  const path = join(process.cwd(), 'showcase-media', file);
-  const { size } = await stat(path);
   const range = request.headers.get('range');
-  const bytes = range ? byteRange(range, size) : { start: 0, end: size - 1 };
-  if (!bytes) {
-    return new Response(null, {
-      status: 416,
-      headers: { ...policy, 'Content-Range': `bytes */${size}` },
-    });
+  const isHead = request.method === 'HEAD';
+  const local = !process.env.VERCEL && !process.env.BLOB_READ_WRITE_TOKEN;
+  const path = join(process.cwd(), 'showcase-media', file);
+  const pathname = 'showcase-media/' + file;
+
+  let size: number;
+  let bytes: ReturnType<typeof byteRange> = null;
+  let stream: ReadableStream<Uint8Array> | null = null;
+
+  try {
+    if (local) {
+      ({ size } = await stat(path));
+    } else if (range || isHead) {
+      ({ size } = await head(pathname, { abortSignal: request.signal }));
+    } else {
+      const blob = await get(pathname, { access: 'private', abortSignal: request.signal });
+      if (!blob?.stream) return new Response(null, { status: 404, headers: policy });
+      size = blob.blob.size;
+      stream = blob.stream;
+    }
+
+    if (range) {
+      bytes = byteRange(range, size);
+      if (!bytes) {
+        return new Response(null, {
+          status: 416,
+          headers: { ...policy, 'Content-Range': `bytes */${size}` },
+        });
+      }
+    }
+
+    if (!isHead && local) {
+      // The async iterator stops reading when a player cancels a seek.
+      stream = WebStream.from(createReadStream(path, bytes ?? undefined)) as ReadableStream<Uint8Array>;
+    } else if (!isHead && bytes) {
+      const { start, end } = bytes;
+      const blob = await get(pathname, {
+        access: 'private',
+        headers: { Range: `bytes=${start}-${end}` },
+        abortSignal: request.signal,
+      });
+      if (!blob?.stream) return new Response(null, { status: 404, headers: policy });
+      if (blob.headers.get('content-range') !== `bytes ${start}-${end}/${size}`) {
+        await blob.stream.cancel();
+        return new Response(null, { status: 502, headers: policy });
+      }
+      stream = blob.stream;
+    }
+  } catch (error) {
+    const missing = error instanceof BlobNotFoundError
+      || (local && (error as NodeJS.ErrnoException).code === 'ENOENT');
+    if (!missing && !request.signal.aborted) {
+      console.error('Showcase media request failed', file, error instanceof Error ? error.name : 'Unknown error');
+    }
+    return new Response(null, { status: missing ? 404 : 502, headers: policy });
   }
 
-  // Pull through the file's async iterator. A cancelled seek must stop reading before
-  // another chunk can be enqueued into the closed response.
-  const stream = request.method === 'HEAD'
-    ? null
-    : WebStream.from(createReadStream(path, bytes)) as ReadableStream<Uint8Array>;
-
   return new Response(stream, {
-    status: range ? 206 : 200,
+    status: bytes ? 206 : 200,
     headers: {
       ...policy,
       'Content-Type': type,
       'Content-Disposition': 'inline',
       'Accept-Ranges': 'bytes',
-      'Content-Length': String(bytes.end - bytes.start + 1),
-      ...(range ? { 'Content-Range': `bytes ${bytes.start}-${bytes.end}/${size}` } : {}),
+      'Content-Length': String(bytes ? bytes.end - bytes.start + 1 : size),
+      ...(bytes ? { 'Content-Range': `bytes ${bytes.start}-${bytes.end}/${size}` } : {}),
     },
   });
 }
+
+export const HEAD = GET;

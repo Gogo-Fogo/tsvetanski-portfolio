@@ -1,5 +1,4 @@
-// Runs before `next build`. The videos and stills behind /media stay out of this public repo:
-// they live in a private Vercel Blob store and are copied into showcase-media/ for each build.
+// Optional local cache for offline development and byte-for-byte tests.
 // Upload a new file with:
 //   npx vercel blob put showcase-media/<file> --access private --pathname showcase-media/<file>
 import { createWriteStream } from "node:fs";
@@ -17,10 +16,9 @@ for (const file of Object.values(manifest)) {
   if (!(await stat(new URL(file, directory)).catch(() => null))) missing.push(file);
 }
 
-if (missing.length && !process.env.VERCEL && !process.env.BLOB_READ_WRITE_TOKEN) {
-  console.warn(`${missing.length} showcase files are missing. Pages still build, but those videos and stills won't load.`);
+if (missing.length && !process.env.BLOB_READ_WRITE_TOKEN) {
+  console.warn(`${missing.length} showcase files are missing. Set BLOB_READ_WRITE_TOKEN to download them.`);
 } else {
-  // A missing file stops a Vercel build, so the last working deployment stays live.
   for (const file of missing) {
     const blob = await get(`showcase-media/${file}`, { access: "private" });
     if (!blob?.stream) throw new Error(`${file} is not in the private Blob store`);
